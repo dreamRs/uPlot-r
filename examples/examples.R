@@ -1,7 +1,5 @@
 library(uPlot)
 
-
-
 # Cursor Focus ------------------------------------------------------------
 
 # JS demo : https://leeoniya.github.io/uPlot/demos/focus-cursor.html
@@ -40,4 +38,4 @@ uPlot(
       )
     )
   )
-) 
+)

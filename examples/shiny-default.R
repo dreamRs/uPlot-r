@@ -7,6 +7,11 @@ ui <- fluidPage(
       width = 8,
       offset = 2,
       tags$h3("uPlot example"),
+      selectInput(
+        inputId = "variable",
+        label = "Select variable to display:",
+        choices = names(eco2mix)[-1]
+      ),
       uPlotOutput(outputId = "plot")
     )
   )
@@ -15,9 +20,9 @@ ui <- fluidPage(
 server <- function(input, output, session) {
   output$plot <- renderUPlot({
     uPlot(
-      data = eco2mix[, c("datetime", "consumption")],
+      data = eco2mix[, c("datetime", input$variable)],
       options = list(
-        title = "Electricity production (2012 - 2020)"
+        title = "Electricity consumption and production (2012 - 2020)"
       )
     ) %>%
       uSeries(
@@ -25,8 +30,8 @@ server <- function(input, output, session) {
         label = "Datetime"
       ) %>%
       uSeries(
-        serie = "consumption",
-        label = "Consumption (MW)",
+        serie = input$variable,
+        label = paste(input$variable, "(MW)"),
         stroke = "#0174DF"
       )
   })
