@@ -11,6 +11,7 @@ import { drawPoints } from "../modules/drawPoints";
 import { drawHLine, drawVLine, drawVRect, drawHRect } from "../modules/draw";
 import { candlestickPlugin } from "../modules/candlestickPlugin";
 import { rangeSelectorPlugin } from "../modules/rangeSelectorPlugin";
+import { sharedTooltipPlugin } from "../modules/sharedTooltipPlugin";
 import { ungzip } from "pako";
 import * as dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
@@ -96,6 +97,11 @@ HTMLWidgets.widget({
         options.width = el.clientWidth || width;
         options.height = el.clientHeight || height;
         setAxesSize(options);
+        if (x.tooltip) {
+          options.plugins = (options.plugins || []).concat(
+            sharedTooltipPlugin(x.tooltip),
+          );
+        }
         if (x.rangeSelector) {
           options.plugins = (options.plugins || []).concat(
             rangeSelectorPlugin(x.rangeSelector),
@@ -201,5 +207,6 @@ export {
   columnHighlightPlugin,
   candlestickPlugin,
   rangeSelectorPlugin,
+  sharedTooltipPlugin,
   dayjs,
 };

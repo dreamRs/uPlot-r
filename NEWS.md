@@ -9,6 +9,7 @@
 
 ## New features
 
+* `uTooltip()` displays a tooltip shared between series, with values of all visible series at the cursor position.
 * `uRangeSelector()` adds a slider below the chart to select the range displayed on the x-axis.
 * `uCall()` to call any uPlot method with a proxy.
 * `uAxesY()` gains a `scale` argument to create several y-axes.
