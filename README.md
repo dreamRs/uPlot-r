@@ -20,13 +20,19 @@ remotes::install_github("dreamRs/uPlot-r")
 
 ## Example
 
-Here's a time series in hourly steps over 12 years, representing a total of 874,584 points (9 series of 97,176).
+Here's a time series in hourly steps over 15 years, representing a total of 1,179,279 points (9 series of 131,031). The package contains a light version of the `eco2mix` dataset (2025 - 2026), the complete version can be downloaded from the GitHub repository.
 
 ```r
 library(uPlot)
-uPlot(data = eco2mix[, c(1, 3:11)]) |> 
+# Complete dataset (2012 - 2026)
+url <- "https://github.com/dreamRs/uPlot-r/raw/main/data-raw/eco2mix-full.rds"
+path <- tempfile(fileext = ".rds")
+download.file(url, path, mode = "wb")
+eco2mix_full <- readRDS(path)
+
+uPlot(data = eco2mix_full[, c(1, 3:11)]) |> 
   uOptions(
-    title = "Electricity production by sources in France (2012 - 2023)"
+    title = "Electricity production by sources in France (2012 - 2026)"
   ) |> 
   uColors(
     "bioenergies" = "#156956",

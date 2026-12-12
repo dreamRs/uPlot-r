@@ -1,9 +1,18 @@
 #' @title eco2mix data
 #'
 #' @description Hourly electricity consumption and production by source in France,
-#'  from January 2012 to January 2023.
+#'  from January 2025 to December 2026. Time steps are regular: hours missing in the source are filled with `NA`.
 #'
-#' @format A data frame with 97,176 observations and 11 variables:
+#'  A complete version of the dataset, from January 2012, is available in the GitHub repository
+#'  of the package (not included in the package because of its size):
+#'  ```
+#'  url <- "https://github.com/dreamRs/uPlot-r/raw/main/data-raw/eco2mix-full.rds"
+#'  path <- tempfile(fileext = ".rds")
+#'  download.file(url, path, mode = "wb")
+#'  eco2mix_full <- readRDS(path)
+#'  ```
+#'
+#' @format A data frame with 17,055 observations and 11 variables:
 #' \describe{
 #'   \item{datetime}{Date and time (`POSIXct`).}
 #'   \item{consumption}{Electricity consumption (MW).}

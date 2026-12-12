@@ -22,7 +22,7 @@ server <- function(input, output, session) {
     uPlot(
       data = eco2mix[, c("datetime", input$variable)],
       options = list(
-        title = "Electricity consumption and production (2012 - 2020)"
+        title = "Electricity consumption and production (2025 - 2026)"
       )
     ) |>
       uSeries(

@@ -6,6 +6,7 @@
 * `uAxesX()`, `uAxesY()` and `uCursor()` now merge options with existing ones instead of replacing them.
 * Default series colors now come from a fixed palette instead of `grDevices::palette()`, the palette can be changed with `options(uPlot.palette = c(...))`. The x series has no stroke anymore.
 * Lines width and dash in `uHook*()` functions are now expressed in CSS pixels.
+* `eco2mix` dataset now contains data from January 2025 to December 2026 (to reduce the size of the package), a complete version from 2012 is available in the GitHub repository (see `?eco2mix`).
 
 ## New features
 
@@ -18,6 +19,7 @@
 * `uSetData()` accepts a list (with or without a proxy).
 * Large data are now sent to the browser in a lossless binary format (new `encoding` argument in `uPlot()` and `uSetData()`, `"auto"` by default): for 1 million points, the chart is created about 10 times faster in R, the HTML page is 3 times lighter and is displayed 2 times faster. `use_gzipped_json = TRUE` is still available (same as `encoding = "gzip"`).
 * Y-axes width now adapts to the length of the labels (unless `size` is set), so large values are no longer truncated.
+* New article about performance on the package website.
 * New vignette `vignette("uPlot")` presenting the package, existing vignettes have been enriched (bands, several y-axes, time zones, numbers formatting, zoom).
 
 ## Bug fixes

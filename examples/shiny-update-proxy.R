@@ -42,7 +42,7 @@ server <- function(input, output, session) {
   output$plot1 <- renderUPlot({
     uPlot::uPlot(
       data = list(
-        as.numeric(eco2mix$date),
+        as.numeric(eco2mix$datetime),
         eco2mix$fuel
       ),
       options = list(
@@ -61,7 +61,7 @@ server <- function(input, output, session) {
       message = list(
         id = "plot1",
         data = list(
-          as.numeric(eco2mix$date),
+          as.numeric(eco2mix$datetime),
           eco2mix[[input$variable1]]
         )
       )
@@ -72,7 +72,7 @@ server <- function(input, output, session) {
   output$plot2 <- renderUPlot({
     uPlot::uPlot(
       data = list(
-        as.numeric(eco2mix$date),
+        as.numeric(eco2mix$datetime),
         eco2mix$fuel
       ),
       options = list(
@@ -90,7 +90,7 @@ server <- function(input, output, session) {
       uCall(
         "setData",
         list(
-          as.numeric(eco2mix$date),
+          as.numeric(eco2mix$datetime),
           eco2mix[[input$variable2]]
         )
       )

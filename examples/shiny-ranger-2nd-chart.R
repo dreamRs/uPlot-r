@@ -18,7 +18,7 @@ server <- function(input, output, session) {
     uPlot(
       data = eco2mix[, c("datetime", "consumption")],
       options = list(
-        title = "Electricity production (2012 - 2020)",
+        title = "Electricity production (2025 - 2026)",
         cursor = list(
           drag = list(
             x = TRUE,

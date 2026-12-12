@@ -34,7 +34,7 @@ server <- function(input, output, session) {
   output$plot <- renderUPlot({
     uPlot::uPlot(
       data = list(
-        as.numeric(eco2mix$date),
+        as.numeric(eco2mix$datetime),
         eco2mix[[input$variable]]
       ),
       options = list(

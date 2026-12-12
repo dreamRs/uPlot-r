@@ -31,11 +31,11 @@
 #' @examples
 #' uPlot::uPlot(
 #'   data = list(
-#'     as.numeric(eco2mix$date),
+#'     as.numeric(eco2mix$datetime),
 #'     eco2mix$consumption
 #'   ),
 #'   options = list(
-#'     title = "Electricity consumption in France (2012 - 2020)",
+#'     title = "Electricity consumption in France (2025 - 2026)",
 #'     series = list(
 #'       list(label = "Time"),
 #'       list(label = "Consumption", stroke = "#088A08")

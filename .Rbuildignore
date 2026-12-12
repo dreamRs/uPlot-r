@@ -14,3 +14,4 @@ eco2mix/
 ^data-raw$
 ^\.github$
 ^_pkgdown\.yml$
+^vignettes/articles$
