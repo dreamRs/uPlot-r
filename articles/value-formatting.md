@@ -7,7 +7,7 @@ library(uPlot)
 
 Values displayed on axes and in the legend can be formatted with
 JavaScript functions passed with
-[`JS()`](https://dreamrs.github.io/uplot/reference/JS.md):
+[`JS()`](https://dreamrs.github.io/uPlot-r/reference/JS.md):
 
 - on axes, `values` option receives the chart and an array of values,
   and must return an array of labels,
@@ -61,7 +61,7 @@ uPlot(eco2mix[1:168, c("datetime", "consumption")]) |>
 ```
 
 Format a secondary axis independently (see
-[`uAxesY()`](https://dreamrs.github.io/uplot/reference/uAxesY.md)
+[`uAxesY()`](https://dreamrs.github.io/uPlot-r/reference/uAxesY.md)
 `scale` argument):
 
 ``` r

@@ -22,7 +22,7 @@ The package comes with two datasets used in the examples below:
 ## Your first chart
 
 Pass a `data.frame` to
-[`uPlot()`](https://dreamrs.github.io/uplot/reference/uPlot.md): the
+[`uPlot()`](https://dreamrs.github.io/uPlot-r/reference/uPlot.md): the
 first column is used for the x-axis and all other columns are plotted as
 series.
 
@@ -35,7 +35,7 @@ The first column can be numeric, a `Date` or a `POSIXct`, the other ones
 must be numeric (missing values create gaps in the lines). Dates and
 date-times are converted to seconds since the epoch, and displayed in
 the time zone of the browser (see
-[`vignette("time-formatting")`](https://dreamrs.github.io/uplot/articles/time-formatting.md)
+[`vignette("time-formatting")`](https://dreamrs.github.io/uPlot-r/articles/time-formatting.md)
 to change it).
 
 When the x-axis is not a date, disable the time scale:
@@ -49,14 +49,14 @@ uPlot(data.frame(x = seq(0, 10, by = 0.1), sin = sin(seq(0, 10, by = 0.1)))) |>
 You can also pass data as a `list` of vectors, in the format expected by
 µPlot (first element for the x-axis); in this case, set series options
 yourself with the `options` argument or with
-[`uSeries()`](https://dreamrs.github.io/uplot/reference/uSeries.md).
+[`uSeries()`](https://dreamrs.github.io/uPlot-r/reference/uSeries.md).
 
 ## Chart options
 
-[`uOptions()`](https://dreamrs.github.io/uplot/reference/uOptions.md)
+[`uOptions()`](https://dreamrs.github.io/uPlot-r/reference/uOptions.md)
 sets any [µPlot
 option](https://github.com/leeoniya/uPlot/tree/master/docs), use
-[`JS()`](https://dreamrs.github.io/uplot/reference/JS.md) to pass
+[`JS()`](https://dreamrs.github.io/uPlot-r/reference/JS.md) to pass
 JavaScript functions:
 
 ``` r
@@ -69,14 +69,14 @@ uPlot(eco2mix[1:168, c("datetime", "consumption")]) |>
 ```
 
 Use `width` and `height` arguments in
-[`uPlot()`](https://dreamrs.github.io/uplot/reference/uPlot.md) to set
+[`uPlot()`](https://dreamrs.github.io/uPlot-r/reference/uPlot.md) to set
 the size of the chart.
 
 ## Series
 
 Customize a series with
-[`uSeries()`](https://dreamrs.github.io/uplot/reference/uSeries.md), by
-its name (or position):
+[`uSeries()`](https://dreamrs.github.io/uPlot-r/reference/uSeries.md),
+by its name (or position):
 
 ``` r
 
@@ -85,16 +85,16 @@ uPlot(eco2mix[1:168, c("datetime", "consumption", "nuclear")]) |>
   uSeries("nuclear", label = "Nuclear (MW)", stroke = "#e4a701", dash = c(5, 5))
 ```
 
-[`uColors()`](https://dreamrs.github.io/uplot/reference/uColors.md) sets
-colors of several series at once. Default colors come from a palette
-that you can change with `options(uPlot.palette = c(...))`. See
-[`vignette("series-options")`](https://dreamrs.github.io/uplot/articles/series-options.md)
+[`uColors()`](https://dreamrs.github.io/uPlot-r/reference/uColors.md)
+sets colors of several series at once. Default colors come from a
+palette that you can change with `options(uPlot.palette = c(...))`. See
+[`vignette("series-options")`](https://dreamrs.github.io/uPlot-r/articles/series-options.md)
 for more (points, fill, paths, bars, …).
 
 ## Axes
 
-[`uAxesX()`](https://dreamrs.github.io/uplot/reference/uAxesX.md) and
-[`uAxesY()`](https://dreamrs.github.io/uplot/reference/uAxesY.md)
+[`uAxesX()`](https://dreamrs.github.io/uPlot-r/reference/uAxesX.md) and
+[`uAxesY()`](https://dreamrs.github.io/uPlot-r/reference/uAxesY.md)
 configure axes. To use a second y-axis, give a new scale key to a series
 and to an axis:
 
@@ -107,14 +107,14 @@ uPlot(eco2mix[1:168, c("datetime", "consumption", "wind")]) |>
 ```
 
 Format values displayed on axes and in the legend with
-[`vignette("value-formatting")`](https://dreamrs.github.io/uplot/articles/value-formatting.md)
+[`vignette("value-formatting")`](https://dreamrs.github.io/uPlot-r/articles/value-formatting.md)
 and
-[`vignette("time-formatting")`](https://dreamrs.github.io/uplot/articles/time-formatting.md).
+[`vignette("time-formatting")`](https://dreamrs.github.io/uPlot-r/articles/time-formatting.md).
 
 ## Bands
 
 Fill the area between two series with
-[`uBands()`](https://dreamrs.github.io/uplot/reference/uBands.md):
+[`uBands()`](https://dreamrs.github.io/uPlot-r/reference/uBands.md):
 
 ``` r
 
@@ -145,11 +145,11 @@ Hiding a series from the legend restacks the others.
 ## Lines and rectangles
 
 Highlight values or periods with
-[`uHookHLine()`](https://dreamrs.github.io/uplot/reference/draw-lines-rectangles.md),
-[`uHookVLine()`](https://dreamrs.github.io/uplot/reference/draw-lines-rectangles.md),
-[`uHookHRect()`](https://dreamrs.github.io/uplot/reference/draw-lines-rectangles.md)
+[`uHookHLine()`](https://dreamrs.github.io/uPlot-r/reference/draw-lines-rectangles.md),
+[`uHookVLine()`](https://dreamrs.github.io/uPlot-r/reference/draw-lines-rectangles.md),
+[`uHookHRect()`](https://dreamrs.github.io/uPlot-r/reference/draw-lines-rectangles.md)
 and
-[`uHookVRect()`](https://dreamrs.github.io/uplot/reference/draw-lines-rectangles.md)
+[`uHookVRect()`](https://dreamrs.github.io/uPlot-r/reference/draw-lines-rectangles.md)
 (each one accepts vectors to draw several elements):
 
 ``` r
@@ -167,7 +167,7 @@ uPlot(eco2mix[1:48, c("datetime", "consumption")]) |>
 
 ## Scatter plots
 
-[`uScatter()`](https://dreamrs.github.io/uplot/reference/uScatter.md)
+[`uScatter()`](https://dreamrs.github.io/uPlot-r/reference/uScatter.md)
 draws points, `color` creates one series by group:
 
 ``` r
@@ -239,14 +239,16 @@ uPlot(ohlc) |>
   )
 ```
 
-The wheel zoom plugin is presented in
-[`vignette("zoom-options")`](https://dreamrs.github.io/uplot/articles/zoom-options.md).
+Zoom with the mouse wheel and the range selector slider
+([`uRangeSelector()`](https://dreamrs.github.io/uPlot-r/reference/uRangeSelector.md))
+are presented in
+[`vignette("zoom-options")`](https://dreamrs.github.io/uPlot-r/articles/zoom-options.md).
 
 ## Synchronized charts
 
 Charts sharing the same `sync` key in
-[`uCursor()`](https://dreamrs.github.io/uplot/reference/uCursor.md) have
-their cursors synchronized:
+[`uCursor()`](https://dreamrs.github.io/uPlot-r/reference/uCursor.md)
+have their cursors synchronized:
 
 ``` r
 
@@ -277,27 +279,27 @@ With all the data (97,176 points for each of the 10 series),
 ## Shiny
 
 Use
-[`uPlotOutput()`](https://dreamrs.github.io/uplot/reference/uPlot-shiny.md)
+[`uPlotOutput()`](https://dreamrs.github.io/uPlot-r/reference/uPlot-shiny.md)
 and
-[`renderUPlot()`](https://dreamrs.github.io/uplot/reference/uPlot-shiny.md)
+[`renderUPlot()`](https://dreamrs.github.io/uPlot-r/reference/uPlot-shiny.md)
 in a Shiny application. To update a chart without redrawing it entirely,
-use [`uProxy()`](https://dreamrs.github.io/uplot/reference/uProxy.md)
+use [`uProxy()`](https://dreamrs.github.io/uPlot-r/reference/uProxy.md)
 with:
 
-- [`uSetData()`](https://dreamrs.github.io/uplot/reference/uSetData.md):
+- [`uSetData()`](https://dreamrs.github.io/uPlot-r/reference/uSetData.md):
   replace data,
-- [`uSetSeries()`](https://dreamrs.github.io/uplot/reference/proxy-series.md):
+- [`uSetSeries()`](https://dreamrs.github.io/uPlot-r/reference/proxy-series.md):
   show/hide or focus a series,
-- [`uAddSeries()`](https://dreamrs.github.io/uplot/reference/proxy-series.md)
+- [`uAddSeries()`](https://dreamrs.github.io/uPlot-r/reference/proxy-series.md)
   /
-  [`uDelSeries()`](https://dreamrs.github.io/uplot/reference/proxy-series.md):
+  [`uDelSeries()`](https://dreamrs.github.io/uPlot-r/reference/proxy-series.md):
   add or remove series,
-- [`uSetScale()`](https://dreamrs.github.io/uplot/reference/uSetScale.md):
+- [`uSetScale()`](https://dreamrs.github.io/uPlot-r/reference/uSetScale.md):
   zoom to a range,
-- [`uRedraw()`](https://dreamrs.github.io/uplot/reference/uRedraw.md):
+- [`uRedraw()`](https://dreamrs.github.io/uPlot-r/reference/uRedraw.md):
   redraw the chart,
-- [`uCall()`](https://dreamrs.github.io/uplot/reference/uCall.md): call
-  any other [µPlot
+- [`uCall()`](https://dreamrs.github.io/uPlot-r/reference/uCall.md):
+  call any other [µPlot
   method](https://github.com/leeoniya/uPlot/tree/master/docs#api).
 
 ``` r
@@ -325,17 +327,17 @@ shinyApp(ui, server)
 
 ## Going further
 
-- [`vignette("series-options")`](https://dreamrs.github.io/uplot/articles/series-options.md):
+- [`vignette("series-options")`](https://dreamrs.github.io/uPlot-r/articles/series-options.md):
   colors, points, fill, paths, bars, bands and several y-axes.
-- [`vignette("time-formatting")`](https://dreamrs.github.io/uplot/articles/time-formatting.md):
+- [`vignette("time-formatting")`](https://dreamrs.github.io/uPlot-r/articles/time-formatting.md):
   format dates on axes and in legend, time zones.
-- [`vignette("value-formatting")`](https://dreamrs.github.io/uplot/articles/value-formatting.md):
+- [`vignette("value-formatting")`](https://dreamrs.github.io/uPlot-r/articles/value-formatting.md):
   format numbers on axes, in legend and tooltips.
-- [`vignette("zoom-options")`](https://dreamrs.github.io/uplot/articles/zoom-options.md):
+- [`vignette("zoom-options")`](https://dreamrs.github.io/uPlot-r/articles/zoom-options.md):
   zoom behavior, wheel zoom and range selector.
 - [µPlot
   documentation](https://github.com/leeoniya/uPlot/tree/master/docs) and
   [demos](https://leeoniya.github.io/uPlot/demos/index.html): all
   options can be used from R with
-  [`uOptions()`](https://dreamrs.github.io/uplot/reference/uOptions.md)
-  and [`JS()`](https://dreamrs.github.io/uplot/reference/JS.md).
+  [`uOptions()`](https://dreamrs.github.io/uPlot-r/reference/uOptions.md)
+  and [`JS()`](https://dreamrs.github.io/uPlot-r/reference/JS.md).

@@ -26,7 +26,7 @@ uHookHRect(uplot, ymin, ymax, fill = NULL, alpha = NULL, scale = NULL)
 - uplot:
 
   Chart created with
-  [`uPlot()`](https://dreamrs.github.io/uplot/reference/uPlot.md).
+  [`uPlot()`](https://dreamrs.github.io/uPlot-r/reference/uPlot.md).
 
 - xintercept, yintercept:
 

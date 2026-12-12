@@ -17,8 +17,8 @@ uDelSeries(uplot, seriesIdx)
 - uplot:
 
   Chart created with
-  [`uPlot()`](https://dreamrs.github.io/uplot/reference/uPlot.md) or
-  [`uProxy()`](https://dreamrs.github.io/uplot/reference/uProxy.md).
+  [`uPlot()`](https://dreamrs.github.io/uPlot-r/reference/uPlot.md) or
+  [`uProxy()`](https://dreamrs.github.io/uPlot-r/reference/uProxy.md).
 
 - seriesIdx:
 
@@ -31,7 +31,7 @@ uDelSeries(uplot, seriesIdx)
 - ...:
 
   Options for the series, see
-  [`uSeries()`](https://dreamrs.github.io/uplot/reference/uSeries.md).
+  [`uSeries()`](https://dreamrs.github.io/uPlot-r/reference/uSeries.md).
 
 ## Value
 

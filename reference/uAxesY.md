@@ -13,7 +13,7 @@ uAxesY(uplot, ..., scale = "y")
 - uplot:
 
   Chart created with
-  [`uPlot()`](https://dreamrs.github.io/uplot/reference/uPlot.md).
+  [`uPlot()`](https://dreamrs.github.io/uPlot-r/reference/uPlot.md).
 
 - ...:
 
@@ -23,8 +23,8 @@ uAxesY(uplot, ..., scale = "y")
 
   Scale key of the axis to configure: use a new key (e.g. `"y2"`) to
   create a second y-axis, and set the same `scale` on series with
-  [`uSeries()`](https://dreamrs.github.io/uplot/reference/uSeries.md) to
-  plot them on this axis.
+  [`uSeries()`](https://dreamrs.github.io/uPlot-r/reference/uSeries.md)
+  to plot them on this axis.
 
 ## Value
 

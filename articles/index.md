@@ -3,12 +3,12 @@
 ### All vignettes
 
 - [Series
-  options](https://dreamrs.github.io/uplot/articles/series-options.md):
+  options](https://dreamrs.github.io/uPlot-r/articles/series-options.md):
 - [Time
-  formatting](https://dreamrs.github.io/uplot/articles/time-formatting.md):
+  formatting](https://dreamrs.github.io/uPlot-r/articles/time-formatting.md):
 - [Introduction to
-  uPlot](https://dreamrs.github.io/uplot/articles/uPlot.md):
+  uPlot](https://dreamrs.github.io/uPlot-r/articles/uPlot.md):
 - [Value
-  formatting](https://dreamrs.github.io/uplot/articles/value-formatting.md):
+  formatting](https://dreamrs.github.io/uPlot-r/articles/value-formatting.md):
 - [Zoom
-  options](https://dreamrs.github.io/uplot/articles/zoom-options.md):
+  options](https://dreamrs.github.io/uPlot-r/articles/zoom-options.md):

@@ -14,7 +14,7 @@ uCall(proxy, method, ...)
 - proxy:
 
   Proxy for a chart created with
-  [`uProxy()`](https://dreamrs.github.io/uplot/reference/uProxy.md).
+  [`uProxy()`](https://dreamrs.github.io/uPlot-r/reference/uProxy.md).
 
 - method:
 

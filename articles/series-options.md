@@ -8,7 +8,7 @@ library(uPlot)
 ## Series Colors
 
 To color a serie, use `stroke` argument in
-[`uSeries()`](https://dreamrs.github.io/uplot/reference/uSeries.md):
+[`uSeries()`](https://dreamrs.github.io/uPlot-r/reference/uSeries.md):
 
 ``` r
 
@@ -18,7 +18,7 @@ uPlot(eco2mix[1:50, c("datetime", "wind", "hydraulic")]) |>
 ```
 
 Or use
-[`uColors()`](https://dreamrs.github.io/uplot/reference/uColors.md):
+[`uColors()`](https://dreamrs.github.io/uPlot-r/reference/uColors.md):
 
 ``` r
 
@@ -172,8 +172,8 @@ uPlot(eco2mix[1:50, c("datetime", "hydraulic")]) |>
 ## Bands
 
 Fill the area between two series with
-[`uBands()`](https://dreamrs.github.io/uplot/reference/uBands.md), first
-series is the lower one:
+[`uBands()`](https://dreamrs.github.io/uPlot-r/reference/uBands.md),
+first series is the lower one:
 
 ``` r
 
@@ -186,9 +186,9 @@ uPlot(temperatures) |>
 ## Several y-axes
 
 Set a scale key on a series with
-[`uSeries()`](https://dreamrs.github.io/uplot/reference/uSeries.md), and
-create the corresponding axis with
-[`uAxesY()`](https://dreamrs.github.io/uplot/reference/uAxesY.md):
+[`uSeries()`](https://dreamrs.github.io/uPlot-r/reference/uSeries.md),
+and create the corresponding axis with
+[`uAxesY()`](https://dreamrs.github.io/uPlot-r/reference/uAxesY.md):
 
 ``` r
 

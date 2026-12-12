@@ -13,7 +13,7 @@ uSetScale(uplot, min, max, scaleKey = "x")
 - uplot:
 
   Chart created with
-  [`uProxy()`](https://dreamrs.github.io/uplot/reference/uProxy.md).
+  [`uProxy()`](https://dreamrs.github.io/uPlot-r/reference/uProxy.md).
 
 - min, max:
 

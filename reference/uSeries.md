@@ -13,7 +13,7 @@ uSeries(uplot, serie, label = NULL, stroke = NULL, ...)
 - uplot:
 
   Chart created with
-  [`uPlot()`](https://dreamrs.github.io/uplot/reference/uPlot.md).
+  [`uPlot()`](https://dreamrs.github.io/uPlot-r/reference/uPlot.md).
 
 - serie:
 

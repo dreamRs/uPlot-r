@@ -103,6 +103,28 @@ uPlot(
 
 ## Range selector
 
+Add a slider below the chart with
+[`uRangeSelector()`](https://dreamrs.github.io/uPlot-r/reference/uRangeSelector.md):
+drag the handles to resize the selection, drag the selection to move it,
+click on the slider to center the selection and double-click to reset.
+The slider is synchronized with the other zoom actions.
+
+``` r
+
+eco2mix |>
+  subset(datetime >= as.POSIXct("2021-01-01"), select = c(datetime, consumption)) |>
+  uPlot(use_gzipped_json = TRUE) |>
+  uRangeSelector(
+    start = as.POSIXct("2022-01-01"),
+    end = as.POSIXct("2022-01-31")
+  )
+```
+
+## Range selector with a second chart
+
+A second chart can also be used to select the range, with synchronized
+cursors:
+
 ``` r
 
 # main chart
@@ -144,7 +166,7 @@ Select an area in the bottom chart to zoom on the main chart.
 ## Zoom in Shiny
 
 In a Shiny application, use
-[`uSetScale()`](https://dreamrs.github.io/uplot/reference/uSetScale.md)
+[`uSetScale()`](https://dreamrs.github.io/uPlot-r/reference/uSetScale.md)
 with a proxy to zoom programmatically, e.g. from a date range input:
 
 ``` r
