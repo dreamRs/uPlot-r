@@ -1,0 +1,61 @@
+# Changelog
+
+## uPlot v0.0.0.9600
+
+### Breaking changes
+
+- R \>= 4.1.0 is now required: {magrittr} is no longer a dependency and
+  `%>%` is not re-exported anymore, use the native pipe `|>` (or load
+  {magrittr} yourself).
+- [`uAxesX()`](https://dreamrs.github.io/uplot/reference/uAxesX.md),
+  [`uAxesY()`](https://dreamrs.github.io/uplot/reference/uAxesY.md) and
+  [`uCursor()`](https://dreamrs.github.io/uplot/reference/uCursor.md)
+  now merge options with existing ones instead of replacing them.
+- Default series colors now come from a fixed palette instead of
+  [`grDevices::palette()`](https://rdrr.io/r/grDevices/palette.html),
+  the palette can be changed with `options(uPlot.palette = c(...))`. The
+  x series has no stroke anymore.
+- Lines width and dash in `uHook*()` functions are now expressed in CSS
+  pixels.
+
+### New features
+
+- [`uCall()`](https://dreamrs.github.io/uplot/reference/uCall.md) to
+  call any uPlot method with a proxy.
+- [`uAxesY()`](https://dreamrs.github.io/uplot/reference/uAxesY.md)
+  gains a `scale` argument to create several y-axes.
+- [`uHookHLine()`](https://dreamrs.github.io/uplot/reference/draw-lines-rectangles.md)
+  and
+  [`uHookHRect()`](https://dreamrs.github.io/uplot/reference/draw-lines-rectangles.md)
+  gain a `scale` argument, `uHook*()` functions accept vectors to draw
+  several lines or rectangles.
+- [`uScatter()`](https://dreamrs.github.io/uplot/reference/uScatter.md):
+  `color` argument is now implemented.
+- [`uSetData()`](https://dreamrs.github.io/uplot/reference/uSetData.md)
+  accepts a list (with or without a proxy).
+- Y-axes width now adapts to the length of the labels (unless `size` is
+  set), so large values are no longer truncated.
+- New vignette
+  [`vignette("uPlot")`](https://dreamrs.github.io/uplot/articles/uPlot.md)
+  presenting the package, existing vignettes have been enriched (bands,
+  several y-axes, time zones, numbers formatting, zoom).
+
+### Bug fixes
+
+- [`uSetData()`](https://dreamrs.github.io/uplot/reference/uSetData.md)
+  correctly stores series names and keeps data compressed when
+  `use_gzipped_json = TRUE`.
+- [`uAddSeries()`](https://dreamrs.github.io/uplot/reference/proxy-series.md)
+  works on
+  [`uPlot()`](https://dreamrs.github.io/uplot/reference/uPlot.md)
+  objects.
+- Gzipped data: `NA` are serialized as `null` and values are no longer
+  rounded.
+- `stacked = TRUE` in
+  [`uPlot()`](https://dreamrs.github.io/uplot/reference/uPlot.md) is
+  correctly passed to the widget.
+- Data with one row are serialized as arrays.
+- Axes: setting only the x-axis no longer removes the y-axis.
+- JS: fixed ResizeObserver leak when chart is re-rendered, proxy on an
+  unknown output, tooltip and wheel zoom plugins.
+- Updated uplot to 1.6.31.

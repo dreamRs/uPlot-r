@@ -1,0 +1,341 @@
+# Introduction to uPlot
+
+{uPlot} is an R interface to [µPlot](https://github.com/leeoniya/uPlot),
+a small and fast JavaScript library to draw time series, lines, areas
+and bars on a canvas. It can display hundreds of thousands of points
+while staying responsive, which makes it well suited to long time series
+(e.g. hourly data over several years) in R Markdown documents and Shiny
+applications.
+
+``` r
+
+library(uPlot)
+```
+
+The package comes with two datasets used in the examples below:
+
+- `eco2mix`: hourly electricity consumption and production by source in
+  France (2012 - 2023).
+- `temperatures`: daily temperatures in France in 2022, with lowest,
+  highest and average temperatures observed from 2018 to 2021.
+
+## Your first chart
+
+Pass a `data.frame` to
+[`uPlot()`](https://dreamrs.github.io/uplot/reference/uPlot.md): the
+first column is used for the x-axis and all other columns are plotted as
+series.
+
+``` r
+
+uPlot(temperatures[, c("date", "temperature")])
+```
+
+The first column can be numeric, a `Date` or a `POSIXct`, the other ones
+must be numeric (missing values create gaps in the lines). Dates and
+date-times are converted to seconds since the epoch, and displayed in
+the time zone of the browser (see
+[`vignette("time-formatting")`](https://dreamrs.github.io/uplot/articles/time-formatting.md)
+to change it).
+
+When the x-axis is not a date, disable the time scale:
+
+``` r
+
+uPlot(data.frame(x = seq(0, 10, by = 0.1), sin = sin(seq(0, 10, by = 0.1)))) |>
+  uOptions(scales = list(x = list(time = FALSE)))
+```
+
+You can also pass data as a `list` of vectors, in the format expected by
+µPlot (first element for the x-axis); in this case, set series options
+yourself with the `options` argument or with
+[`uSeries()`](https://dreamrs.github.io/uplot/reference/uSeries.md).
+
+## Chart options
+
+[`uOptions()`](https://dreamrs.github.io/uplot/reference/uOptions.md)
+sets any [µPlot
+option](https://github.com/leeoniya/uPlot/tree/master/docs), use
+[`JS()`](https://dreamrs.github.io/uplot/reference/JS.md) to pass
+JavaScript functions:
+
+``` r
+
+uPlot(eco2mix[1:168, c("datetime", "consumption")]) |>
+  uOptions(
+    title = "Electricity consumption in France - first week of 2012",
+    legend = list(live = FALSE)
+  )
+```
+
+Use `width` and `height` arguments in
+[`uPlot()`](https://dreamrs.github.io/uplot/reference/uPlot.md) to set
+the size of the chart.
+
+## Series
+
+Customize a series with
+[`uSeries()`](https://dreamrs.github.io/uplot/reference/uSeries.md), by
+its name (or position):
+
+``` r
+
+uPlot(eco2mix[1:168, c("datetime", "consumption", "nuclear")]) |>
+  uSeries("consumption", label = "Consumption (MW)", stroke = "#2672b0", width = 2) |>
+  uSeries("nuclear", label = "Nuclear (MW)", stroke = "#e4a701", dash = c(5, 5))
+```
+
+[`uColors()`](https://dreamrs.github.io/uplot/reference/uColors.md) sets
+colors of several series at once. Default colors come from a palette
+that you can change with `options(uPlot.palette = c(...))`. See
+[`vignette("series-options")`](https://dreamrs.github.io/uplot/articles/series-options.md)
+for more (points, fill, paths, bars, …).
+
+## Axes
+
+[`uAxesX()`](https://dreamrs.github.io/uplot/reference/uAxesX.md) and
+[`uAxesY()`](https://dreamrs.github.io/uplot/reference/uAxesY.md)
+configure axes. To use a second y-axis, give a new scale key to a series
+and to an axis:
+
+``` r
+
+uPlot(eco2mix[1:168, c("datetime", "consumption", "wind")]) |>
+  uSeries("wind", scale = "y2") |>
+  uAxesY(label = "Consumption (MW)") |>
+  uAxesY(scale = "y2", side = 1, label = "Wind (MW)", grid = list(show = FALSE))
+```
+
+Format values displayed on axes and in the legend with
+[`vignette("value-formatting")`](https://dreamrs.github.io/uplot/articles/value-formatting.md)
+and
+[`vignette("time-formatting")`](https://dreamrs.github.io/uplot/articles/time-formatting.md).
+
+## Bands
+
+Fill the area between two series with
+[`uBands()`](https://dreamrs.github.io/uplot/reference/uBands.md):
+
+``` r
+
+uPlot(temperatures) |>
+  uOptions(title = "Temperatures in 2022 compared to 2018 - 2021") |>
+  uBands("low", "high", fill = "#8485854D") |>
+  uSeries("temperature", label = "Temperature 2022 (°C)", stroke = "#E15759", width = 2) |>
+  uSeries("low", label = "Low", stroke = "#848585", dash = c(8, 2)) |>
+  uSeries("high", label = "High", stroke = "#848585", dash = c(8, 2)) |>
+  uSeries("average", label = "Average", stroke = "#2672b0")
+```
+
+## Stacked series
+
+Use `stacked = TRUE` to stack series, set a `fill` color to see areas:
+
+``` r
+
+uPlot(eco2mix[1:168, c("datetime", "nuclear", "hydraulic", "wind", "solar")], stacked = TRUE) |>
+  uSeries("nuclear", stroke = "#e4a701", fill = "#e4a70180") |>
+  uSeries("hydraulic", stroke = "#2672b0", fill = "#2672b080") |>
+  uSeries("wind", stroke = "#72cbb7", fill = "#72cbb780") |>
+  uSeries("solar", stroke = "#d66b0d", fill = "#d66b0d80")
+```
+
+Hiding a series from the legend restacks the others.
+
+## Lines and rectangles
+
+Highlight values or periods with
+[`uHookHLine()`](https://dreamrs.github.io/uplot/reference/draw-lines-rectangles.md),
+[`uHookVLine()`](https://dreamrs.github.io/uplot/reference/draw-lines-rectangles.md),
+[`uHookHRect()`](https://dreamrs.github.io/uplot/reference/draw-lines-rectangles.md)
+and
+[`uHookVRect()`](https://dreamrs.github.io/uplot/reference/draw-lines-rectangles.md)
+(each one accepts vectors to draw several elements):
+
+``` r
+
+uPlot(eco2mix[1:48, c("datetime", "consumption")]) |>
+  uHookVRect(
+    xmin = as.POSIXct(c("2012-01-01 18:00", "2012-01-02 18:00")),
+    xmax = as.POSIXct(c("2012-01-01 21:00", "2012-01-02 21:00")),
+    fill = "#E15759",
+    alpha = 0.15
+  ) |>
+  uHookHLine(yintercept = 55000, color = "#59A14F", width = 2, dash = c(6, 4)) |>
+  uHookVLine(xintercept = as.POSIXct("2012-01-02 00:00"), color = "#BAB0AC")
+```
+
+## Scatter plots
+
+[`uScatter()`](https://dreamrs.github.io/uplot/reference/uScatter.md)
+draws points, `color` creates one series by group:
+
+``` r
+
+uScatter(
+  x = iris$Sepal.Length,
+  y = iris$Sepal.Width,
+  color = iris$Species,
+  label_x = "Sepal length",
+  label_y = "Sepal width"
+)
+```
+
+## Plugins
+
+µPlot plugins add features to charts, the following ones are available
+in the package and can be added with `uOptions(plugins = list(...))`.
+
+Tooltip near the cursor (`cursor.focus` must be set to activate a
+series):
+
+``` r
+
+uPlot(temperatures[, c("date", "temperature")]) |>
+  uOptions(plugins = list(JS("tooltipPlugin('{DD}/{MM}/{YYYY}', ' : ')"))) |>
+  uCursor(focus = list(prox = 30))
+```
+
+Legend displayed as a tooltip, and highlight of the column under the
+cursor:
+
+``` r
+
+uPlot(eco2mix[1:48, c("datetime", "nuclear", "wind", "hydraulic")]) |>
+  uOptions(
+    plugins = list(
+      JS("legendAsTooltipPlugin()"),
+      JS("columnHighlightPlugin()")
+    )
+  )
+```
+
+Candlestick chart, data must contain open, high, low and close values
+(in this order):
+
+``` r
+
+consumption <- subset(eco2mix, datetime < as.POSIXct("2012-02-01"))
+consumption$day <- as.Date(format(consumption$datetime, "%Y-%m-%d"))
+ohlc <- do.call(rbind, lapply(
+  X = split(consumption, consumption$day),
+  FUN = function(d) {
+    data.frame(
+      day = d$day[1],
+      open = d$consumption[1],
+      high = max(d$consumption),
+      low = min(d$consumption),
+      close = d$consumption[nrow(d)]
+    )
+  }
+))
+
+uPlot(ohlc) |>
+  uOptions(
+    title = "Daily electricity consumption (MW)",
+    plugins = list(JS("candlestickPlugin()")),
+    # add half a day on each side so that first and last candles are fully visible
+    scales = list(x = list(range = JS("(u, min, max) => [min - 43200, max + 43200]")))
+  )
+```
+
+The wheel zoom plugin is presented in
+[`vignette("zoom-options")`](https://dreamrs.github.io/uplot/articles/zoom-options.md).
+
+## Synchronized charts
+
+Charts sharing the same `sync` key in
+[`uCursor()`](https://dreamrs.github.io/uplot/reference/uCursor.md) have
+their cursors synchronized:
+
+``` r
+
+uPlot(eco2mix[1:168, c("datetime", "consumption")], height = "250px") |>
+  uCursor(sync = list(key = "eco2mix"))
+uPlot(eco2mix[1:168, c("datetime", "wind", "solar")], height = "250px") |>
+  uCursor(sync = list(key = "eco2mix"))
+```
+
+## Large datasets
+
+µPlot is designed to handle a large number of points. To reduce the size
+of HTML documents, data can be compressed with `use_gzipped_json = TRUE`
+(the browser will decompress them):
+
+``` r
+
+uPlot(
+  data = subset(eco2mix, format(datetime, "%Y") == "2022", select = c(datetime, consumption)),
+  use_gzipped_json = TRUE
+) |>
+  uOptions(title = "8,760 hourly values")
+```
+
+With all the data (97,176 points for each of the 10 series),
+`uPlot(eco2mix)` remains fast and fluid.
+
+## Shiny
+
+Use
+[`uPlotOutput()`](https://dreamrs.github.io/uplot/reference/uPlot-shiny.md)
+and
+[`renderUPlot()`](https://dreamrs.github.io/uplot/reference/uPlot-shiny.md)
+in a Shiny application. To update a chart without redrawing it entirely,
+use [`uProxy()`](https://dreamrs.github.io/uplot/reference/uProxy.md)
+with:
+
+- [`uSetData()`](https://dreamrs.github.io/uplot/reference/uSetData.md):
+  replace data,
+- [`uSetSeries()`](https://dreamrs.github.io/uplot/reference/proxy-series.md):
+  show/hide or focus a series,
+- [`uAddSeries()`](https://dreamrs.github.io/uplot/reference/proxy-series.md)
+  /
+  [`uDelSeries()`](https://dreamrs.github.io/uplot/reference/proxy-series.md):
+  add or remove series,
+- [`uSetScale()`](https://dreamrs.github.io/uplot/reference/uSetScale.md):
+  zoom to a range,
+- [`uRedraw()`](https://dreamrs.github.io/uplot/reference/uRedraw.md):
+  redraw the chart,
+- [`uCall()`](https://dreamrs.github.io/uplot/reference/uCall.md): call
+  any other [µPlot
+  method](https://github.com/leeoniya/uPlot/tree/master/docs#api).
+
+``` r
+
+library(shiny)
+library(uPlot)
+
+ui <- fluidPage(
+  selectInput("source", "Energy source:", choices = names(eco2mix)[3:11]),
+  uPlotOutput("chart")
+)
+
+server <- function(input, output, session) {
+  output$chart <- renderUPlot({
+    uPlot(eco2mix[, c("datetime", "nuclear")])
+  })
+  observeEvent(input$source, {
+    uProxy("chart") |>
+      uSetData(eco2mix[, c("datetime", input$source)])
+  }, ignoreInit = TRUE)
+}
+
+shinyApp(ui, server)
+```
+
+## Going further
+
+- [`vignette("series-options")`](https://dreamrs.github.io/uplot/articles/series-options.md):
+  colors, points, fill, paths, bars, bands and several y-axes.
+- [`vignette("time-formatting")`](https://dreamrs.github.io/uplot/articles/time-formatting.md):
+  format dates on axes and in legend, time zones.
+- [`vignette("value-formatting")`](https://dreamrs.github.io/uplot/articles/value-formatting.md):
+  format numbers on axes, in legend and tooltips.
+- [`vignette("zoom-options")`](https://dreamrs.github.io/uplot/articles/zoom-options.md):
+  zoom behavior, wheel zoom and range selector.
+- [µPlot
+  documentation](https://github.com/leeoniya/uPlot/tree/master/docs) and
+  [demos](https://leeoniya.github.io/uPlot/demos/index.html): all
+  options can be used from R with
+  [`uOptions()`](https://dreamrs.github.io/uplot/reference/uOptions.md)
+  and [`JS()`](https://dreamrs.github.io/uplot/reference/JS.md).

@@ -1,0 +1,164 @@
+# uPlot
+
+> R htmlwidget for [µPlot](https://github.com/leeoniya/uPlot) JavaScript
+> library. μPlot is a fast, memory-efficient Canvas 2D-based chart for
+> plotting time series, lines, areas, ohlc & bars.
+
+## Installation
+
+You can install the development version of uPlot from
+[GitHub](https://github.com/dreamRs/uPlot-r) with:
+
+``` r
+
+# install.packages("remotes")
+remotes::install_github("dreamRs/uPlot-r")
+```
+
+## Example
+
+Here’s a time series in hourly steps over 12 years, representing a total
+of 874,584 points (9 series of 97,176).
+
+``` r
+
+library(uPlot)
+uPlot(data = eco2mix[, c(1, 3:11)]) |> 
+  uOptions(
+    title = "Electricity production by sources in France (2012 - 2023)"
+  ) |> 
+  uColors(
+    "bioenergies" = "#156956",
+    "fuel" = "#80549f",
+    "coal" = "#a68832",
+    "solar" = "#d66b0d",
+    "gas" = "#f20809",
+    "wind" = "#72cbb7",
+    "hydraulic" = "#2672b0",
+    "nuclear" = "#e4a701",
+    "pumping" = "#0e4269"
+  )
+```
+
+![uPlot example](reference/figures/uplot.png)
+
+uPlot example
+
+Area ranges examples :
+
+``` r
+
+uPlot(data = temperatures) |> 
+  uOptions(
+    title = "Temperatures in 2022 with range from 2018 to 2021"
+  ) |> 
+  uAxesY(
+    label = "Temperature in degree celsius",
+    values = JS("function(u, vals) {return vals.map(v => v + '°C');}")
+  ) |> 
+  uBands("low", "high", fill = "#8485854D") |> 
+  uSeries("temperature", label = "Temperature (°C)", stroke = "red", width = 2) |> 
+  uSeries("low", label = "Low", stroke = "#848585", dash = c(8, 2)) |> 
+  uSeries("high", label = "High", stroke = "#848585", dash = c(8, 2)) |> 
+  uSeries("average", label = "Average", show = FALSE, stroke = "#111")
+```
+
+![temperature 1 example](reference/figures/temperature1.png)
+
+temperature 1 example
+
+``` r
+
+uPlot(data = temperatures[, c(1, 2, 5)]) |> 
+  uOptions(
+    title = "Temperatures in 2022 compared to average from previous years"
+  ) |> 
+  uAxesY(
+    label = "Temperature in degree celsius",
+    values = JS("function(u, vals) {return vals.map(v => v + '°C');}")
+  ) |> 
+  uBands("temperature", "average", fill = "#F681804D") |>
+  uBands("average", "temperature", fill = "#2F64FF4D") |> 
+  uSeries(
+    serie = "temperature",
+    label = "Temperature 2022", 
+    stroke = "red", 
+    width = 2,
+    value = JS("function(u, v) {return v === null ? '--' : uPlot.fmtNum(v) + '°C';}")
+  ) |> 
+  uSeries(
+    serie = "average",
+    label = "Average 2018-2021",
+    stroke = "black",
+    width = 2,
+    value = JS("function(u, v) {return v === null ? '--' : uPlot.fmtNum(v) + '°C';}")
+  )
+```
+
+![temperature 2 example](reference/figures/temperature2.png)
+
+temperature 2 example
+
+# Package index
+
+## All functions
+
+- [`uHookVLine()`](https://dreamrs.github.io/uplot/reference/draw-lines-rectangles.md)
+  [`uHookHLine()`](https://dreamrs.github.io/uplot/reference/draw-lines-rectangles.md)
+  [`uHookVRect()`](https://dreamrs.github.io/uplot/reference/draw-lines-rectangles.md)
+  [`uHookHRect()`](https://dreamrs.github.io/uplot/reference/draw-lines-rectangles.md)
+  : Hooks for drawing lines and rectangles
+- [`eco2mix`](https://dreamrs.github.io/uplot/reference/eco2mix.md) :
+  eco2mix data
+- [`uSetSeries()`](https://dreamrs.github.io/uplot/reference/proxy-series.md)
+  [`uAddSeries()`](https://dreamrs.github.io/uplot/reference/proxy-series.md)
+  [`uDelSeries()`](https://dreamrs.github.io/uplot/reference/proxy-series.md)
+  : Update chart series
+- [`temperatures`](https://dreamrs.github.io/uplot/reference/temperatures.md)
+  : Temperature data
+- [`uAxesX()`](https://dreamrs.github.io/uplot/reference/uAxesX.md) : X
+  axis configuration
+- [`uAxesY()`](https://dreamrs.github.io/uplot/reference/uAxesY.md) : Y
+  axis configuration
+- [`uBands()`](https://dreamrs.github.io/uplot/reference/uBands.md) :
+  Draw bands between series
+- [`uCall()`](https://dreamrs.github.io/uplot/reference/uCall.md) : Call
+  any uPlot method
+- [`uColors()`](https://dreamrs.github.io/uplot/reference/uColors.md) :
+  Series colors
+- [`uCursor()`](https://dreamrs.github.io/uplot/reference/uCursor.md) :
+  Cursor configuration
+- [`uOptions()`](https://dreamrs.github.io/uplot/reference/uOptions.md)
+  : Options for uPlot
+- [`uPlotOutput()`](https://dreamrs.github.io/uplot/reference/uPlot-shiny.md)
+  [`renderUPlot()`](https://dreamrs.github.io/uplot/reference/uPlot-shiny.md)
+  : Shiny bindings for uPlot
+- [`uPlot()`](https://dreamrs.github.io/uplot/reference/uPlot.md) :
+  uPlot
+- [`uProxy()`](https://dreamrs.github.io/uplot/reference/uProxy.md) :
+  Proxy for uPlot
+- [`uRedraw()`](https://dreamrs.github.io/uplot/reference/uRedraw.md) :
+  Redraw a chart
+- [`uScatter()`](https://dreamrs.github.io/uplot/reference/uScatter.md)
+  : Create a scatter chart
+- [`uSeries()`](https://dreamrs.github.io/uplot/reference/uSeries.md) :
+  Series options
+- [`uSetData()`](https://dreamrs.github.io/uplot/reference/uSetData.md)
+  : Set chart data
+- [`uSetScale()`](https://dreamrs.github.io/uplot/reference/uSetScale.md)
+  : Set the scale of a chart
+
+# Articles
+
+### All vignettes
+
+- [Series
+  options](https://dreamrs.github.io/uplot/articles/series-options.md):
+- [Time
+  formatting](https://dreamrs.github.io/uplot/articles/time-formatting.md):
+- [Introduction to
+  uPlot](https://dreamrs.github.io/uplot/articles/uPlot.md):
+- [Value
+  formatting](https://dreamrs.github.io/uplot/articles/value-formatting.md):
+- [Zoom
+  options](https://dreamrs.github.io/uplot/articles/zoom-options.md):
