@@ -18,6 +18,10 @@
   x series has no stroke anymore.
 - Lines width and dash in `uHook*()` functions are now expressed in CSS
   pixels.
+- `eco2mix` dataset now contains data from January 2025 to December 2026
+  (to reduce the size of the package), a complete version from 2012 is
+  available in the GitHub repository (see
+  [`?eco2mix`](https://dreamrs.github.io/uPlot-r/reference/eco2mix.md)).
 
 ### New features
 
@@ -50,6 +54,7 @@
   (same as `encoding = "gzip"`).
 - Y-axes width now adapts to the length of the labels (unless `size` is
   set), so large values are no longer truncated.
+- New article about performance on the package website.
 - New vignette
   [`vignette("uPlot")`](https://dreamrs.github.io/uPlot-r/articles/uPlot.md)
   presenting the package, existing vignettes have been enriched (bands,

@@ -2,6 +2,7 @@
 
 ### All vignettes
 
+- [Performance](https://dreamrs.github.io/uPlot-r/articles/performance.md):
 - [Series
   options](https://dreamrs.github.io/uPlot-r/articles/series-options.md):
 - [Time

@@ -97,7 +97,7 @@ levels of zoom :
 ``` r
 
 eco2mix |> 
-  subset(format(datetime, "%Y") == "2020", select = c(1, 2, 6)) |> 
+  subset(format(datetime, "%Y") == "2025", select = c(1, 2, 6)) |> 
   uPlot() |>
   uAxesX(
     values = list(
@@ -118,7 +118,7 @@ Custom month names combined with axis formatting:
 ``` r
 
 eco2mix |> 
-  subset(format(datetime, "%Y") == "2020", select = c(1, 2, 6)) |> 
+  subset(format(datetime, "%Y") == "2025", select = c(1, 2, 6)) |> 
   uPlot() |>
   uOptions(
     fmtDate = JS(
@@ -180,7 +180,7 @@ JavaScript library (see <https://day.js.org/docs/en/display/format>):
 ``` r
 
 eco2mix |> 
-  subset(format(datetime, "%Y") == "2020", select = c(1, 2, 6)) |> 
+  subset(format(datetime, "%Y") == "2025", select = c(1, 2, 6)) |> 
   uPlot() |>
   uOptions(
     fmtDate = JS("(tpl) => (date) => dayjs(date).tz('Europe/Paris').format(tpl)")

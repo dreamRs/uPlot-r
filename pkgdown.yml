@@ -2,12 +2,13 @@ pandoc: 3.8.3
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
+  articles/performance: performance.html
   series-options: series-options.html
   time-formatting: time-formatting.html
   uPlot: uPlot.html
   value-formatting: value-formatting.html
   zoom-options: zoom-options.html
-last_built: 2026-12-12T13:48Z
+last_built: 2026-12-12T14:56Z
 urls:
   reference: https://dreamrs.github.io/uPlot-r/reference
   article: https://dreamrs.github.io/uPlot-r/articles

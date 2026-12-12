@@ -108,12 +108,10 @@ The slider is synchronized with the other zoom actions.
 
 ``` r
 
-eco2mix |>
-  subset(datetime >= as.POSIXct("2021-01-01"), select = c(datetime, consumption)) |>
-  uPlot() |>
+uPlot(eco2mix[, c("datetime", "consumption")]) |>
   uRangeSelector(
-    start = as.POSIXct("2022-01-01"),
-    end = as.POSIXct("2022-01-31")
+    start = as.POSIXct("2026-01-01"),
+    end = as.POSIXct("2026-01-31")
   )
 ```
 

@@ -15,7 +15,9 @@ library(uPlot)
 The package comes with two datasets used in the examples below:
 
 - `eco2mix`: hourly electricity consumption and production by source in
-  France (2012 - 2023).
+  France (2025 - 2026, a complete version from 2012 is used in the
+  [performance
+  article](https://dreamrs.github.io/uPlot-r/articles/performance.html)).
 - `temperatures`: daily temperatures in France in 2022, with lowest,
   highest and average temperatures observed from 2018 to 2021.
 
@@ -63,7 +65,7 @@ JavaScript functions:
 
 uPlot(eco2mix[1:168, c("datetime", "consumption")]) |>
   uOptions(
-    title = "Electricity consumption in France - first week of 2012",
+    title = "Electricity consumption in France - first week of 2025",
     legend = list(live = FALSE)
   )
 ```
@@ -156,13 +158,13 @@ and
 
 uPlot(eco2mix[1:48, c("datetime", "consumption")]) |>
   uHookVRect(
-    xmin = as.POSIXct(c("2012-01-01 18:00", "2012-01-02 18:00")),
-    xmax = as.POSIXct(c("2012-01-01 21:00", "2012-01-02 21:00")),
+    xmin = as.POSIXct(c("2025-01-01 18:00", "2025-01-02 18:00")),
+    xmax = as.POSIXct(c("2025-01-01 21:00", "2025-01-02 21:00")),
     fill = "#E15759",
     alpha = 0.15
   ) |>
-  uHookHLine(yintercept = 55000, color = "#59A14F", width = 2, dash = c(6, 4)) |>
-  uHookVLine(xintercept = as.POSIXct("2012-01-02 00:00"), color = "#BAB0AC")
+  uHookHLine(yintercept = 65000, color = "#59A14F", width = 2, dash = c(6, 4)) |>
+  uHookVLine(xintercept = as.POSIXct("2025-01-02 00:00"), color = "#BAB0AC")
 ```
 
 ## Scatter plots
@@ -227,8 +229,9 @@ Candlestick chart, data must contain open, high, low and close values
 
 ``` r
 
-consumption <- subset(eco2mix, datetime < as.POSIXct("2012-02-01"))
-consumption$day <- as.Date(format(consumption$datetime, "%Y-%m-%d"))
+consumption <- subset(eco2mix, datetime < as.POSIXct("2025-02-01", tz = "Europe/Paris"))
+#> Warning in .check_tzones(e1, e2): 'tzone' attributes are inconsistent
+consumption$day <- as.Date(format(consumption$datetime, "%Y-%m-%d", tz = "Europe/Paris"))
 ohlc <- do.call(rbind, lapply(
   X = split(consumption, consumption$day),
   FUN = function(d) {
@@ -281,17 +284,19 @@ with few decimals are stored as small integers.
 
 ``` r
 
-eco2mix |>
-  subset(datetime >= as.POSIXct("2021-01-01"), select = c(datetime, consumption, nuclear)) |>
-  uPlot() |>
+uPlot(eco2mix[, c("datetime", "consumption", "nuclear")]) |>
   uOptions(title = "2 years of hourly data") |>
-  uRangeSelector(start = as.POSIXct("2022-12-01"))
+  uRangeSelector(start = as.POSIXct("2026-11-01"))
 ```
 
-With all the data (97,176 points for each of the 10 series),
-`uPlot(eco2mix)` remains fast and fluid. Use the `encoding` argument of
+With the complete version of the dataset (15 years, more than 1.3
+million values), the chart remains fast and fluid. Use the `encoding`
+argument of
 [`uPlot()`](https://dreamrs.github.io/uPlot-r/reference/uPlot.md) to
-choose the format (`"json"`, `"binary"` or `"gzip"`).
+choose the format (`"json"`, `"binary"` or `"gzip"`), see the
+[performance
+article](https://dreamrs.github.io/uPlot-r/articles/performance.html)
+for more details.
 
 ## Shiny
 
@@ -352,6 +357,8 @@ shinyApp(ui, server)
   format numbers on axes, in legend and tooltips.
 - [`vignette("zoom-options")`](https://dreamrs.github.io/uPlot-r/articles/zoom-options.md):
   zoom behavior, wheel zoom and range selector.
+- [Performance](https://dreamrs.github.io/uPlot-r/articles/performance.html):
+  how data are sent to the browser and tips for large datasets.
 - [µPlot
   documentation](https://github.com/leeoniya/uPlot/tree/master/docs) and
   [demos](https://leeoniya.github.io/uPlot/demos/index.html): all
