@@ -4,14 +4,14 @@
 \alias{uSetScale}
 \title{Set the scale of a chart}
 \usage{
-uSetScale(uplot, min, max, scaleKey = "x")
+uSetScale(uplot, min, max, scale = "x")
 }
 \arguments{
 \item{uplot}{Chart created with \code{\link[=uProxy]{uProxy()}}.}
 
 \item{min, max}{Minimum and maximum values to display on the scale.}
 
-\item{scaleKey}{Scale key: "x" or "y".}
+\item{scale}{Scale key: \code{"x"}, \code{"y"} or another scale defined in the chart.}
 }
 \value{
 An \code{htmlwidget} object of class \code{"uPlot"} or a \code{uProxy} object.

@@ -26,11 +26,11 @@ server <- function(input, output, session) {
       )
     ) |>
       uSeries(
-        serie = "datetime",
+        series = "datetime",
         label = "Datetime"
       ) |>
       uSeries(
-        serie = input$variable,
+        series = input$variable,
         label = paste(input$variable, "(MW)"),
         stroke = "#0174DF"
       )

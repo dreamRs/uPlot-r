@@ -21,7 +21,7 @@ library(uPlot)
 
 ## Series Colors
 
-To color a serie, use `stroke` argument in `uSeries()`:
+To color a series, use `stroke` argument in `uSeries()`:
 
 ```{r series-colors-1}
 uPlot(eco2mix[1:50, c("datetime", "wind", "hydraulic")]) |> 
@@ -73,7 +73,7 @@ Or customize them with:
 ```{r points-customize}
 uPlot(eco2mix[1:50, c("datetime", "hydraulic")]) |> 
   uSeries(
-    serie = "hydraulic",
+    series = "hydraulic",
     points = list(size = 15, fill = "red", stroke = "blue", width = 3)
   )
 ```
@@ -94,7 +94,7 @@ uPlot(eco2mix[1:50, c("datetime", "hydraulic")]) |>
 
 ## Paths
 
-Use `path` argument to modify serie appearance. Default is linear path:
+Use `paths` argument to modify series appearance. Default is linear path:
 
 ```{r linear-path}
 uPlot(eco2mix[1:50, c("datetime", "hydraulic")]) |> 
@@ -153,7 +153,7 @@ Multiple options in the same time:
 ```{r}
 uPlot(eco2mix[1:50, c("datetime", "hydraulic")]) |> 
   uSeries(
-    serie = "hydraulic", 
+    series = "hydraulic", 
     paths = JS("uPlot.paths.bars({align: 1, size: [1]})"),
     stroke = "#FFF", 
     fill = "#2672b0",

@@ -49,6 +49,18 @@ const setAxesSize = (options) => {
   options.axes = axes;
 };
 
+const toArray = (x) => (x == null ? [] : Array.isArray(x) ? x.slice() : [x]);
+
+// Index of a series targeted by a proxy method (by name or by index)
+const seriesIndex = (plot, obj) => {
+  if (obj.seriesName == null) return obj.seriesIdx;
+  const names = plot._seriesNames || [];
+  let idx = names.indexOf(obj.seriesName);
+  if (idx < 0) idx = plot.series.findIndex((s) => s.label === obj.seriesName);
+  if (idx < 0) console.warn("uPlot: series '" + obj.seriesName + "' not found");
+  return idx;
+};
+
 const getExtrasHeight = (u) => {
   let h = 0;
   const extras = u.root.querySelectorAll(".u-legend, .u-title, .u-range-selector");
@@ -106,7 +118,7 @@ HTMLWidgets.widget({
             rangeSelectorPlugin(x.rangeSelector),
           );
         }
-        data = utils.decodeData(x.config.data, x.use_gzipped_json);
+        data = utils.decodeData(x.config.data, x.encoding === "gzip");
         if (x.stacked) {
           if (!options.hooks) options.hooks = {};
           options.hooks.init = [].concat(options.hooks.init || [], [
@@ -124,6 +136,8 @@ HTMLWidgets.widget({
         } else {
           plot = new uPlot(options, data, attach);
         }
+        // names of data columns, to find series by name in proxy methods
+        plot._seriesNames = toArray(x.series_nms);
       },
       getWidget: function () {
         return plot;
@@ -149,25 +163,34 @@ if (HTMLWidgets.shinyMode) {
   Shiny.addCustomMessageHandler("uplot-setData", function (obj) {
     var plot = utils.getWidget(obj.id);
     if (plot) {
+      if (obj.names != null) plot._seriesNames = toArray(obj.names);
       plot.setData(utils.decodeData(obj.data));
     }
   });
   Shiny.addCustomMessageHandler("uplot-setSeries", function (obj) {
     var plot = utils.getWidget(obj.id);
     if (plot) {
-      plot.setSeries(obj.seriesIdx, obj.options);
+      const idx = seriesIndex(plot, obj);
+      if (idx >= 0) plot.setSeries(idx, obj.options);
     }
   });
   Shiny.addCustomMessageHandler("uplot-addSeries", function (obj) {
     var plot = utils.getWidget(obj.id);
     if (plot) {
       plot.addSeries(obj.options, obj.seriesIdx);
+      if (plot._seriesNames) {
+        plot._seriesNames.splice(obj.seriesIdx, 0, obj.options.label || null);
+      }
     }
   });
   Shiny.addCustomMessageHandler("uplot-delSeries", function (obj) {
     var plot = utils.getWidget(obj.id);
     if (plot) {
-      plot.delSeries(obj.seriesIdx);
+      const idx = seriesIndex(plot, obj);
+      if (idx >= 0) {
+        plot.delSeries(idx);
+        if (plot._seriesNames) plot._seriesNames.splice(idx, 1);
+      }
     }
   });
   Shiny.addCustomMessageHandler("uplot-setScale", function (obj) {

@@ -59,3 +59,31 @@ test_that("proxy-only functions warn on uPlot objects", {
   expect_warning(uSetScale(p, 1, 2), "uProxy")
   expect_error(uCall(p, "redraw"), "uProxy")
 })
+
+test_that("proxy series can be targeted by name or by index", {
+  session <- fake_session()
+  proxy <- uProxy("plot", session = session)
+  uSetSeries(proxy, "wind", show = FALSE)
+  msg <- last_message(session)$message
+  expect_identical(msg$seriesName, "wind")
+  expect_null(msg$seriesIdx)
+  uDelSeries(proxy, "wind")
+  expect_identical(last_message(session)$message$seriesName, "wind")
+  uDelSeries(proxy, 3)
+  expect_identical(last_message(session)$message$seriesIdx, 2)
+  expect_error(uSetSeries(proxy, c("a", "b")), "'series'")
+  expect_error(uAddSeries(proxy, "a"), "'index'")
+})
+
+test_that("proxy uSetData() sends series names, uRedraw() and uSetScale() use snake_case", {
+  session <- fake_session()
+  proxy <- uProxy("plot", session = session)
+  uSetData(proxy, temperatures[1:3, 1:2])
+  expect_identical(last_message(session)$message$names, c("date", "temperature"))
+  uRedraw(proxy, rebuild_paths = FALSE, recalc_axes = TRUE)
+  msg <- last_message(session)$message
+  expect_false(msg$rebuildPaths)
+  expect_true(msg$recalcAxes)
+  uSetScale(proxy, 1, 2, scale = "y")
+  expect_identical(last_message(session)$message$scaleKey, "y")
+})

@@ -59,21 +59,21 @@ is_proxy <- function(uplot) {
 #' Redraw a chart
 #'
 #' @param uplot Proxy for a chart created with [uProxy()].
-#' @param rebuildPaths If `FALSE` use cached series.
-#' @param recalcAxes Recalculate axes.
+#' @param rebuild_paths If `FALSE` use cached series paths.
+#' @param recalc_axes Recalculate axes.
 #'
 #' @return An `htmlwidget` object of class `"uPlot"` or a `uProxy` object.
 #' @export
 #'
 #'
 #' @example examples/shiny-proxy-series-deladd.R
-uRedraw <- function(uplot, rebuildPaths = TRUE, recalcAxes = TRUE) {
+uRedraw <- function(uplot, rebuild_paths = TRUE, recalc_axes = TRUE) {
   if (is_proxy(uplot)) {
     proxy <- .call_proxy(
       proxy = uplot,
       name = "redraw",
-      rebuildPaths = rebuildPaths,
-      recalcAxes = recalcAxes
+      rebuildPaths = rebuild_paths,
+      recalcAxes = recalc_axes
     )
     return(proxy)
   }
@@ -102,10 +102,12 @@ uRedraw <- function(uplot, rebuildPaths = TRUE, recalcAxes = TRUE) {
 uSetData <- function(uplot, data, encoding = c("auto", "json", "binary")) {
   if (is_proxy(uplot)) {
     encoding <- match.arg(encoding)
+    data <- as_uplot_data(data)
     proxy <- .call_proxy(
       proxy = uplot,
       name = "setData",
-      data = encode_data(as_uplot_data(data), encoding = encoding)
+      data = encode_data(data, encoding = encoding),
+      names = attr(data, ".nms")
     )
     return(proxy)
   }
@@ -117,8 +119,6 @@ uSetData <- function(uplot, data, encoding = c("auto", "json", "binary")) {
   } else {
     encoding <- match.arg(encoding)
   }
-  if (isTRUE(uplot$x$use_gzipped_json))
-    encoding <- "gzip"
   uplot$x$config$data <- encode_data(data, encoding = encoding)
   if (!is.null(series_nms))
     uplot$x$series_nms <- series_nms
@@ -132,7 +132,9 @@ uSetData <- function(uplot, data, encoding = c("auto", "json", "binary")) {
 #' Update chart series
 #'
 #' @param uplot Chart created with [uPlot()] or [uProxy()].
-#' @param seriesIdx Index of the serie to set.
+#' @param series Name (column's name in data) or index of the series
+#'  (the first series, index 1, is the x-axis).
+#' @param index Position of the new series (index 1 is the x-axis).
 #' @param show,focus Toggles series visibility or focus.
 #' @param ... Options for the series, see [uSeries()].
 #'
@@ -143,14 +145,14 @@ uSetData <- function(uplot, data, encoding = c("auto", "json", "binary")) {
 #'
 #' @example examples/shiny-proxy-series-visibility.R
 #' @example examples/shiny-proxy-series-deladd.R
-uSetSeries <- function(uplot, seriesIdx, show = NULL, focus = NULL) {
+uSetSeries <- function(uplot, series, show = NULL, focus = NULL) {
+  check_series(series)
   if (is_proxy(uplot)) {
-    proxy <- .call_proxy(
-      proxy = uplot,
-      name = "setSeries",
-      seriesIdx = seriesIdx - 1,
-      options = drop_nulls(list(show = show, focus = focus))
-    )
+    proxy <- do.call(.call_proxy, c(
+      list(proxy = uplot, name = "setSeries"),
+      proxy_series(series),
+      list(options = drop_nulls(list(show = show, focus = focus)))
+    ))
     return(proxy)
   }
   check_uplot(uplot)
@@ -161,31 +163,32 @@ uSetSeries <- function(uplot, seriesIdx, show = NULL, focus = NULL) {
 #' @export
 #'
 #' @rdname proxy-series
-uAddSeries <- function(uplot, seriesIdx, ...) {
+uAddSeries <- function(uplot, index, ...) {
+  stopifnot("'index' must be a number" = is.numeric(index) && length(index) == 1)
   if (is_proxy(uplot)) {
     proxy <- .call_proxy(
       proxy = uplot,
       name = "addSeries",
-      seriesIdx = seriesIdx - 1,
+      seriesIdx = index - 1,
       options = list(...)
     )
     return(proxy)
   }
   check_uplot(uplot)
-  uplot <- uSeries(uplot, serie = seriesIdx, ...)
+  uplot <- uSeries(uplot, series = index, ...)
   return(uplot)
 }
 
 #' @export
 #'
 #' @rdname proxy-series
-uDelSeries <- function(uplot, seriesIdx) {
+uDelSeries <- function(uplot, series) {
+  check_series(series)
   if (is_proxy(uplot)) {
-    proxy <- .call_proxy(
-      proxy = uplot,
-      name = "delSeries",
-      seriesIdx = seriesIdx - 1
-    )
+    proxy <- do.call(.call_proxy, c(
+      list(proxy = uplot, name = "delSeries"),
+      proxy_series(series)
+    ))
     return(proxy)
   }
   check_uplot(uplot)
@@ -200,20 +203,20 @@ uDelSeries <- function(uplot, seriesIdx) {
 #'
 #' @param uplot Chart created with [uProxy()].
 #' @param min,max Minimum and maximum values to display on the scale.
-#' @param scaleKey Scale key: "x" or "y".
+#' @param scale Scale key: `"x"`, `"y"` or another scale defined in the chart.
 #'
 #' @return An `htmlwidget` object of class `"uPlot"` or a `uProxy` object.
 #' @export
 #'
 #' @example examples/shiny-proxy-setscale.R
-uSetScale <- function(uplot, min, max, scaleKey = "x") {
+uSetScale <- function(uplot, min, max, scale = "x") {
   min <- to_num(min)
   max <- to_num(max)
   if (is_proxy(uplot)) {
     proxy <- .call_proxy(
       proxy = uplot,
       name = "setScale",
-      scaleKey = scaleKey,
+      scaleKey = scale,
       limits = list(min = min, max = max)
     )
     return(proxy)
@@ -249,4 +252,14 @@ uCall <- function(proxy, method, ...) {
     method = method,
     args = list(...)
   )
+}
+
+
+# Series targeted in proxy messages: by name (resolved in JavaScript) or by index
+proxy_series <- function(series) {
+  if (is.character(series)) {
+    list(seriesName = series)
+  } else {
+    list(seriesIdx = series - 1)
+  }
 }

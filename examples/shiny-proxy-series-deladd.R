@@ -36,15 +36,15 @@ server <- function(input, output, session) {
 
   observeEvent(input$update, {
     uProxy("plot") |>
-      # First delete existing serie
-      uDelSeries(seriesIdx = 2) |>
+      # First delete existing series
+      uDelSeries(series = 2) |>
       # Then add with new parameters
       uAddSeries(
-        seriesIdx = 2,
+        index = 2,
         label = input$label,
         stroke = input$stroke
       ) |>
-      uRedraw(rebuildPaths = TRUE, recalcAxes = FALSE)
+      uRedraw(rebuild_paths = TRUE, recalc_axes = FALSE)
   })
 
 }

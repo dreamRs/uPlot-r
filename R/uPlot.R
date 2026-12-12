@@ -7,7 +7,9 @@
 #' @param options Options to generate the plot.
 #'  If no series options are provided, series are colored using the palette
 #'  defined with `options(uPlot.palette = c(...))` (a default palette is used otherwise).
-#' @param ... Additional arguments. Use `stacked = TRUE` to stack series.
+#' @param ... Currently ignored, reserved for future use.
+#' @param stacked Stack series: each series is drawn on top of the previous ones
+#'  (set a `fill` color on series with [uSeries()] to display areas).
 #' @param encoding How data are sent to the browser:
 #'  * `"auto"` (default): `"binary"` for large data (from 10,000 values), `"json"` otherwise.
 #'  * `"json"`: data are serialized in JSON.
@@ -16,8 +18,6 @@
 #'   x values (e.g. hourly data) are sent as a start and a step only, and values with few
 #'   decimals are stored as small integers (1, 2 or 4 bytes instead of 8).
 #'  * `"gzip"`: gzipped JSON, see [jsonlite::as_gzjson_b64()].
-#' @param use_gzipped_json Use [jsonlite::as_gzjson_b64()] to compress JSON data,
-#'  same as `encoding = "gzip"`.
 #' @param width,height A numeric input in pixels.
 #' @param elementId Use an explicit element ID for the widget.
 #'
@@ -45,19 +45,15 @@
 uPlot <- function(data = NULL,
                   options = list(),
                   ...,
+                  stacked = FALSE,
                   encoding = c("auto", "json", "binary", "gzip"),
-                  use_gzipped_json = FALSE,
                   width = NULL,
                   height = NULL,
                   elementId = NULL) {
 
   options <- as.list(options)
   encoding <- match.arg(encoding)
-  if (isTRUE(use_gzipped_json))
-    encoding <- "gzip"
-  args <- list(...)
-  stacked <- isTRUE(args$stacked)
-  args$stacked <- NULL
+  stopifnot("'stacked' must be TRUE or FALSE" = isTRUE(stacked) || isFALSE(stacked))
   data <- as_uplot_data(data)
   series_nms <- attr(data, ".nms")
   if (is.null(options$series)) {
@@ -71,14 +67,10 @@ uPlot <- function(data = NULL,
   }
 
   x <- list(
-    config = c(
-      list(
-        data = encode_data(data, encoding = encoding),
-        options = options
-      ),
-      args
+    config = list(
+      data = encode_data(data, encoding = encoding),
+      options = options
     ),
-    use_gzipped_json = identical(encoding, "gzip"),
     encoding = encoding,
     stacked = stacked,
     series_nms = series_nms

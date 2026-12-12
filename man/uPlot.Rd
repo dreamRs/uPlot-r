@@ -8,8 +8,8 @@ uPlot(
   data = NULL,
   options = list(),
   ...,
+  stacked = FALSE,
   encoding = c("auto", "json", "binary", "gzip"),
-  use_gzipped_json = FALSE,
   width = NULL,
   height = NULL,
   elementId = NULL
@@ -23,7 +23,10 @@ a \code{data.frame} where first column is the x-axis and the others the series t
 If no series options are provided, series are colored using the palette
 defined with \code{options(uPlot.palette = c(...))} (a default palette is used otherwise).}
 
-\item{...}{Additional arguments. Use \code{stacked = TRUE} to stack series.}
+\item{...}{Currently ignored, reserved for future use.}
+
+\item{stacked}{Stack series: each series is drawn on top of the previous ones
+(set a \code{fill} color on series with \code{\link[=uSeries]{uSeries()}} to display areas).}
 
 \item{encoding}{How data are sent to the browser:
 \itemize{
@@ -35,9 +38,6 @@ x values (e.g. hourly data) are sent as a start and a step only, and values with
 decimals are stored as small integers (1, 2 or 4 bytes instead of 8).
 \item \code{"gzip"}: gzipped JSON, see \code{\link[jsonlite:as_gzjson_b64]{jsonlite::as_gzjson_b64()}}.
 }}
-
-\item{use_gzipped_json}{Use \code{\link[jsonlite:as_gzjson_b64]{jsonlite::as_gzjson_b64()}} to compress JSON data,
-same as \code{encoding = "gzip"}.}
 
 \item{width, height}{A numeric input in pixels.}
 

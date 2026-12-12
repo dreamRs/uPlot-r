@@ -9,7 +9,7 @@ ui <- fluidPage(
     column(
       width = 4,
       checkboxGroupInput(
-        inputId = "serie",
+        inputId = "series",
         label = "Show series",
         choices = names(eco2mix)[-c(1, 2)],
         selected = "fuel"
@@ -26,24 +26,23 @@ server <- function(input, output, session) {
 
   output$plot <- renderUPlot({
     uPlot(data = eco2mix[1:1500, -2]) |>
-      uSeries(serie = "fuel", show = TRUE) |>
-      uSeries(serie = "coal", show = FALSE) |>
-      uSeries(serie = "gas", show = FALSE) |>
-      uSeries(serie = "nuclear", show = FALSE) |>
-      uSeries(serie = "wind", show = FALSE) |>
-      uSeries(serie = "solar", show = FALSE) |>
-      uSeries(serie = "hydraulic", show = FALSE) |>
-      uSeries(serie = "pumping", show = FALSE) |>
-      uSeries(serie = "bioenergies", show = FALSE)
+      uSeries(series = "fuel", show = TRUE) |>
+      uSeries(series = "coal", show = FALSE) |>
+      uSeries(series = "gas", show = FALSE) |>
+      uSeries(series = "nuclear", show = FALSE) |>
+      uSeries(series = "wind", show = FALSE) |>
+      uSeries(series = "solar", show = FALSE) |>
+      uSeries(series = "hydraulic", show = FALSE) |>
+      uSeries(series = "pumping", show = FALSE) |>
+      uSeries(series = "bioenergies", show = FALSE)
   })
 
-  observeEvent(input$serie, {
-    series <- names(eco2mix)[-c(1, 2)]
-    for (idx in seq_along(series)) {
+  observeEvent(input$series, {
+    for (series in names(eco2mix)[-c(1, 2)]) {
       uProxy("plot") |>
         uSetSeries(
-          seriesIdx = idx + 1, # +1 because because first serie is datetime
-          show = series[idx] %in% input$serie
+          series = series, # series can be targeted by name or by index
+          show = series %in% input$series
         )
     }
   }, ignoreInit = TRUE, ignoreNULL = FALSE)

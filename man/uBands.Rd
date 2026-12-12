@@ -9,9 +9,9 @@ uBands(uplot, lower, upper, fill, ...)
 \arguments{
 \item{uplot}{Chart created with \code{\link[=uPlot]{uPlot()}}.}
 
-\item{lower}{Name of the lower serie.}
+\item{lower}{Name of the lower series.}
 
-\item{upper}{Name of the upper serie.}
+\item{upper}{Name of the upper series.}
 
 \item{fill}{Fill color.}
 

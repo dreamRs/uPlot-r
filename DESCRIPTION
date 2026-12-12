@@ -1,6 +1,6 @@
 Package: uPlot
-Title: Fast Interactive Charts with 'µPlot' 'JavaScript' Library
-Version: 0.0.0.9900
+Title: Fast Interactive Charts with 'uPlot' 'JavaScript' Library
+Version: 0.1.0
 Authors@R: 
     c(person(given = "Victor",
              family = "Perrier",
@@ -13,13 +13,42 @@ Authors@R:
              family = "Sorokin",
              role = "cph",
              email = "leeoniya@gmail.com",
-             comment = "µPlot.js author"))
-Description: An interface for 'µPlot' 'JavaScript' library in R.
-    'µPlot' is a fast, memory-efficient Canvas 2D-based chart for plotting time series, lines, areas, ohlc & bars.
+             comment = "uPlot JavaScript library"),
+      person(given = "iamkun",
+             role = "cph",
+             comment = "dayjs JavaScript library"),
+      person(given = "Vitaly",
+             family = "Puzrin",
+             role = "cph",
+             comment = "pako JavaScript library"),
+      person(given = "Andrei",
+             family = "Tuputcyn",
+             role = "cph",
+             comment = "pako JavaScript library"),
+      person(given = "Jean-loup",
+             family = "Gailly",
+             role = "cph",
+             comment = "zlib, ported in pako"),
+      person(given = "Mark",
+             family = "Adler",
+             role = "cph",
+             comment = "zlib, ported in pako"),
+      person(family = "JS Foundation and other contributors",
+             role = "cph",
+             comment = "webpack, css-loader and style-loader runtime code"))
+Description: Create fast and interactive charts in R with the 'uPlot'
+    'JavaScript' library (<https://github.com/leeoniya/uPlot>), a small,
+    fast and memory-efficient Canvas 2D-based library for plotting time
+    series, lines, areas and bars. Charts can display millions of points,
+    and can be used in 'R Markdown' documents and 'Shiny' applications,
+    with functions to update charts without redrawing them. Extra features
+    include tooltips, range selector, bands, stacked series and annotations.
 License: MIT + file LICENSE
-URL: https://github.com/dreamRs/uPlot-r
+Copyright: See file inst/COPYRIGHTS
+URL: https://github.com/dreamRs/uPlot-r, https://dreamrs.github.io/uPlot-r/
 BugReports: https://github.com/dreamRs/uPlot-r/issues
 Encoding: UTF-8
+Language: en-US
 Roxygen: list(markdown = TRUE)
 Imports: 
     htmlwidgets,

@@ -24,11 +24,12 @@ test_that("stacked argument is passed to the widget", {
   p <- uPlot(temperatures, stacked = TRUE)
   expect_true(p$x$stacked)
   expect_null(p$x$config$stacked)
+  expect_error(uPlot(temperatures, stacked = "yes"), "stacked")
 })
 
 test_that("gzipped data encode NA as null without rounding", {
   df <- data.frame(x = c(1, 2, 3), y = c(1.123456789, NA, 3))
-  p <- uPlot(df, use_gzipped_json = TRUE)
+  p <- uPlot(df, encoding = "gzip")
   expect_type(p$x$config$data, "character")
   json <- rawToChar(memDecompress(jsonlite::base64_dec(p$x$config$data), "gzip"))
   expect_identical(json, "[[1,2,3],[1.123456789,null,3]]")
@@ -41,8 +42,8 @@ test_that("uSetData() updates data and series names", {
   expect_silent(uColors(p, low = "blue"))
 })
 
-test_that("uSetData() keeps data compressed when use_gzipped_json = TRUE", {
-  p <- uPlot(temperatures, use_gzipped_json = TRUE) |> uSetData(temperatures[1:10, ])
+test_that("uSetData() keeps data compressed when encoding = 'gzip'", {
+  p <- uPlot(temperatures, encoding = "gzip") |> uSetData(temperatures[1:10, ])
   expect_type(p$x$config$data, "character")
 })
 
@@ -87,4 +88,10 @@ test_that("uSetData() accepts a list", {
   p <- uPlot(temperatures) |> uSetData(list(1:3, 4:6))
   expect_length(p$x$config$data, 2)
   expect_identical(p$x$series_nms, names(temperatures))
+})
+
+test_that("uScatter() accepts an encoding", {
+  p <- uScatter(cars$speed, cars$dist, encoding = "gzip")
+  expect_type(p$x$config$data, "character")
+  expect_error(uScatter(cars$speed, cars$dist, encoding = "binary"))
 })

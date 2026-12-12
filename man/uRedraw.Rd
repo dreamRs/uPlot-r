@@ -4,14 +4,14 @@
 \alias{uRedraw}
 \title{Redraw a chart}
 \usage{
-uRedraw(uplot, rebuildPaths = TRUE, recalcAxes = TRUE)
+uRedraw(uplot, rebuild_paths = TRUE, recalc_axes = TRUE)
 }
 \arguments{
 \item{uplot}{Proxy for a chart created with \code{\link[=uProxy]{uProxy()}}.}
 
-\item{rebuildPaths}{If \code{FALSE} use cached series.}
+\item{rebuild_paths}{If \code{FALSE} use cached series paths.}
 
-\item{recalcAxes}{Recalculate axes.}
+\item{recalc_axes}{Recalculate axes.}
 }
 \value{
 An \code{htmlwidget} object of class \code{"uPlot"} or a \code{uProxy} object.
@@ -58,15 +58,15 @@ server <- function(input, output, session) {
 
   observeEvent(input$update, {
     uProxy("plot") |>
-      # First delete existing serie
-      uDelSeries(seriesIdx = 2) |>
+      # First delete existing series
+      uDelSeries(series = 2) |>
       # Then add with new parameters
       uAddSeries(
-        seriesIdx = 2,
+        index = 2,
         label = input$label,
         stroke = input$stroke
       ) |>
-      uRedraw(rebuildPaths = TRUE, recalcAxes = FALSE)
+      uRedraw(rebuild_paths = TRUE, recalc_axes = FALSE)
   })
 
 }

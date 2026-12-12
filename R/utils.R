@@ -170,10 +170,6 @@ encode_binary <- function(data) {
 encode_data <- function(data, encoding = "json") {
   if (is.null(data))
     return(data)
-  if (isTRUE(encoding)) # compatibility: use_gzipped_json = TRUE
-    encoding <- "gzip"
-  if (isFALSE(encoding))
-    encoding <- "json"
   if (identical(encoding, "gzip")) {
     attr(data, ".nms") <- NULL
     return(as_gzjson_b64(data, na = "null", digits = NA))
@@ -200,3 +196,4 @@ to_num <- function(x) {
     as.numeric(x)
   }
 }
+

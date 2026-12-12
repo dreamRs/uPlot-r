@@ -44,7 +44,7 @@ server <- function(input, output, session) {
 
   output$plot <- renderUPlot({
     uPlot(data = eco2mix[, c("datetime", "fuel")]) |>
-      uSeries(serie = "fuel", label = "Production (MW)", stroke = "blue")
+      uSeries(series = "fuel", label = "Production (MW)", stroke = "blue")
   })
 
   observeEvent(input$variable, {

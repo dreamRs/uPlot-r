@@ -63,8 +63,6 @@ test_that("encoding can be forced", {
   expect_true(p$x$config$data$binary)
   p <- uPlot(temperatures, encoding = "gzip")
   expect_type(p$x$config$data, "character")
-  expect_true(p$x$use_gzipped_json)
-  p <- uPlot(temperatures, use_gzipped_json = TRUE)
   expect_identical(p$x$encoding, "gzip")
 })
 

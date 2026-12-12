@@ -28,7 +28,8 @@ uOptions <- function(uplot, ...) {
 #' Series options
 #'
 #' @param uplot Chart created with [uPlot()].
-#' @param serie Name (column's name in data) or index of the serie.
+#' @param series Name (column's name in data) or index of the series
+#'  (the first series, index 1, is the x-axis).
 #' @param label Label to display in legend.
 #' @param stroke Stroke color of the line.
 #' @param ... Other options.
@@ -39,21 +40,19 @@ uOptions <- function(uplot, ...) {
 #' @importFrom utils modifyList
 #'
 #' @example examples/ex-uSeries.R
-uSeries <- function(uplot, serie, label = NULL, stroke = NULL, ...) {
+uSeries <- function(uplot, series, label = NULL, stroke = NULL, ...) {
   check_uplot(uplot)
-  stopifnot(
-    "'serie' must be a character or a numeric of length 1" = identical(length(serie), 1L) && (is.character(serie) || is.numeric(serie))
-  )
-  if (is.character(serie)) {
-    serie_index <- find_serie_index(uplot, serie)
+  check_series(series)
+  if (is.character(series)) {
+    index <- find_series_index(uplot, series)
   } else {
-    serie_index <- as.integer(serie)
+    index <- as.integer(series)
   }
-  series <- uplot$x$config$options$series
-  current <- if (serie_index <= length(series)) series[[serie_index]] else NULL
+  opts_series <- uplot$x$config$options$series
+  current <- if (index <= length(opts_series)) opts_series[[index]] else NULL
   if (is.null(current))
     current <- list()
-  uplot$x$config$options$series[[serie_index]] <- modifyList(
+  uplot$x$config$options$series[[index]] <- modifyList(
     x = current,
     val = drop_nulls(list(
       label = label,
@@ -65,11 +64,17 @@ uSeries <- function(uplot, serie, label = NULL, stroke = NULL, ...) {
 }
 
 
-find_serie_index <- function(uplot, name) {
+find_series_index <- function(uplot, name) {
   index <- which(uplot$x$series_nms == name)
   if (length(index) < 1)
-    stop("uSeries: serie '", name, "' not found.")
+    stop("series '", name, "' not found.", call. = FALSE)
   return(index)
+}
+
+check_series <- function(series) {
+  stopifnot(
+    "'series' must be a character or a numeric of length 1" = identical(length(series), 1L) && (is.character(series) || is.numeric(series))
+  )
 }
 
 
@@ -97,7 +102,7 @@ find_serie_index <- function(uplot, name) {
 uColors <- function(uplot, ...) {
   args <- list(...)
   for (i in seq_along(args)) {
-    uplot <- uSeries(uplot, serie = names(args)[i], stroke = args[[i]])
+    uplot <- uSeries(uplot, series = names(args)[i], stroke = args[[i]])
   }
   uplot
 }
@@ -130,8 +135,8 @@ uCursor <- function(uplot, ...) {
 #' Draw bands between series
 #'
 #' @param uplot Chart created with [uPlot()].
-#' @param lower Name of the lower serie.
-#' @param upper Name of the upper serie.
+#' @param lower Name of the lower series.
+#' @param upper Name of the upper series.
 #' @param fill Fill color.
 #' @param ... Other options.
 #'
@@ -147,8 +152,8 @@ uBands <- function(uplot, lower, upper, fill, ...) {
   stopifnot(
     "'upper' must be a character of length 1" = is.character(upper) & identical(length(upper), 1L)
   )
-  lower_index <- find_serie_index(uplot, lower)
-  upper_index <- find_serie_index(uplot, upper)
+  lower_index <- find_series_index(uplot, lower)
+  upper_index <- find_series_index(uplot, upper)
   uplot$x$config$options$bands <- append(
     uplot$x$config$options$bands,
     list(drop_nulls(list(

@@ -7,7 +7,13 @@
 #'  each one with its own color.
 #' @param default_stroke Default stroke color to use if `color` is `NULL`.
 #' @param label_x,label_y Labels for x and y axes.
+#' @param encoding How data are sent to the browser: `"auto"` and `"json"` use JSON,
+#'  `"gzip"` gzipped JSON (binary encoding is not available for scatter charts).
 #' @inheritParams uPlot
+#'
+#' @details Scatter charts use uPlot "mode 2" (each series has its own x values),
+#'  so some features are not available: [uTooltip()], [uRangeSelector()] and
+#'  stacked series.
 #'
 #' @return An `htmlwidget` object of class `"uPlot"`.
 #' @export
@@ -20,10 +26,11 @@ uScatter <- function(x,
                      label_x = NULL,
                      label_y = NULL,
                      options = list(),
-                     use_gzipped_json = FALSE,
+                     encoding = c("auto", "json", "gzip"),
                      width = NULL,
                      height = NULL,
                      elementId = NULL) {
+  encoding <- match.arg(encoding)
   if (is.null(label_x))
     label_x <- deparse1(substitute(x))
   if (is.null(label_y))
@@ -83,7 +90,7 @@ uScatter <- function(x,
   uPlot(
     data = data,
     options = options,
-    use_gzipped_json = use_gzipped_json,
+    encoding = encoding,
     width = width,
     height = height,
     elementId = elementId

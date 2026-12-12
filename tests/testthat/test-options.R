@@ -14,7 +14,7 @@ test_that("uSeries() works with a name or an index", {
   expect_identical(p$x$config$options$series[[3]]$label, "low")
   expect_identical(p$x$config$options$series[[5]]$label, "Avg")
   expect_error(uSeries(uPlot(temperatures), "unknown"), "not found")
-  expect_error(uSeries(uPlot(temperatures), c("low", "high")), "'serie'")
+  expect_error(uSeries(uPlot(temperatures), c("low", "high")), "'series'")
 })
 
 test_that("uAddSeries() adds a series on a uPlot object", {

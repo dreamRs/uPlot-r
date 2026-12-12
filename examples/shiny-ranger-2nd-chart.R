@@ -31,11 +31,11 @@ server <- function(input, output, session) {
       )
     ) |>
       uSeries(
-        serie = "datetime",
+        series = "datetime",
         label = "Datetime"
       ) |>
       uSeries(
-        serie = "consumption",
+        series = "consumption",
         label = "Consumption (MW)",
         stroke = "#0174DF"
       )

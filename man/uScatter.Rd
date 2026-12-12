@@ -12,7 +12,7 @@ uScatter(
   label_x = NULL,
   label_y = NULL,
   options = list(),
-  use_gzipped_json = FALSE,
+  encoding = c("auto", "json", "gzip"),
   width = NULL,
   height = NULL,
   elementId = NULL
@@ -34,8 +34,8 @@ each one with its own color.}
 If no series options are provided, series are colored using the palette
 defined with \code{options(uPlot.palette = c(...))} (a default palette is used otherwise).}
 
-\item{use_gzipped_json}{Use \code{\link[jsonlite:as_gzjson_b64]{jsonlite::as_gzjson_b64()}} to compress JSON data,
-same as \code{encoding = "gzip"}.}
+\item{encoding}{How data are sent to the browser: \code{"auto"} and \code{"json"} use JSON,
+\code{"gzip"} gzipped JSON (binary encoding is not available for scatter charts).}
 
 \item{width, height}{A numeric input in pixels.}
 
@@ -46,6 +46,11 @@ An \code{htmlwidget} object of class \code{"uPlot"}.
 }
 \description{
 Create a scatter chart
+}
+\details{
+Scatter charts use uPlot "mode 2" (each series has its own x values),
+so some features are not available: \code{\link[=uTooltip]{uTooltip()}}, \code{\link[=uRangeSelector]{uRangeSelector()}} and
+stacked series.
 }
 \examples{
 
