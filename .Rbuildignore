@@ -13,3 +13,4 @@ eco2mix/
 ^examples$
 ^data-raw$
 ^\.github$
+^_pkgdown\.yml$

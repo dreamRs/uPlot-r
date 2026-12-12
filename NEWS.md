@@ -16,6 +16,7 @@
 * `uHookHLine()` and `uHookHRect()` gain a `scale` argument, `uHook*()` functions accept vectors to draw several lines or rectangles.
 * `uScatter()`: `color` argument is now implemented.
 * `uSetData()` accepts a list (with or without a proxy).
+* Large data are now sent to the browser in a lossless binary format (new `encoding` argument in `uPlot()` and `uSetData()`, `"auto"` by default): for 1 million points, the chart is created about 10 times faster in R, the HTML page is 3 times lighter and is displayed 2 times faster. `use_gzipped_json = TRUE` is still available (same as `encoding = "gzip"`).
 * Y-axes width now adapts to the length of the labels (unless `size` is set), so large values are no longer truncated.
 * New vignette `vignette("uPlot")` presenting the package, existing vignettes have been enriched (bands, several y-axes, time zones, numbers formatting, zoom).
 

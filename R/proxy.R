@@ -88,6 +88,8 @@ uRedraw <- function(uplot, rebuildPaths = TRUE, recalcAxes = TRUE) {
 #' @param uplot Chart created with [uPlot()] or [uProxy()].
 #' @param data The `data.frame` to use in chart (first column is the x-axis),
 #'  or a `list` of arrays in the format expected by uPlot.
+#' @param encoding How data are sent to the browser, see [uPlot()].
+#'  By default, same encoding as the chart for an `uPlot()` object, `"auto"` for a proxy.
 #'
 #' @return An `htmlwidget` object of class `"uPlot"` or a `uProxy` object.
 #' @export
@@ -97,19 +99,27 @@ uRedraw <- function(uplot, rebuildPaths = TRUE, recalcAxes = TRUE) {
 #'  uSetData(temperatures)
 #'
 #' @example examples/shiny-proxy-setdata.R
-uSetData <- function(uplot, data) {
+uSetData <- function(uplot, data, encoding = c("auto", "json", "binary")) {
   if (is_proxy(uplot)) {
+    encoding <- match.arg(encoding)
     proxy <- .call_proxy(
       proxy = uplot,
       name = "setData",
-      data = as_uplot_data(data)
+      data = encode_data(as_uplot_data(data), encoding = encoding)
     )
     return(proxy)
   }
   check_uplot(uplot)
   data <- as_uplot_data(data)
   series_nms <- attr(data, ".nms")
-  uplot$x$config$data <- encode_data(data, isTRUE(uplot$x$use_gzipped_json))
+  if (missing(encoding) && !is.null(uplot$x$encoding)) {
+    encoding <- uplot$x$encoding
+  } else {
+    encoding <- match.arg(encoding)
+  }
+  if (isTRUE(uplot$x$use_gzipped_json))
+    encoding <- "gzip"
+  uplot$x$config$data <- encode_data(data, encoding = encoding)
   if (!is.null(series_nms))
     uplot$x$series_nms <- series_nms
   if (length(uplot$x$config$options$series) < 1) {

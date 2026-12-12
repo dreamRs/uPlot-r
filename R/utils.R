@@ -73,11 +73,123 @@ prepare_data <- function(.data) {
 }
 
 
-encode_data <- function(data, use_gzipped_json = FALSE) {
-  if (!isTRUE(use_gzipped_json) || is.null(data))
+# Number of values from which "auto" encoding uses binary
+binary_threshold <- 1e4
+
+# Data can be sent as binary if it's a list of numeric vectors (not mode 2 / scatter data)
+is_binary_compatible <- function(data) {
+  is.list(data) && length(data) > 0 && all(vapply(
+    X = data,
+    FUN = function(x) is.atomic(x) && (is.numeric(x) || all(is.na(x))),
+    FUN.VALUE = logical(1)
+  ))
+}
+
+b64_numeric <- function(x, size = 8) {
+  jsonlite::base64_enc(writeBin(as.numeric(x), raw(), size = size, endian = "little"))
+}
+
+# Integer types used to pack values (min value of each type is used for NA)
+int_types <- list(
+  i8 = list(size = 1L, max = 127),
+  i16 = list(size = 2L, max = 32767),
+  i32 = list(size = 4L, max = 2147483647)
+)
+
+# Lossless packing of numeric values as integers:
+# if values have at most 4 decimals, they are multiplied by 10^d and stored
+# in the smallest integer type possible (1, 2 or 4 bytes instead of 8).
+# Values are packed only if they can be exactly restored (int / 10^d).
+pack_integers <- function(x, has_na) {
+  vals <- if (has_na) x[!is.na(x)] else x
+  if (length(vals) < 1 || !all(is.finite(vals)))
+    return(NULL)
+  for (d in 0:4) {
+    scale <- 10^d
+    v <- vals * scale
+    if (max(abs(v)) >= int_types$i32$max)
+      return(NULL)
+    v <- round(v)
+    # strict check: JS will compute int / scale, result must be identical
+    if (all(v / scale == vals)) {
+      for (type in names(int_types)) {
+        type_max <- int_types[[type]]$max
+        if (min(v) >= -type_max && max(v) <= type_max) {
+          ints <- round(x * scale)
+          # NA sentinel: min value of the type
+          # (for 32-bit integers, it's the representation of NA_integer_)
+          if (type != "i32")
+            ints[is.na(ints)] <- -type_max - 1
+          return(list(
+            type = type,
+            scale = scale,
+            data = jsonlite::base64_enc(writeBin(
+              as.integer(ints), raw(), size = int_types[[type]]$size, endian = "little"
+            ))
+          ))
+        }
+      }
+    }
+  }
+  return(NULL)
+}
+
+encode_column <- function(x, is_x = FALSE) {
+  x <- as.numeric(x)
+  n <- length(x)
+  has_na <- anyNA(x)
+  # regularly spaced x values (e.g. time series): only send start and step
+  if (is_x && n > 2 && !has_na) {
+    step <- x[2] - x[1]
+    if (all(x == x[1] + (seq_len(n) - 1) * step)) {
+      return(list(type = "seq", n = n, data = b64_numeric(c(x[1], step))))
+    }
+  }
+  packed <- pack_integers(x, has_na)
+  if (!is.null(packed)) {
+    return(c(list(n = n, na = has_na), packed))
+  }
+  list(type = "f64", n = n, na = has_na, data = b64_numeric(x))
+}
+
+encode_binary <- function(data) {
+  list(
+    binary = TRUE,
+    columns = lapply(
+      X = seq_along(data),
+      FUN = function(i) encode_column(data[[i]], is_x = i == 1)
+    )
+  )
+}
+
+# Encode data to be sent to the browser:
+#  * json: data as is (serialized by htmlwidgets)
+#  * binary: numeric vectors as base64 encoded binary arrays
+#  * gzip: gzipped JSON
+#  * auto: binary for large data (when possible), json otherwise
+encode_data <- function(data, encoding = "json") {
+  if (is.null(data))
     return(data)
-  attr(data, ".nms") <- NULL
-  as_gzjson_b64(data, na = "null", digits = NA)
+  if (isTRUE(encoding)) # compatibility: use_gzipped_json = TRUE
+    encoding <- "gzip"
+  if (isFALSE(encoding))
+    encoding <- "json"
+  if (identical(encoding, "gzip")) {
+    attr(data, ".nms") <- NULL
+    return(as_gzjson_b64(data, na = "null", digits = NA))
+  }
+  compatible <- is_binary_compatible(data)
+  if (identical(encoding, "auto")) {
+    encoding <- if (compatible && sum(lengths(data)) >= binary_threshold) "binary" else "json"
+  }
+  if (identical(encoding, "binary")) {
+    if (!compatible) {
+      warning("Data can't be encoded as binary, JSON is used instead.", call. = FALSE)
+      return(data)
+    }
+    return(encode_binary(data))
+  }
+  return(data)
 }
 
 # Convert x values to what uPlot expects (Date -> seconds since epoch)
