@@ -10,6 +10,7 @@ import { columnHighlightPlugin } from "../modules/columnHighlightPlugin";
 import { drawPoints } from "../modules/drawPoints";
 import { drawHLine, drawVLine, drawVRect, drawHRect } from "../modules/draw";
 import { candlestickPlugin } from "../modules/candlestickPlugin";
+import { rangeSelectorPlugin } from "../modules/rangeSelectorPlugin";
 import { ungzip } from "pako";
 import * as dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
@@ -20,8 +21,6 @@ dayjs.extend(timezone);
 // Compute y-axes size from the longest tick label (from uPlot axis-autosize demo)
 const autoSizeAxis = (self, values, axisIdx, cycleNum) => {
   const axis = self.axes[axisIdx];
-  // bail out, force convergence
-  if (cycleNum > 1) return axis._size;
   let axisSize = axis.ticks.size + axis.gap;
   const longestVal = (values || []).reduce((acc, val) => {
     val = String(val);
@@ -31,7 +30,11 @@ const autoSizeAxis = (self, values, axisIdx, cycleNum) => {
     self.ctx.font = axis.font[0];
     axisSize += self.ctx.measureText(longestVal).width / devicePixelRatio;
   }
-  return Math.ceil(axisSize);
+  axisSize = Math.ceil(axisSize);
+  // during the same layout, size can only grow: ensure convergence
+  // without truncating labels computed in a previous cycle
+  if (cycleNum > 1) return Math.max(axisSize, axis._size || 0);
+  return axisSize;
 };
 
 // Use auto size for y-axes when no size is provided
@@ -48,7 +51,7 @@ const setAxesSize = (options) => {
 
 const getExtrasHeight = (u) => {
   let h = 0;
-  const extras = u.root.querySelectorAll(".u-legend, .u-title");
+  const extras = u.root.querySelectorAll(".u-legend, .u-title, .u-range-selector");
   for (let extra of extras) {
     h += Math.floor(extra.offsetHeight);
   }
@@ -93,6 +96,11 @@ HTMLWidgets.widget({
         options.width = el.clientWidth || width;
         options.height = el.clientHeight || height;
         setAxesSize(options);
+        if (x.rangeSelector) {
+          options.plugins = (options.plugins || []).concat(
+            rangeSelectorPlugin(x.rangeSelector),
+          );
+        }
         data = x.config.data;
         if (x.use_gzipped_json) {
           const gezipedData = atob(data);
@@ -192,5 +200,6 @@ export {
   legendAsTooltipPlugin,
   columnHighlightPlugin,
   candlestickPlugin,
+  rangeSelectorPlugin,
   dayjs,
 };

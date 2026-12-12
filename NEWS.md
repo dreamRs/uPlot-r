@@ -9,6 +9,7 @@
 
 ## New features
 
+* `uRangeSelector()` adds a slider below the chart to select the range displayed on the x-axis.
 * `uCall()` to call any uPlot method with a proxy.
 * `uAxesY()` gains a `scale` argument to create several y-axes.
 * `uHookHLine()` and `uHookHRect()` gain a `scale` argument, `uHook*()` functions accept vectors to draw several lines or rectangles.

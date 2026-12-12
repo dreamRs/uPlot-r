@@ -201,7 +201,7 @@ uPlot(ohlc) |>
   )
 ```
 
-The wheel zoom plugin is presented in `vignette("zoom-options")`.
+Zoom with the mouse wheel and the range selector slider (`uRangeSelector()`) are presented in `vignette("zoom-options")`.
 
 
 ## Synchronized charts

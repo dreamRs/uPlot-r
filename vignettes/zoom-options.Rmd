@@ -116,6 +116,22 @@ uPlot(
 
 ## Range selector
 
+Add a slider below the chart with `uRangeSelector()`: drag the handles to resize the selection, drag the selection to move it, click on the slider to center the selection and double-click to reset. The slider is synchronized with the other zoom actions.
+
+```{r range-slider}
+eco2mix |>
+  subset(datetime >= as.POSIXct("2021-01-01"), select = c(datetime, consumption)) |>
+  uPlot(use_gzipped_json = TRUE) |>
+  uRangeSelector(
+    start = as.POSIXct("2022-01-01"),
+    end = as.POSIXct("2022-01-31")
+  )
+```
+
+## Range selector with a second chart
+
+A second chart can also be used to select the range, with synchronized cursors:
+
 ```{r range-selector, results='hold'}
 # main chart
 uPlot(data = temperatures[, c(1, 2)]) |>
