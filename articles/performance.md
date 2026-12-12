@@ -107,9 +107,9 @@ With the complete `eco2mix` dataset:
 
 do.call(rbind, lapply(c("json", "gzip", "binary"), measure, data = eco2mix_full))
 #>   encoding time_s size_MB
-#> 1     json   0.64     7.6
-#> 2     gzip   0.70     3.4
-#> 3   binary   0.21     4.3
+#> 1     json   0.47     7.6
+#> 2     gzip   0.51     3.4
+#> 3   binary   0.15     4.3
 ```
 
 With 1 million points, regularly spaced and with 1 decimal:
@@ -123,9 +123,9 @@ simulated <- data.frame(
 )
 do.call(rbind, lapply(c("json", "gzip", "binary"), measure, data = simulated))
 #>   encoding time_s size_MB
-#> 1     json   2.02    16.0
-#> 2     gzip   1.81     4.4
-#> 3   binary   0.17     2.7
+#> 1     json   2.78    16.0
+#> 2     gzip   2.36     4.4
+#> 3   binary   0.12     2.7
 ```
 
 In the browser, decoding binary data is also faster than parsing JSON.

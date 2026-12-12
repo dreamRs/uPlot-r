@@ -88,14 +88,14 @@ uPlot(data = temperatures[, c(1, 2, 5)]) |>
   uBands("temperature", "average", fill = "#F681804D") |>
   uBands("average", "temperature", fill = "#2F64FF4D") |> 
   uSeries(
-    serie = "temperature",
+    series = "temperature",
     label = "Temperature 2022", 
     stroke = "red", 
     width = 2,
     value = JS("function(u, v) {return v === null ? '--' : uPlot.fmtNum(v) + '°C';}")
   ) |> 
   uSeries(
-    serie = "average",
+    series = "average",
     label = "Average 2018-2021",
     stroke = "black",
     width = 2,

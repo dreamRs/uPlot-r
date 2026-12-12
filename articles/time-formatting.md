@@ -68,13 +68,13 @@ uPlot(temperatures[1:150, c(1, 2)]) |>
 
 ## Format legend
 
-Specify format to use in date-time serie options :
+Specify format to use in date-time series options:
 
 ``` r
 
 uPlot(eco2mix[1:150, c(1, 2, 6)]) |>
   uSeries(
-    serie = "datetime", # column name
+    series = "datetime", # column name
     value = "{DD}/{MM}/{YYYY} at {H}h"
   )
 ```
@@ -186,7 +186,7 @@ eco2mix |>
     fmtDate = JS("(tpl) => (date) => dayjs(date).tz('Europe/Paris').format(tpl)")
   ) |> 
   uSeries(
-    serie = "datetime", # column name
+    series = "datetime", # column name
     value = "DD/MM/YYYY [at] H[h]" # format to be applied in legend, use [] to escape characters
   ) |> 
   uAxesX(

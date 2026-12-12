@@ -83,7 +83,7 @@ uPlot(temperatures[, c("date", "temperature", "average")]) |>
 
 uPlot(temperatures[, c(1, 2)]) |> 
   uSeries(
-    serie = "temperature",
+    series = "temperature",
     label = "Temperature 2022", 
     value = JS("function(u, v) {return v === null ? '--' : uPlot.fmtNum(v) + '°C';}")
   )
@@ -140,7 +140,7 @@ uPlot(temperatures[, c(1, 2)]) |>
   ) |> 
   uCursor(focus = list(prox = 100)) |> 
   uSeries(
-    serie = "temperature",
+    series = "temperature",
     label = "Temperature 2022", 
     value = JS("function(u, v) {return v === null ? '--' : uPlot.fmtNum(v) + '°C';}")
   )

@@ -5,7 +5,7 @@ Redraw a chart
 ## Usage
 
 ``` r
-uRedraw(uplot, rebuildPaths = TRUE, recalcAxes = TRUE)
+uRedraw(uplot, rebuild_paths = TRUE, recalc_axes = TRUE)
 ```
 
 ## Arguments
@@ -15,11 +15,11 @@ uRedraw(uplot, rebuildPaths = TRUE, recalcAxes = TRUE)
   Proxy for a chart created with
   [`uProxy()`](https://dreamrs.github.io/uPlot-r/reference/uProxy.md).
 
-- rebuildPaths:
+- rebuild_paths:
 
-  If `FALSE` use cached series.
+  If `FALSE` use cached series paths.
 
-- recalcAxes:
+- recalc_axes:
 
   Recalculate axes.
 
@@ -68,15 +68,15 @@ server <- function(input, output, session) {
 
   observeEvent(input$update, {
     uProxy("plot") |>
-      # First delete existing serie
-      uDelSeries(seriesIdx = 2) |>
+      # First delete existing series
+      uDelSeries(series = 2) |>
       # Then add with new parameters
       uAddSeries(
-        seriesIdx = 2,
+        index = 2,
         label = input$label,
         stroke = input$stroke
       ) |>
-      uRedraw(rebuildPaths = TRUE, recalcAxes = FALSE)
+      uRedraw(rebuild_paths = TRUE, recalc_axes = FALSE)
   })
 
 }

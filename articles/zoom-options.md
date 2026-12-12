@@ -180,7 +180,7 @@ server <- function(input, output, session) {
   })
   observeEvent(input$range, {
     uProxy("chart") |>
-      uSetScale(min = input$range[1], max = input$range[2], scaleKey = "x")
+      uSetScale(min = input$range[1], max = input$range[2], scale = "x")
   }, ignoreInit = TRUE)
 }
 

@@ -1,6 +1,6 @@
 # Changelog
 
-## uPlot v0.0.0.9600
+## uPlot 0.1.0
 
 ### Breaking changes
 
@@ -18,6 +18,19 @@
   x series has no stroke anymore.
 - Lines width and dash in `uHook*()` functions are now expressed in CSS
   pixels.
+- Arguments renamed in snake_case for consistency: `uSeries(serie)` -\>
+  `series`, `uSetSeries(seriesIdx)` and `uDelSeries(seriesIdx)` -\>
+  `series` (which now accepts a name or an index),
+  `uAddSeries(seriesIdx)` -\> `index`, `uSetScale(scaleKey)` -\>
+  `scale`, `uRedraw(rebuildPaths, recalcAxes)` -\> `rebuild_paths`,
+  `recalc_axes`.
+- [`uPlot()`](https://dreamrs.github.io/uPlot-r/reference/uPlot.md):
+  `stacked` is now an explicit argument, other arguments passed in `...`
+  are ignored.
+- `use_gzipped_json` argument has been removed from
+  [`uPlot()`](https://dreamrs.github.io/uPlot-r/reference/uPlot.md) and
+  [`uScatter()`](https://dreamrs.github.io/uPlot-r/reference/uScatter.md),
+  use `encoding = "gzip"` instead.
 - `eco2mix` dataset now contains data from January 2025 to December 2026
   (to reduce the size of the package), a complete version from 2012 is
   available in the GitHub repository (see
@@ -44,14 +57,15 @@
   `color` argument is now implemented.
 - [`uSetData()`](https://dreamrs.github.io/uPlot-r/reference/uSetData.md)
   accepts a list (with or without a proxy).
+- [`uScatter()`](https://dreamrs.github.io/uPlot-r/reference/uScatter.md)
+  gains an `encoding` argument.
 - Large data are now sent to the browser in a lossless binary format
   (new `encoding` argument in
   [`uPlot()`](https://dreamrs.github.io/uPlot-r/reference/uPlot.md) and
   [`uSetData()`](https://dreamrs.github.io/uPlot-r/reference/uSetData.md),
   `"auto"` by default): for 1 million points, the chart is created about
   10 times faster in R, the HTML page is 3 times lighter and is
-  displayed 2 times faster. `use_gzipped_json = TRUE` is still available
-  (same as `encoding = "gzip"`).
+  displayed 2 times faster.
 - Y-axes width now adapts to the length of the labels (unless `size` is
   set), so large values are no longer truncated.
 - New article about performance on the package website.
@@ -63,8 +77,8 @@
 ### Bug fixes
 
 - [`uSetData()`](https://dreamrs.github.io/uPlot-r/reference/uSetData.md)
-  correctly stores series names and keeps data compressed when
-  `use_gzipped_json = TRUE`.
+  correctly stores series names and keeps data compressed with gzip
+  encoding.
 - [`uAddSeries()`](https://dreamrs.github.io/uPlot-r/reference/proxy-series.md)
   works on
   [`uPlot()`](https://dreamrs.github.io/uPlot-r/reference/uPlot.md)

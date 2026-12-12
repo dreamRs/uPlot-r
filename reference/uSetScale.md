@@ -5,7 +5,7 @@ Set the scale of a chart
 ## Usage
 
 ``` r
-uSetScale(uplot, min, max, scaleKey = "x")
+uSetScale(uplot, min, max, scale = "x")
 ```
 
 ## Arguments
@@ -19,9 +19,9 @@ uSetScale(uplot, min, max, scaleKey = "x")
 
   Minimum and maximum values to display on the scale.
 
-- scaleKey:
+- scale:
 
-  Scale key: "x" or "y".
+  Scale key: `"x"`, `"y"` or another scale defined in the chart.
 
 ## Value
 

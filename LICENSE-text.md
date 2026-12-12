@@ -1,4 +1,4 @@
 # License
 
-    YEAR: 2022
-    COPYRIGHT HOLDER: Victor PERRIER
+    YEAR: 2026
+    COPYRIGHT HOLDER: uPlot authors
