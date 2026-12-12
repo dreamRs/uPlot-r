@@ -16,12 +16,12 @@ ui <- fluidPage(
 server <- function(input, output, session) {
 
   output$plot <- renderUPlot({
-    uPlot(data = eco2mix[, c("datetime", "fuel")]) %>%
+    uPlot(data = eco2mix[, c("datetime", "fuel")]) |>
       uSeries(serie = "fuel", label = "Production (MW)", stroke = "blue")
   })
 
   observeEvent(input$variable, {
-    uProxy("plot") %>%
+    uProxy("plot") |>
       uSetData(eco2mix[, c("datetime", input$variable)])
   }, ignoreInit = TRUE)
 

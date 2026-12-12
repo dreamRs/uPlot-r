@@ -9,7 +9,8 @@ uCursor(uplot, ...)
 \arguments{
 \item{uplot}{Chart created with \code{\link[=uPlot]{uPlot()}}.}
 
-\item{...}{Cursor options, see examples.}
+\item{...}{Cursor options, see examples. Options are merged with
+existing ones, so \code{uCursor()} can be called several times.}
 }
 \value{
 An \code{htmlwidget} object of class \code{"uPlot"}.
@@ -21,11 +22,11 @@ Cursor configuration
 library(uPlot)
 
 # disable crosshairs
-uPlot(eco2mix[, c(1, 2)]) \%>\%
+uPlot(eco2mix[, c(1, 2)]) |>
   uCursor(x = FALSE, y = FALSE)
 
 # zoom on y only
-uPlot(eco2mix[, c(1, 2)]) \%>\%
+uPlot(eco2mix[, c(1, 2)]) |>
   uCursor(
     drag = list(y = TRUE, x = FALSE)
   )

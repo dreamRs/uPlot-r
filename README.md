@@ -24,10 +24,10 @@ Here's a time series in hourly steps over 12 years, representing a total of 874,
 
 ```r
 library(uPlot)
-uPlot(data = eco2mix[, c(1, 3:11)]) %>% 
+uPlot(data = eco2mix[, c(1, 3:11)]) |> 
   uOptions(
     title = "Electricity production by sources in France (2012 - 2023)"
-  ) %>% 
+  ) |> 
   uColors(
     "bioenergies" = "#156956",
     "fuel" = "#80549f",
@@ -47,18 +47,18 @@ uPlot(data = eco2mix[, c(1, 3:11)]) %>%
 Area ranges examples :
 
 ```r
-uPlot(data = temperatures) %>% 
+uPlot(data = temperatures) |> 
   uOptions(
     title = "Temperatures in 2022 with range from 2018 to 2021"
-  ) %>% 
+  ) |> 
   uAxesY(
     label = "Temperature in degree celsius",
     values = JS("function(u, vals) {return vals.map(v => v + '°C');}")
-  ) %>% 
-  uBands("low", "high", fill = "#8485854D") %>% 
-  uSeries("temperature", label = "Temperature (°C)", stroke = "red", width = 2) %>% 
-  uSeries("low", label = "Low", stroke = "#848585", dash = c(8, 2)) %>% 
-  uSeries("high", label = "High", stroke = "#848585", dash = c(8, 2)) %>% 
+  ) |> 
+  uBands("low", "high", fill = "#8485854D") |> 
+  uSeries("temperature", label = "Temperature (°C)", stroke = "red", width = 2) |> 
+  uSeries("low", label = "Low", stroke = "#848585", dash = c(8, 2)) |> 
+  uSeries("high", label = "High", stroke = "#848585", dash = c(8, 2)) |> 
   uSeries("average", label = "Average", show = FALSE, stroke = "#111")
 ```
 
@@ -66,23 +66,23 @@ uPlot(data = temperatures) %>%
 
 
 ```r
-uPlot(data = temperatures[, c(1, 2, 5)]) %>% 
+uPlot(data = temperatures[, c(1, 2, 5)]) |> 
   uOptions(
     title = "Temperatures in 2022 compared to average from previous years"
-  ) %>% 
+  ) |> 
   uAxesY(
     label = "Temperature in degree celsius",
     values = JS("function(u, vals) {return vals.map(v => v + '°C');}")
-  ) %>% 
-  uBands("temperature", "average", fill = "#F681804D") %>%
-  uBands("average", "temperature", fill = "#2F64FF4D") %>% 
+  ) |> 
+  uBands("temperature", "average", fill = "#F681804D") |>
+  uBands("average", "temperature", fill = "#2F64FF4D") |> 
   uSeries(
     serie = "temperature",
     label = "Temperature 2022", 
     stroke = "red", 
     width = 2,
     value = JS("function(u, v) {return v === null ? '--' : uPlot.fmtNum(v) + '°C';}")
-  ) %>% 
+  ) |> 
   uSeries(
     serie = "average",
     label = "Average 2018-2021",

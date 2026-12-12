@@ -48,7 +48,7 @@ Date-time formats available and R equivalent:
 Use the same format in legend and axes : 
 
 ```{r fmt-global}
-uPlot(eco2mix[1:150, c(1, 2, 6)]) %>% 
+uPlot(eco2mix[1:150, c(1, 2, 6)]) |> 
   uOptions(
     fmtDate = JS("tpl => uPlot.fmtDate('{DD}/{MM}\\n{H}h');")
   )
@@ -57,7 +57,7 @@ uPlot(eco2mix[1:150, c(1, 2, 6)]) %>%
 Change months and days labels : 
 
 ```{r months-names}
-uPlot(temperatures[1:150, c(1, 2)]) %>% 
+uPlot(temperatures[1:150, c(1, 2)]) |> 
   uOptions(
     fmtDate = htmlwidgets::JS(
       sprintf(
@@ -80,7 +80,7 @@ uPlot(temperatures[1:150, c(1, 2)]) %>%
 Specify format to use in date-time serie options :
 
 ```{r fmt-legend}
-uPlot(eco2mix[1:150, c(1, 2, 6)]) %>%
+uPlot(eco2mix[1:150, c(1, 2, 6)]) |>
   uSeries(
     serie = "datetime", # column name
     value = "{DD}/{MM}/{YYYY} at {H}h"
@@ -93,7 +93,7 @@ uPlot(eco2mix[1:150, c(1, 2, 6)]) %>%
 Always use same format for axis ticks : 
 
 ```{r y-axis-same}
-uPlot(eco2mix[1:950, c(1, 2, 6)]) %>%
+uPlot(eco2mix[1:950, c(1, 2, 6)]) |>
   uAxesX(
     values = "{DD}/{MM} {H}h"
   )
@@ -103,9 +103,9 @@ uPlot(eco2mix[1:950, c(1, 2, 6)]) %>%
 Specify a custom array to highlight breakpoints and deal with different levels of zoom : 
 
 ```{r y-axis-custom}
-eco2mix %>% 
-  subset(format(datetime, "%Y") == "2020", select = c(1, 2, 6)) %>% 
-  uPlot(use_gzipped_json = TRUE) %>%
+eco2mix |> 
+  subset(format(datetime, "%Y") == "2020", select = c(1, 2, 6)) |> 
+  uPlot(use_gzipped_json = TRUE) |>
   uAxesX(
     values = list(
       #    tick incr        Default        year                         month day                     hour  min           sec   mode
@@ -124,9 +124,9 @@ eco2mix %>%
 Custom month names combined with axis formatting:
 
 ```{r y-axis-months}
-eco2mix %>% 
-  subset(format(datetime, "%Y") == "2020", select = c(1, 2, 6)) %>% 
-  uPlot(use_gzipped_json = TRUE) %>%
+eco2mix |> 
+  subset(format(datetime, "%Y") == "2020", select = c(1, 2, 6)) |> 
+  uPlot(use_gzipped_json = TRUE) |>
   uOptions(
     fmtDate = JS(
       sprintf(
@@ -139,7 +139,7 @@ eco2mix %>%
         ))
       )
     )
-  ) %>% 
+  ) |> 
   uAxesX(
     values = list(
       #    tick incr        Default        year                         month day                     hour  min           sec   mode
@@ -166,16 +166,16 @@ See https://github.com/leeoniya/uPlot/tree/master/docs for more documentation.
 You can also format date-time with timezone support using the dayjs JavaScript library (see https://day.js.org/docs/en/display/format):
 
 ```{r}
-eco2mix %>% 
-  subset(format(datetime, "%Y") == "2020", select = c(1, 2, 6)) %>% 
-  uPlot(use_gzipped_json = TRUE) %>%
+eco2mix |> 
+  subset(format(datetime, "%Y") == "2020", select = c(1, 2, 6)) |> 
+  uPlot(use_gzipped_json = TRUE) |>
   uOptions(
     fmtDate = JS("(tpl) => (date) => dayjs(date).tz('Europe/Paris').format(tpl)")
-  ) %>% 
+  ) |> 
   uSeries(
     serie = "datetime", # column name
     value = "DD/MM/YYYY [at] H[h]" # format to be applied in legend, use [] to escape characters
-  ) %>% 
+  ) |> 
   uAxesX(
     values = list( # format to be applied in x-axis according to zoom level
       #    tick incr        Default    year                month day              hour  min        sec   mode

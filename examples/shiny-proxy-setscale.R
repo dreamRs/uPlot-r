@@ -29,7 +29,7 @@ server <- function(input, output, session) {
   })
 
   observeEvent(input$scale, {
-    uProxy("plot") %>%
+    uProxy("plot") |>
       uSetScale(min = input$scale[1], max = input$scale[2])
   }, ignoreInit = TRUE)
 

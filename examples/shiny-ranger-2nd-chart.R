@@ -29,11 +29,11 @@ server <- function(input, output, session) {
           )
         )
       )
-    ) %>%
+    ) |>
       uSeries(
         serie = "datetime",
         label = "Datetime"
-      ) %>%
+      ) |>
       uSeries(
         serie = "consumption",
         label = "Consumption (MW)",
@@ -56,8 +56,8 @@ server <- function(input, output, session) {
           )
         )
       )
-    ) %>%
-      uAxesX(show = FALSE) %>%
+    ) |>
+      uAxesX(show = FALSE) |>
       uAxesY(
         stroke = "#FFFFFF",
         grid = list(show = FALSE),

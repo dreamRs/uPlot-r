@@ -30,7 +30,9 @@ each one with its own color.}
 
 \item{label_x, label_y}{Labels for x and y axes.}
 
-\item{options}{Options to generate the plot.}
+\item{options}{Options to generate the plot.
+If no series options are provided, series are colored using the palette
+defined with \code{options(uPlot.palette = c(...))} (a default palette is used otherwise).}
 
 \item{use_gzipped_json}{Use \code{\link[jsonlite:as_gzjson_b64]{jsonlite::as_gzjson_b64()}} to compress JSON data.}
 

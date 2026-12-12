@@ -8,7 +8,7 @@
 #' @export
 #'
 #' @examples
-#' uPlot(eco2mix[1:24, c(1, 2)]) %>%
+#' uPlot(eco2mix[1:24, c(1, 2)]) |>
 #'   uOptions(
 #'     title = "Title for the chart"
 #'   )
@@ -86,10 +86,10 @@ find_serie_index <- function(uplot, name) {
 #' @export
 #'
 #' @examples
-#' uPlot(temperatures[, c("date", "temperature")]) %>%
+#' uPlot(temperatures[, c("date", "temperature")]) |>
 #'   uColors(temperature = "black")
 #'
-#' uPlot(temperatures[, c("date", "low", "high")]) %>%
+#' uPlot(temperatures[, c("date", "low", "high")]) |>
 #'   uColors(
 #'     low = "blue",
 #'     high = "red"
@@ -108,7 +108,8 @@ uColors <- function(uplot, ...) {
 #' Cursor configuration
 #'
 #' @param uplot Chart created with [uPlot()].
-#' @param ... Cursor options, see examples.
+#' @param ... Cursor options, see examples. Options are merged with
+#'  existing ones, so `uCursor()` can be called several times.
 #'
 #' @return An `htmlwidget` object of class `"uPlot"`.
 #' @export
@@ -116,7 +117,10 @@ uColors <- function(uplot, ...) {
 #' @example examples/ex-uCursor.R
 uCursor <- function(uplot, ...) {
   check_uplot(uplot)
-  uplot$x$config$options$cursor <- list(...)
+  uplot$x$config$options$cursor <- modifyList(
+    x = uplot$x$config$options$cursor %||% list(),
+    val = list(...)
+  )
   return(uplot)
 }
 
@@ -162,7 +166,7 @@ uBands <- function(uplot, lower, upper, fill, ...) {
 #' X axis configuration
 #'
 #' @param uplot Chart created with [uPlot()].
-#' @param ... Axis options.
+#' @param ... Axis options, merged with existing ones.
 #'
 #' @return An `htmlwidget` object of class `"uPlot"`.
 #' @export
@@ -170,7 +174,9 @@ uBands <- function(uplot, lower, upper, fill, ...) {
 #' @example examples/ex-uAxesX.R
 uAxesX <- function(uplot, ...) {
   check_uplot(uplot)
-  uplot$x$config$options$axes[[1]] <- list(...)
+  axes <- init_axes(uplot$x$config$options$axes)
+  axes[[1]] <- modifyList(axes[[1]], list(...))
+  uplot$x$config$options$axes <- axes
   return(uplot)
 }
 
@@ -178,15 +184,47 @@ uAxesX <- function(uplot, ...) {
 #' Y axis configuration
 #'
 #' @param uplot Chart created with [uPlot()].
-#' @param ... Axis options.
+#' @param ... Axis options, merged with existing ones.
+#' @param scale Scale key of the axis to configure: use a new key (e.g. `"y2"`)
+#'  to create a second y-axis, and set the same `scale` on series
+#'  with [uSeries()] to plot them on this axis.
 #'
 #' @return An `htmlwidget` object of class `"uPlot"`.
 #' @export
 #'
 #' @example examples/ex-uAxesY.R
-uAxesY <- function(uplot, ...) {
+uAxesY <- function(uplot, ..., scale = "y") {
   check_uplot(uplot)
-  uplot$x$config$options$axes[[2]] <- list(...)
+  stopifnot("'scale' must be a character of length 1" = is.character(scale) && length(scale) == 1)
+  axes <- init_axes(uplot$x$config$options$axes)
+  # find the axis associated with the scale (default scale is "y")
+  idx <- NULL
+  for (i in seq(2, length(axes))) {
+    if (identical(axes[[i]]$scale %||% "y", scale)) {
+      idx <- i
+      break
+    }
+  }
+  if (is.null(idx))
+    idx <- length(axes) + 1
+  current <- if (idx <= length(axes)) axes[[idx]] else NULL
+  new <- list(...)
+  if (!identical(scale, "y"))
+    new$scale <- scale
+  axes[[idx]] <- modifyList(current %||% list(), new)
+  uplot$x$config$options$axes <- axes
   return(uplot)
 }
 
+
+
+# uPlot only draws the axes provided: make sure x and y axes exist
+init_axes <- function(axes) {
+  empty <- structure(list(), names = character(0)) # serialized as {}
+  axes <- axes %||% list()
+  if (length(axes) < 1 || is.null(axes[[1]]))
+    axes[[1]] <- empty
+  if (length(axes) < 2 || is.null(axes[[2]]))
+    axes[[2]] <- empty
+  axes
+}

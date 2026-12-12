@@ -9,7 +9,8 @@ uSetData(uplot, data)
 \arguments{
 \item{uplot}{Chart created with \code{\link[=uPlot]{uPlot()}} or \code{\link[=uProxy]{uProxy()}}.}
 
-\item{data}{The \code{data.frame} to use in chart.}
+\item{data}{The \code{data.frame} to use in chart (first column is the x-axis),
+or a \code{list} of arrays in the format expected by uPlot.}
 }
 \value{
 An \code{htmlwidget} object of class \code{"uPlot"} or a \code{uProxy} object.
@@ -18,7 +19,7 @@ An \code{htmlwidget} object of class \code{"uPlot"} or a \code{uProxy} object.
 Set chart data
 }
 \examples{
-uPlot() \%>\%
+uPlot() |>
  uSetData(temperatures)
 
 # setData with Proxy ------------------------------------------------------
@@ -39,12 +40,12 @@ ui <- fluidPage(
 server <- function(input, output, session) {
 
   output$plot <- renderUPlot({
-    uPlot(data = eco2mix[, c("datetime", "fuel")]) \%>\%
+    uPlot(data = eco2mix[, c("datetime", "fuel")]) |>
       uSeries(serie = "fuel", label = "Production (MW)", stroke = "blue")
   })
 
   observeEvent(input$variable, {
-    uProxy("plot") \%>\%
+    uProxy("plot") |>
       uSetData(eco2mix[, c("datetime", input$variable)])
   }, ignoreInit = TRUE)
 

@@ -18,10 +18,10 @@ An \code{htmlwidget} object of class \code{"uPlot"}.
 Allow to specify series colors in one call.
 }
 \examples{
-uPlot(temperatures[, c("date", "temperature")]) \%>\%
+uPlot(temperatures[, c("date", "temperature")]) |>
   uColors(temperature = "black")
 
-uPlot(temperatures[, c("date", "low", "high")]) \%>\%
+uPlot(temperatures[, c("date", "low", "high")]) |>
   uColors(
     low = "blue",
     high = "red"

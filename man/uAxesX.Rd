@@ -9,7 +9,7 @@ uAxesX(uplot, ...)
 \arguments{
 \item{uplot}{Chart created with \code{\link[=uPlot]{uPlot()}}.}
 
-\item{...}{Axis options.}
+\item{...}{Axis options, merged with existing ones.}
 }
 \value{
 An \code{htmlwidget} object of class \code{"uPlot"}.
@@ -21,19 +21,19 @@ X axis configuration
 library(uPlot)
 
 # Hide x-axis
-uPlot(eco2mix[1:150, c(1, 2, 6)]) \%>\%
+uPlot(eco2mix[1:150, c(1, 2, 6)]) |>
   uAxesX(
     show = FALSE
   )
 
 # x-axis on top
-uPlot(eco2mix[1:150, c(1, 2, 6)]) \%>\%
+uPlot(eco2mix[1:150, c(1, 2, 6)]) |>
   uAxesX(
     side = 0
   )
 
 # label + style
-uPlot(eco2mix[1:150, c(1, 2, 6)]) \%>\%
+uPlot(eco2mix[1:150, c(1, 2, 6)]) |>
   uAxesX(
     label = "X Axis",
     border = list( # axis line
@@ -49,7 +49,7 @@ uPlot(eco2mix[1:150, c(1, 2, 6)]) \%>\%
 
 
 # don't show grid lines
-uPlot(eco2mix[1:150, c(1, 2, 6)]) \%>\%
+uPlot(eco2mix[1:150, c(1, 2, 6)]) |>
   uAxesX(
     grid = list(show = FALSE)
   )

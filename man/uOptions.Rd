@@ -18,7 +18,7 @@ An \code{htmlwidget} object of class \code{"uPlot"}.
 Options for uPlot
 }
 \examples{
-uPlot(eco2mix[1:24, c(1, 2)]) \%>\%
+uPlot(eco2mix[1:24, c(1, 2)]) |>
   uOptions(
     title = "Title for the chart"
   )

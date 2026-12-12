@@ -35,14 +35,14 @@ test_that("gzipped data encode NA as null without rounding", {
 })
 
 test_that("uSetData() updates data and series names", {
-  p <- uPlot() %>% uSetData(temperatures)
+  p <- uPlot() |> uSetData(temperatures)
   expect_identical(p$x$series_nms, names(temperatures))
   expect_length(p$x$config$options$series, ncol(temperatures))
   expect_silent(uColors(p, low = "blue"))
 })
 
 test_that("uSetData() keeps data compressed when use_gzipped_json = TRUE", {
-  p <- uPlot(temperatures, use_gzipped_json = TRUE) %>% uSetData(temperatures[1:10, ])
+  p <- uPlot(temperatures, use_gzipped_json = TRUE) |> uSetData(temperatures[1:10, ])
   expect_type(p$x$config$data, "character")
 })
 
@@ -64,4 +64,27 @@ test_that("uScatter() without color and with user options", {
   expect_false(p$x$config$options$legend$show)
   expect_error(uScatter(1:3, 1:2), "same length")
   expect_error(uScatter(1:3, 1:3, color = 1:2), "same length")
+})
+
+test_that("default series colors use the uPlot.palette option", {
+  p <- uPlot(temperatures)
+  expect_null(p$x$config$options$series[[1]]$stroke)
+  expect_identical(p$x$config$options$series[[2]]$stroke, uPlot:::default_palette[1])
+  withr_pal <- options(uPlot.palette = c("red", "blue"))
+  on.exit(options(withr_pal))
+  p <- uPlot(temperatures)
+  strokes <- vapply(p$x$config$options$series[-1], `[[`, "", "stroke")
+  expect_identical(strokes, c("red", "blue", "red", "blue"))
+})
+
+test_that("uPlot() with a named list is serialized as an array", {
+  p <- uPlot(list(x = 1:3, y = 4:6))
+  expect_identical(p$x$series_nms, c("x", "y"))
+  expect_null(names(p$x$config$data))
+})
+
+test_that("uSetData() accepts a list", {
+  p <- uPlot(temperatures) |> uSetData(list(1:3, 4:6))
+  expect_length(p$x$config$data, 2)
+  expect_identical(p$x$series_nms, names(temperatures))
 })

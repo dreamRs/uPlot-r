@@ -18,7 +18,9 @@ uPlot(
 \item{data}{Data to plot as a \code{list} (must match \code{µPlot.js} expectations) or
 a \code{data.frame} where first column is the x-axis and the others the series to plot.}
 
-\item{options}{Options to generate the plot.}
+\item{options}{Options to generate the plot.
+If no series options are provided, series are colored using the palette
+defined with \code{options(uPlot.palette = c(...))} (a default palette is used otherwise).}
 
 \item{...}{Additional arguments. Use \code{stacked = TRUE} to stack series.}
 

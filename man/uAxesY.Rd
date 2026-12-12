@@ -4,12 +4,16 @@
 \alias{uAxesY}
 \title{Y axis configuration}
 \usage{
-uAxesY(uplot, ...)
+uAxesY(uplot, ..., scale = "y")
 }
 \arguments{
 \item{uplot}{Chart created with \code{\link[=uPlot]{uPlot()}}.}
 
-\item{...}{Axis options.}
+\item{...}{Axis options, merged with existing ones.}
+
+\item{scale}{Scale key of the axis to configure: use a new key (e.g. \code{"y2"})
+to create a second y-axis, and set the same \code{scale} on series
+with \code{\link[=uSeries]{uSeries()}} to plot them on this axis.}
 }
 \value{
 An \code{htmlwidget} object of class \code{"uPlot"}.
@@ -20,21 +24,21 @@ Y axis configuration
 \examples{
 library(uPlot)
 
-# Hide x-axis
-uPlot(eco2mix[1:150, c(1, 2, 6)]) \%>\%
+# Hide y-axis
+uPlot(eco2mix[1:150, c(1, 2, 6)]) |>
   uAxesY(
     show = FALSE
   )
 
-# x-axis on right
-uPlot(eco2mix[1:150, c(1, 2, 6)]) \%>\%
+# y-axis on right
+uPlot(eco2mix[1:150, c(1, 2, 6)]) |>
   uAxesY(
     side = 1
   )
 
 
 # label + style
-uPlot(eco2mix[1:150, c(1, 2, 6)]) \%>\%
+uPlot(eco2mix[1:150, c(1, 2, 6)]) |>
   uAxesY(
     label = "Y Axis",
     border = list( # axis line
@@ -50,7 +54,7 @@ uPlot(eco2mix[1:150, c(1, 2, 6)]) \%>\%
 
 
 # don't show grid
-uPlot(eco2mix[1:150, c(1, 2, 6)]) \%>\%
+uPlot(eco2mix[1:150, c(1, 2, 6)]) |>
   uAxesY(
     grid = list(
       show = FALSE
@@ -58,12 +62,24 @@ uPlot(eco2mix[1:150, c(1, 2, 6)]) \%>\%
   )
 
 # grid style
-uPlot(eco2mix[1:150, c(1, 2, 6)]) \%>\%
+uPlot(eco2mix[1:150, c(1, 2, 6)]) |>
   uAxesY(
     grid = list(
       stroke = "#000",
       width = 5,
       dash = c(4, 2)
     )
+  )
+
+
+# Second y-axis on the right for a series
+uPlot(eco2mix[1:150, c("datetime", "consumption", "wind")]) |>
+  uSeries("wind", scale = "y2") |>
+  uAxesY(label = "Consumption (MW)") |>
+  uAxesY(
+    scale = "y2",
+    side = 1,
+    label = "Wind (MW)",
+    grid = list(show = FALSE)
   )
 }

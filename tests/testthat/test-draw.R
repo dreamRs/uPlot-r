@@ -3,10 +3,10 @@ hooks_js <- function(p) {
 }
 
 test_that("draw hooks are serialized correctly", {
-  p <- uPlot(eco2mix[1:24, 1:2]) %>%
-    uHookVLine(as.POSIXct(c("1970-01-01 00:01:00", "1970-01-01 00:02:00"), tz = "UTC"), dash = 5) %>%
-    uHookHLine(52345.678912, color = "green", width = 3, scale = "y2") %>%
-    uHookVRect(as.Date("1970-01-02"), as.Date("1970-01-03"), alpha = 0) %>%
+  p <- uPlot(eco2mix[1:24, 1:2]) |>
+    uHookVLine(as.POSIXct(c("1970-01-01 00:01:00", "1970-01-01 00:02:00"), tz = "UTC"), dash = 5) |>
+    uHookHLine(52345.678912, color = "green", width = 3, scale = "y2") |>
+    uHookVRect(as.Date("1970-01-02"), as.Date("1970-01-03"), alpha = 0) |>
     uHookHRect(c(1, 3), c(2, 4), fill = "red")
   js <- hooks_js(p)
   expect_length(js, 4)

@@ -1,3 +1,27 @@
-# uPlot v0.0.0.9400
+# uPlot v0.0.0.9600
 
+## Breaking changes
+
+* R >= 4.1.0 is now required: {magrittr} is no longer a dependency and `%>%` is not re-exported anymore, use the native pipe `|>` (or load {magrittr} yourself).
+* `uAxesX()`, `uAxesY()` and `uCursor()` now merge options with existing ones instead of replacing them.
+* Default series colors now come from a fixed palette instead of `grDevices::palette()`, the palette can be changed with `options(uPlot.palette = c(...))`. The x series has no stroke anymore.
+* Lines width and dash in `uHook*()` functions are now expressed in CSS pixels.
+
+## New features
+
+* `uCall()` to call any uPlot method with a proxy.
+* `uAxesY()` gains a `scale` argument to create several y-axes.
+* `uHookHLine()` and `uHookHRect()` gain a `scale` argument, `uHook*()` functions accept vectors to draw several lines or rectangles.
+* `uScatter()`: `color` argument is now implemented.
+* `uSetData()` accepts a list (with or without a proxy).
+
+## Bug fixes
+
+* `uSetData()` correctly stores series names and keeps data compressed when `use_gzipped_json = TRUE`.
+* `uAddSeries()` works on `uPlot()` objects.
+* Gzipped data: `NA` are serialized as `null` and values are no longer rounded.
+* `stacked = TRUE` in `uPlot()` is correctly passed to the widget.
+* Data with one row are serialized as arrays.
+* Axes: setting only the x-axis no longer removes the y-axis.
+* JS: fixed ResizeObserver leak when chart is re-rendered, proxy on an unknown output, tooltip and wheel zoom plugins.
 * Updated uplot to 1.6.31.

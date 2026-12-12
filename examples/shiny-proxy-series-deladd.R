@@ -30,20 +30,20 @@ ui <- fluidPage(
 server <- function(input, output, session) {
 
   output$plot <- renderUPlot({
-    uPlot(data = eco2mix[1:1500, c(1, 2)]) %>%
+    uPlot(data = eco2mix[1:1500, c(1, 2)]) |>
       uSeries("consumption", label = "Consumption", stroke = "firebrick")
   })
 
   observeEvent(input$update, {
-    uProxy("plot") %>%
+    uProxy("plot") |>
       # First delete existing serie
-      uDelSeries(seriesIdx = 2) %>%
+      uDelSeries(seriesIdx = 2) |>
       # Then add with new parameters
       uAddSeries(
         seriesIdx = 2,
         label = input$label,
         stroke = input$stroke
-      ) %>%
+      ) |>
       uRedraw(rebuildPaths = TRUE, recalcAxes = FALSE)
   })
 

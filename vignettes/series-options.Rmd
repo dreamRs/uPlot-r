@@ -24,15 +24,15 @@ library(uPlot)
 To color a serie, use `stroke` argument in `uSeries()`:
 
 ```{r series-colors-1}
-uPlot(eco2mix[1:50, c("datetime", "wind", "hydraulic")]) %>% 
-  uSeries("wind", stroke = "#72cbb7") %>% 
+uPlot(eco2mix[1:50, c("datetime", "wind", "hydraulic")]) |> 
+  uSeries("wind", stroke = "#72cbb7") |> 
   uSeries("hydraulic", stroke = "#2672b0")
 ```
 
 Or use `uColors()`:
 
 ```{r series-colors-2}
-uPlot(eco2mix[1:50, c("datetime", "wind", "hydraulic")]) %>% 
+uPlot(eco2mix[1:50, c("datetime", "wind", "hydraulic")]) |> 
   uColors(
     "wind" = "#72cbb7",
     "hydraulic" = "#2672b0"
@@ -45,14 +45,14 @@ uPlot(eco2mix[1:50, c("datetime", "wind", "hydraulic")]) %>%
 Hide points with:
 
 ```{r points-hide}
-uPlot(eco2mix[1:50, c("datetime", "hydraulic")]) %>% 
+uPlot(eco2mix[1:50, c("datetime", "hydraulic")]) |> 
   uSeries("hydraulic", points = list(show = FALSE))
 ```
 
 Or customize them with:
 
 ```{r points-customize}
-uPlot(eco2mix[1:50, c("datetime", "hydraulic")]) %>% 
+uPlot(eco2mix[1:50, c("datetime", "hydraulic")]) |> 
   uSeries(
     serie = "hydraulic",
     points = list(size = 15, fill = "red", stroke = "blue", width = 3)
@@ -67,7 +67,7 @@ uPlot(eco2mix[1:50, c("datetime", "hydraulic")]) %>%
 Fill in the area underneath the series and customize the alpha value for the filling:
 
 ```{r fill-color}
-uPlot(eco2mix[1:50, c("datetime", "hydraulic")]) %>% 
+uPlot(eco2mix[1:50, c("datetime", "hydraulic")]) |> 
   uSeries("hydraulic", stroke = "#2672b0", fill = "#2672b0", alpha = 0.5)
 ```
 
@@ -78,21 +78,21 @@ uPlot(eco2mix[1:50, c("datetime", "hydraulic")]) %>%
 Use `path` argument to modify serie appearance. Default is linear path:
 
 ```{r linear-path}
-uPlot(eco2mix[1:50, c("datetime", "hydraulic")]) %>% 
+uPlot(eco2mix[1:50, c("datetime", "hydraulic")]) |> 
   uSeries("hydraulic", paths = JS("uPlot.paths.linear()"))
 ```
 
 Draw a spline:
 
 ```{r spline-path}
-uPlot(eco2mix[1:50, c("datetime", "hydraulic")]) %>% 
+uPlot(eco2mix[1:50, c("datetime", "hydraulic")]) |> 
   uSeries("hydraulic", paths = JS("uPlot.paths.spline()"))
 ```
 
 Use a function that return `null` to only draw points:
 
 ```{r null-path}
-uPlot(eco2mix[1:50, c("datetime", "hydraulic")]) %>% 
+uPlot(eco2mix[1:50, c("datetime", "hydraulic")]) |> 
   uSeries("hydraulic", paths = JS("function() {return null;}"))
 ```
 
@@ -100,7 +100,7 @@ uPlot(eco2mix[1:50, c("datetime", "hydraulic")]) %>%
 Stepped line with points before:
 
 ```{r stepped-path-1}
-uPlot(eco2mix[1:50, c("datetime", "hydraulic")]) %>% 
+uPlot(eco2mix[1:50, c("datetime", "hydraulic")]) |> 
   uSeries("hydraulic", paths = JS("uPlot.paths.stepped({align: 1})"))
 ```
 
@@ -108,7 +108,7 @@ uPlot(eco2mix[1:50, c("datetime", "hydraulic")]) %>%
 Stepped line with points after:
 
 ```{r stepped-path-2}
-uPlot(eco2mix[1:50, c("datetime", "hydraulic")]) %>% 
+uPlot(eco2mix[1:50, c("datetime", "hydraulic")]) |> 
   uSeries("hydraulic", paths = JS("uPlot.paths.stepped({align: -1})"))
 ```
 
@@ -116,7 +116,7 @@ uPlot(eco2mix[1:50, c("datetime", "hydraulic")]) %>%
 Draw bars:
 
 ```{r bars-path-1}
-uPlot(eco2mix[1:50, c("datetime", "hydraulic")]) %>% 
+uPlot(eco2mix[1:50, c("datetime", "hydraulic")]) |> 
   uSeries("hydraulic", paths = JS("uPlot.paths.bars()"))
 ```
 
@@ -124,7 +124,7 @@ uPlot(eco2mix[1:50, c("datetime", "hydraulic")]) %>%
 Align bars after points and set bars size:
 
 ```{r bars-path-2}
-uPlot(eco2mix[1:50, c("datetime", "hydraulic")]) %>% 
+uPlot(eco2mix[1:50, c("datetime", "hydraulic")]) |> 
   uSeries("hydraulic", paths = JS("uPlot.paths.bars({align: 1, size: [1]})"))
 ```
 
@@ -132,7 +132,7 @@ uPlot(eco2mix[1:50, c("datetime", "hydraulic")]) %>%
 Multiple options in the same time:
 
 ```{r}
-uPlot(eco2mix[1:50, c("datetime", "hydraulic")]) %>% 
+uPlot(eco2mix[1:50, c("datetime", "hydraulic")]) |> 
   uSeries(
     serie = "hydraulic", 
     paths = JS("uPlot.paths.bars({align: 1, size: [1]})"),
@@ -148,7 +148,7 @@ uPlot(eco2mix[1:50, c("datetime", "hydraulic")]) %>%
 Change the width of the line and use a stroke pattern:
 
 ```{r}
-uPlot(eco2mix[1:50, c("datetime", "hydraulic")]) %>% 
+uPlot(eco2mix[1:50, c("datetime", "hydraulic")]) |> 
   uSeries("hydraulic", dash = c(5, 5), width = 2)
 ```
 

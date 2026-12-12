@@ -22,14 +22,12 @@ BugReports: https://github.com/dreamRs/uPlot-r/issues
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Imports: 
-    grDevices,
     htmlwidgets,
     jsonlite,
-    magrittr,
     shiny,
     utils
 Depends: 
-    R (>= 4.0.0)
+    R (>= 4.1.0)
 LazyData: true
 Suggests: 
     knitr,

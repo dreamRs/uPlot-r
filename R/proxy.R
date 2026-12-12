@@ -86,13 +86,14 @@ uRedraw <- function(uplot, rebuildPaths = TRUE, recalcAxes = TRUE) {
 #' Set chart data
 #'
 #' @param uplot Chart created with [uPlot()] or [uProxy()].
-#' @param data The `data.frame` to use in chart.
+#' @param data The `data.frame` to use in chart (first column is the x-axis),
+#'  or a `list` of arrays in the format expected by uPlot.
 #'
 #' @return An `htmlwidget` object of class `"uPlot"` or a `uProxy` object.
 #' @export
 #'
 #' @examples
-#' uPlot() %>%
+#' uPlot() |>
 #'  uSetData(temperatures)
 #'
 #' @example examples/shiny-proxy-setdata.R
@@ -101,21 +102,18 @@ uSetData <- function(uplot, data) {
     proxy <- .call_proxy(
       proxy = uplot,
       name = "setData",
-      data = prepare_data(data)
+      data = as_uplot_data(data)
     )
     return(proxy)
   }
   check_uplot(uplot)
-  data <- prepare_data(data)
+  data <- as_uplot_data(data)
   series_nms <- attr(data, ".nms")
   uplot$x$config$data <- encode_data(data, isTRUE(uplot$x$use_gzipped_json))
-  uplot$x$series_nms <- series_nms
+  if (!is.null(series_nms))
+    uplot$x$series_nms <- series_nms
   if (length(uplot$x$config$options$series) < 1) {
-    strokes <- rep_len(palette(), length(series_nms))
-    uplot$x$config$options$series <- prepare_options_series(
-      label = series_nms,
-      stroke = strokes
-    )
+    uplot$x$config$options$series <- default_series(series_nms)
   }
   return(uplot)
 }

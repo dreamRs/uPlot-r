@@ -5,6 +5,8 @@
 #' @param data Data to plot as a `list` (must match `µPlot.js` expectations) or
 #'  a `data.frame` where first column is the x-axis and the others the series to plot.
 #' @param options Options to generate the plot.
+#'  If no series options are provided, series are colored using the palette
+#'  defined with `options(uPlot.palette = c(...))` (a default palette is used otherwise).
 #' @param ... Additional arguments. Use `stacked = TRUE` to stack series.
 #' @param use_gzipped_json Use [jsonlite::as_gzjson_b64()] to compress JSON data.
 #' @param width,height A numeric input in pixels.
@@ -13,7 +15,6 @@
 #' @return An `htmlwidget` object of class `"uPlot"`.
 #'
 #' @importFrom htmlwidgets createWidget sizingPolicy
-#' @importFrom grDevices palette
 #' @importFrom jsonlite as_gzjson_b64
 #'
 #' @export
@@ -44,17 +45,10 @@ uPlot <- function(data = NULL,
   args <- list(...)
   stacked <- isTRUE(args$stacked)
   args$stacked <- NULL
-  series_nms <- names(data)
-  if (is.data.frame(data)) {
-    data <- prepare_data(data)
-    series_nms <- attr(data, ".nms")
-  }
+  data <- as_uplot_data(data)
+  series_nms <- attr(data, ".nms")
   if (is.null(options$series)) {
-    strokes <- rep_len(palette(), length(series_nms))
-    options$series <- prepare_options_series(
-      label = series_nms,
-      stroke = strokes
-    )
+    options$series <- default_series(series_nms)
   }
   if (is.null(options$bands)) {
     options$bands <- list()

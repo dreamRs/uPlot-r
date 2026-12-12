@@ -51,30 +51,30 @@ Hooks for drawing lines and rectangles
 \examples{
 library(uPlot)
 
-uPlot(eco2mix[1:24, c(1, 2)]) \%>\%
+uPlot(eco2mix[1:24, c(1, 2)]) |>
   uHookVLine(
     xintercept = as.POSIXct("2012-01-01 08:00:00"),
     color = "orange"
-  ) \%>\%
+  ) |>
   uHookVLine(
     xintercept = as.POSIXct("2012-01-01 14:00:00"),
     color = "magenta", dash = c(5, 5)
-  ) \%>\%
+  ) |>
   uHookHLine(
     yintercept = 50000,
     color = "green",
     width = 3
-  ) \%>\%
+  ) |>
   uHookHLine(
     yintercept = 56000,
     color = "blue", dash = c(5, 5)
-  ) \%>\%
+  ) |>
   uHookVRect(
     xmin = as.POSIXct("2012-01-01 02:00:00"),
     xmax = as.POSIXct("2012-01-01 05:00:00"),
     fill = "grey",
     alpha = 0.3
-  ) \%>\%
+  ) |>
   uHookHRect(
     ymin = 45000,
     ymax = 46500,
@@ -84,7 +84,7 @@ uPlot(eco2mix[1:24, c(1, 2)]) \%>\%
 
 
 # Equivalent with JS functions
-uPlot(eco2mix[1:24, c(1, 2)]) \%>\%
+uPlot(eco2mix[1:24, c(1, 2)]) |>
   uOptions(
     hooks = list(
       drawAxes = list(
@@ -102,7 +102,7 @@ uPlot(eco2mix[1:24, c(1, 2)]) \%>\%
   )
 
 # Full JS function to draw horizontal line
-uPlot(eco2mix[1:24, c(1, 2)]) \%>\%
+uPlot(eco2mix[1:24, c(1, 2)]) |>
   uOptions(
     hooks = list(
       draw = list(
@@ -128,7 +128,7 @@ uPlot(eco2mix[1:24, c(1, 2)]) \%>\%
 
 # JS function to draw a rectangle
 # (use unix timestamp on x axis)
-uPlot(eco2mix[1:24, c(1, 2)]) \%>\%
+uPlot(eco2mix[1:24, c(1, 2)]) |>
   uOptions(
     hooks = list(
       drawAxes = list(

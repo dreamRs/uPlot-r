@@ -41,7 +41,7 @@ uScatter <- function(x,
     stopifnot("'color' must have the same length as 'x'" = length(color) == length(x))
     groups <- split(seq_along(x), color, drop = TRUE)
     labels <- names(groups)
-    strokes <- rep_len(palette(), length(groups))
+    strokes <- get_palette(length(groups))
   }
   data <- c(
     list(NULL),

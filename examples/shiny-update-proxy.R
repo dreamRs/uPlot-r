@@ -86,7 +86,7 @@ server <- function(input, output, session) {
   })
 
   observeEvent(input$variable2, {
-    uProxy("plot2") %>%
+    uProxy("plot2") |>
       uCall(
         "setData",
         list(

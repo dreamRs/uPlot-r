@@ -24,11 +24,11 @@ server <- function(input, output, session) {
       options = list(
         title = "Electricity consumption and production (2012 - 2020)"
       )
-    ) %>%
+    ) |>
       uSeries(
         serie = "datetime",
         label = "Datetime"
-      ) %>%
+      ) |>
       uSeries(
         serie = input$variable,
         label = paste(input$variable, "(MW)"),

@@ -22,7 +22,7 @@ library(uPlot)
 ## On Y axis
 
 ```{r y-axis}
-uPlot(temperatures[, c(1, 2)]) %>% 
+uPlot(temperatures[, c(1, 2)]) |> 
   uAxesY(
     label = "Temperature in degree celsius",
     values = htmlwidgets::JS("function(u, vals) {return vals.map(v => v + '°C');}")
@@ -33,7 +33,7 @@ uPlot(temperatures[, c(1, 2)]) %>%
 ## In legend
 
 ```{r legend}
-uPlot(temperatures[, c(1, 2)]) %>% 
+uPlot(temperatures[, c(1, 2)]) |> 
   uSeries(
     serie = "temperature",
     label = "Temperature 2022", 
@@ -45,13 +45,13 @@ uPlot(temperatures[, c(1, 2)]) %>%
 ## In tooltip
 
 ```{r tooltip}
-uPlot(temperatures[, c(1, 2)]) %>% 
+uPlot(temperatures[, c(1, 2)]) |> 
   uOptions(
     plugins = list(
       JS("tooltipPlugin()")
     )
-  ) %>% 
-  uCursor(focus = list(prox = 100)) %>% 
+  ) |> 
+  uCursor(focus = list(prox = 100)) |> 
   uSeries(
     serie = "temperature",
     label = "Temperature 2022", 
