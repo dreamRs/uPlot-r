@@ -12,14 +12,14 @@ double-click to reset the zoom.
 
 ``` r
 
-uPlot(temperatures[, c(1, 2)], use_gzipped_json = TRUE)
+uPlot(temperatures[, c(1, 2)])
 ```
 
 ## Y only
 
 ``` r
 
-uPlot(temperatures[, c(1, 2)], use_gzipped_json = TRUE) |>
+uPlot(temperatures[, c(1, 2)]) |>
   uCursor(
     drag = list(y = TRUE, x = FALSE)
   )
@@ -29,7 +29,7 @@ uPlot(temperatures[, c(1, 2)], use_gzipped_json = TRUE) |>
 
 ``` r
 
-uPlot(temperatures[, c(1, 2)], use_gzipped_json = TRUE) |>
+uPlot(temperatures[, c(1, 2)]) |>
   uCursor(
     drag = list(y = TRUE, x = TRUE, uni = JS("Infinity"))
   )
@@ -39,7 +39,7 @@ uPlot(temperatures[, c(1, 2)], use_gzipped_json = TRUE) |>
 
 ``` r
 
-uPlot(temperatures[, c(1, 2)], use_gzipped_json = TRUE) |>
+uPlot(temperatures[, c(1, 2)]) |>
   uCursor(
     drag = list(y = TRUE, x = TRUE)
   )
@@ -90,10 +90,7 @@ the middle button (wheel) and dragging:
 
 ``` r
 
-uPlot(
-  data = temperatures[, c(1, 2)],
-  use_gzipped_json = TRUE
-) |> 
+uPlot(data = temperatures[, c(1, 2)]) |> 
   uOptions(
     plugins = list(
       JS("wheelZoomPlugin({factor: 0.75})")
@@ -113,7 +110,7 @@ The slider is synchronized with the other zoom actions.
 
 eco2mix |>
   subset(datetime >= as.POSIXct("2021-01-01"), select = c(datetime, consumption)) |>
-  uPlot(use_gzipped_json = TRUE) |>
+  uPlot() |>
   uRangeSelector(
     start = as.POSIXct("2022-01-01"),
     end = as.POSIXct("2022-01-31")

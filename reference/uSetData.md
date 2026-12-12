@@ -5,7 +5,7 @@ Set chart data
 ## Usage
 
 ``` r
-uSetData(uplot, data)
+uSetData(uplot, data, encoding = c("auto", "json", "binary"))
 ```
 
 ## Arguments
@@ -20,6 +20,14 @@ uSetData(uplot, data)
 
   The `data.frame` to use in chart (first column is the x-axis), or a
   `list` of arrays in the format expected by uPlot.
+
+- encoding:
+
+  How data are sent to the browser, see
+  [`uPlot()`](https://dreamrs.github.io/uPlot-r/reference/uPlot.md). By
+  default, same encoding as the chart for an
+  [`uPlot()`](https://dreamrs.github.io/uPlot-r/reference/uPlot.md)
+  object, `"auto"` for a proxy.
 
 ## Value
 

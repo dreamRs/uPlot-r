@@ -54,7 +54,7 @@ uScatter(
 
   Use
   [`jsonlite::as_gzjson_b64()`](https://rdrr.io/pkg/jsonlite/man/gzjson.html)
-  to compress JSON data.
+  to compress JSON data, same as `encoding = "gzip"`.
 
 - width, height:
 
