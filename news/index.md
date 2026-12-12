@@ -21,6 +21,9 @@
 
 ### New features
 
+- [`uTooltip()`](https://dreamrs.github.io/uPlot-r/reference/uTooltip.md)
+  displays a tooltip shared between series, with values of all visible
+  series at the cursor position.
 - [`uRangeSelector()`](https://dreamrs.github.io/uPlot-r/reference/uRangeSelector.md)
   adds a slider below the chart to select the range displayed on the
   x-axis.

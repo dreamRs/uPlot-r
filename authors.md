@@ -18,13 +18,13 @@ Source:
 [`DESCRIPTION`](https://github.com/dreamRs/uPlot-r/blob/main/DESCRIPTION)
 
 Perrier V, Meyer F (2026). *uPlot: Fast Interactive Charts with 'µPlot'
-'JavaScript' Library*. R package version 0.0.0.9700,
+'JavaScript' Library*. R package version 0.0.0.9800,
 <https://github.com/dreamRs/uPlot-r>.
 
     @Manual{,
       title = {uPlot: Fast Interactive Charts with 'µPlot' 'JavaScript' Library},
       author = {Victor Perrier and Fanny Meyer},
       year = {2026},
-      note = {R package version 0.0.0.9700},
+      note = {R package version 0.0.0.9800},
       url = {https://github.com/dreamRs/uPlot-r},
     }

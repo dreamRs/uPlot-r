@@ -106,6 +106,30 @@ uPlot(eco2mix[1:168, c("datetime", "nuclear", "wind", "hydraulic")]) |>
 
 ## In tooltip
 
+[`uTooltip()`](https://dreamrs.github.io/uPlot-r/reference/uTooltip.md)
+displays a tooltip with all visible series, values are formatted with
+the same functions as in the legend:
+
+``` r
+
+fmt_mwh <- JS(
+  "(u, v) => v == null ? '--' : new Intl.NumberFormat('fr-FR').format(v) + ' MWh'"
+)
+uPlot(eco2mix[1:168, c("datetime", "consumption", "nuclear", "gas", "wind")]) |> 
+  uSeries("consumption", label = "Consumption", value = fmt_mwh) |> 
+  uSeries("nuclear", label = "Nuclear", value = fmt_mwh) |> 
+  uSeries("gas", label = "Gas", value = fmt_mwh) |> 
+  uSeries("wind", label = "Wind", value = fmt_mwh) |> 
+  uTooltip(date_format = "{DD}/{MM} at {HH}:{mm}", hide_legend = TRUE)
+```
+
+The tooltip can be styled with CSS, see
+[`?uTooltip`](https://dreamrs.github.io/uPlot-r/reference/uTooltip.md)
+for the classes to use.
+
+To display only the series closest to the cursor, use the
+`tooltipPlugin()`:
+
 ``` r
 
 uPlot(temperatures[, c(1, 2)]) |> 

@@ -181,13 +181,25 @@ uScatter(
 )
 ```
 
+## Tooltip
+
+[`uTooltip()`](https://dreamrs.github.io/uPlot-r/reference/uTooltip.md)
+displays the values of all visible series at the cursor position, values
+are formatted as in the legend:
+
+``` r
+
+uPlot(eco2mix[1:168, c("datetime", "consumption", "nuclear", "wind")]) |>
+  uTooltip(date_format = "{DD}/{MM} at {HH}:{mm}", sort = "desc")
+```
+
 ## Plugins
 
 µPlot plugins add features to charts, the following ones are available
 in the package and can be added with `uOptions(plugins = list(...))`.
 
-Tooltip near the cursor (`cursor.focus` must be set to activate a
-series):
+Tooltip for the series closest to the cursor (`cursor.focus` must be set
+to activate a series):
 
 ``` r
 

@@ -48,3 +48,5 @@
   : Set chart data
 - [`uSetScale()`](https://dreamrs.github.io/uPlot-r/reference/uSetScale.md)
   : Set the scale of a chart
+- [`uTooltip()`](https://dreamrs.github.io/uPlot-r/reference/uTooltip.md)
+  : Shared tooltip
