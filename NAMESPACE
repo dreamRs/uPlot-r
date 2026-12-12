@@ -25,11 +25,13 @@ export(uSetData)
 export(uSetScale)
 export(uSetSeries)
 importFrom(grDevices,palette)
-importFrom(htmlwidgets,JS)
-importFrom(htmlwidgets,createWidget)
-importFrom(htmlwidgets,shinyRenderWidget)
-importFrom(htmlwidgets,shinyWidgetOutput)
-importFrom(htmlwidgets,sizingPolicy)
+importFrom(htmlwidgets,
+  JS,
+  createWidget,
+  shinyRenderWidget,
+  shinyWidgetOutput,
+  sizingPolicy
+)
 importFrom(jsonlite,as_gzjson_b64)
 importFrom(magrittr,"%>%")
 importFrom(shiny,getDefaultReactiveDomain)

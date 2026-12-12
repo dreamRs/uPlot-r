@@ -117,9 +117,9 @@ uSetData <- function(uplot, data) {
   }
   check_uplot(uplot)
   data <- prepare_data(data)
-  uplot$x$config$data <- data
   series_nms <- attr(data, ".nms")
-  uplot$xseries_nms <- series_nms
+  uplot$x$config$data <- encode_data(data, isTRUE(uplot$x$use_gzipped_json))
+  uplot$x$series_nms <- series_nms
   if (length(uplot$x$config$options$series) < 1) {
     strokes <- rep_len(palette(), length(series_nms))
     uplot$x$config$options$series <- prepare_options_series(
@@ -178,7 +178,7 @@ uAddSeries <- function(uplot, seriesIdx, ...) {
     return(proxy)
   }
   check_uplot(uplot)
-  uplot <- uSeries(uSeries, serie = seriesIdx, ...)
+  uplot <- uSeries(uplot, serie = seriesIdx, ...)
   return(uplot)
 }
 

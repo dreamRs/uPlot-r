@@ -5,7 +5,7 @@
 #' @param data Data to plot as a `list` (must match `µPlot.js` expectations) or
 #'  a `data.frame` where first column is the x-axis and the others the series to plot.
 #' @param options Options to generate the plot.
-#' @param ... Additional arguments.
+#' @param ... Additional arguments. Use `stacked = TRUE` to stack series.
 #' @param use_gzipped_json Use [jsonlite::as_gzjson_b64()] to compress JSON data.
 #' @param width,height A numeric input in pixels.
 #' @param elementId Use an explicit element ID for the widget.
@@ -41,6 +41,9 @@ uPlot <- function(data = NULL,
                   elementId = NULL) {
 
   options <- as.list(options)
+  args <- list(...)
+  stacked <- isTRUE(args$stacked)
+  args$stacked <- NULL
   series_nms <- names(data)
   if (is.data.frame(data)) {
     data <- prepare_data(data)
@@ -61,12 +64,15 @@ uPlot <- function(data = NULL,
   }
 
   x <- list(
-    config = list(
-      data = if (use_gzipped_json) as_gzjson_b64(data) else data,
-      options = options,
-      ...
+    config = c(
+      list(
+        data = encode_data(data, use_gzipped_json),
+        options = options
+      ),
+      args
     ),
     use_gzipped_json = use_gzipped_json,
+    stacked = stacked,
     series_nms = series_nms
   )
 

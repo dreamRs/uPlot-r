@@ -42,15 +42,19 @@ uOptions <- function(uplot, ...) {
 uSeries <- function(uplot, serie, label = NULL, stroke = NULL, ...) {
   check_uplot(uplot)
   stopifnot(
-    "'name' must be a character of length 1" = identical(length(serie), 1L)
+    "'serie' must be a character or a numeric of length 1" = identical(length(serie), 1L) && (is.character(serie) || is.numeric(serie))
   )
   if (is.character(serie)) {
     serie_index <- find_serie_index(uplot, serie)
   } else {
-    serie_index <- as.numeric(serie)
+    serie_index <- as.integer(serie)
   }
+  series <- uplot$x$config$options$series
+  current <- if (serie_index <= length(series)) series[[serie_index]] else NULL
+  if (is.null(current))
+    current <- list()
   uplot$x$config$options$series[[serie_index]] <- modifyList(
-    x = uplot$x$config$options$series[[serie_index]],
+    x = current,
     val = drop_nulls(list(
       label = label,
       stroke = stroke,

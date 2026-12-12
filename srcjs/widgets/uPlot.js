@@ -17,24 +17,13 @@ import timezone from "dayjs/plugin/timezone";
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
-const resizer = (el) => {
-  const func = (u, init) => {
-    const resizeObserver = new ResizeObserver((entries) => {
-      for (let entry of entries) {
-        let adjHeight = entry.contentRect.height;
-        let adjWidth = entry.contentRect.width;
-        const extras = u.root.querySelectorAll(".u-legend, .u-title");
-        for (let extra of extras) {
-          adjHeight -= Math.floor(extra.offsetHeight);
-        }
-        u.setSize({ width: adjWidth, height: adjHeight });
-      }
-    });
-    resizeObserver.observe(el);
-    el.appendChild(u.root);
-    init();
-  };
-  return func;
+const getExtrasHeight = (u) => {
+  let h = 0;
+  const extras = u.root.querySelectorAll(".u-legend, .u-title");
+  for (let extra of extras) {
+    h += Math.floor(extra.offsetHeight);
+  }
+  return h;
 };
 
 HTMLWidgets.widget({
@@ -43,16 +32,37 @@ HTMLWidgets.widget({
   type: "output",
 
   factory: function (el, width, height) {
-    var plot, options, data;
+    var plot, options, data, observer;
+
+    // Called by uPlot to attach the chart to the DOM
+    const attach = (u, init) => {
+      if (observer) observer.disconnect();
+      observer = new ResizeObserver((entries) => {
+        for (let entry of entries) {
+          u.setSize({
+            width: entry.contentRect.width,
+            height: entry.contentRect.height - getExtrasHeight(u),
+          });
+        }
+      });
+      observer.observe(el);
+      el.appendChild(u.root);
+      init();
+    };
 
     return {
       renderValue: function (x) {
+        if (observer) {
+          observer.disconnect();
+          observer = undefined;
+        }
         if (typeof plot !== "undefined") {
           plot.destroy();
+          plot = undefined;
         }
         options = x.config.options;
-        options.width = width;
-        options.height = height;
+        options.width = el.clientWidth || width;
+        options.height = el.clientHeight || height;
         data = x.config.data;
         if (x.use_gzipped_json) {
           const gezipedData = atob(data);
@@ -63,10 +73,9 @@ HTMLWidgets.widget({
           const decodedData = new TextDecoder().decode(ungzipedData);
           data = JSON.parse(decodedData);
         }
-        //console.log(data);
         if (x.stacked) {
           if (!options.hooks) options.hooks = {};
-          options.hooks.init = [
+          options.hooks.init = [].concat(options.hooks.init || [], [
             (u) => {
               [...u.root.querySelectorAll(".u-legend .u-series")].forEach(
                 (el, i) => {
@@ -76,25 +85,18 @@ HTMLWidgets.widget({
                 },
               );
             },
-          ];
-          plot = stackedChart(
-            options.title,
-            options.series,
-            data,
-            null,
-            width,
-            height,
-            options.hooks,
-            resizer(el),
-          );
+          ]);
+          plot = stackedChart(options, data, null, attach);
         } else {
-          plot = new uPlot(options, data, resizer(el));
+          plot = new uPlot(options, data, attach);
         }
       },
       getWidget: function () {
         return plot;
       },
-      resize: function (width, height) {},
+      resize: function (width, height) {
+        // handled by ResizeObserver
+      },
     };
   },
 });
@@ -102,43 +104,43 @@ HTMLWidgets.widget({
 if (HTMLWidgets.shinyMode) {
   Shiny.addCustomMessageHandler("uplot-api", function (obj) {
     var plot = utils.getWidget(obj.id);
-    if (typeof plot != "undefined") {
+    if (plot) {
       plot[obj.name].apply(null, obj.args);
     }
   });
   Shiny.addCustomMessageHandler("uplot-setData", function (obj) {
     var plot = utils.getWidget(obj.id);
-    if (typeof plot != "undefined") {
+    if (plot) {
       plot.setData(obj.data);
     }
   });
   Shiny.addCustomMessageHandler("uplot-setSeries", function (obj) {
     var plot = utils.getWidget(obj.id);
-    if (typeof plot != "undefined") {
+    if (plot) {
       plot.setSeries(obj.seriesIdx, obj.options);
     }
   });
   Shiny.addCustomMessageHandler("uplot-addSeries", function (obj) {
     var plot = utils.getWidget(obj.id);
-    if (typeof plot != "undefined") {
+    if (plot) {
       plot.addSeries(obj.options, obj.seriesIdx);
     }
   });
   Shiny.addCustomMessageHandler("uplot-delSeries", function (obj) {
     var plot = utils.getWidget(obj.id);
-    if (typeof plot != "undefined") {
+    if (plot) {
       plot.delSeries(obj.seriesIdx);
     }
   });
   Shiny.addCustomMessageHandler("uplot-setScale", function (obj) {
     var plot = utils.getWidget(obj.id);
-    if (typeof plot != "undefined") {
+    if (plot) {
       plot.setScale(obj.scaleKey, obj.limits);
     }
   });
   Shiny.addCustomMessageHandler("uplot-redraw", function (obj) {
     var plot = utils.getWidget(obj.id);
-    if (typeof plot != "undefined") {
+    if (plot) {
       plot.redraw(obj.rebuildPaths, obj.recalcAxes);
     }
   });

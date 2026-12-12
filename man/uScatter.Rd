@@ -23,7 +23,8 @@ uScatter(
 
 \item{y}{Numeric vector to use on y-axis.}
 
-\item{color}{A vector to identify different data series.}
+\item{color}{A vector (same length as \code{x}) used to split points into several series,
+each one with its own color.}
 
 \item{default_stroke}{Default stroke color to use if \code{color} is \code{NULL}.}
 
@@ -31,7 +32,7 @@ uScatter(
 
 \item{options}{Options to generate the plot.}
 
-\item{use_gzipped_json}{Use \code{\link[jsonlite:gzjson]{jsonlite::as_gzjson_b64()}} to compress JSON data.}
+\item{use_gzipped_json}{Use \code{\link[jsonlite:as_gzjson_b64]{jsonlite::as_gzjson_b64()}} to compress JSON data.}
 
 \item{width, height}{A numeric input in pixels.}
 

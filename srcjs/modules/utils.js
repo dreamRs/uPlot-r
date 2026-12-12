@@ -1,9 +1,8 @@
-// From Friss tuto (https://github.com/FrissAnalytics/shinyJsTutorials/blob/master/tutorials/tutorial_03.Rmd)
+// Retrieve the uPlot instance attached to an htmlwidget output
 export function getWidget(id) {
-  var htmlWidgetsObj = HTMLWidgets.find("#" + id);
-  var widgetObj;
-  if (typeof htmlWidgetsObj !== "undefined") {
-    widgetObj = htmlWidgetsObj.getWidget();
-  }
-  return widgetObj;
+  const el = document.getElementById(id);
+  if (!el) return undefined;
+  const instance = HTMLWidgets.getInstance(el);
+  if (!instance || typeof instance.getWidget !== "function") return undefined;
+  return instance.getWidget();
 }

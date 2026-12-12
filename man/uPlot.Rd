@@ -20,9 +20,9 @@ a \code{data.frame} where first column is the x-axis and the others the series t
 
 \item{options}{Options to generate the plot.}
 
-\item{...}{Additional arguments.}
+\item{...}{Additional arguments. Use \code{stacked = TRUE} to stack series.}
 
-\item{use_gzipped_json}{Use \code{\link[jsonlite:gzjson]{jsonlite::as_gzjson_b64()}} to compress JSON data.}
+\item{use_gzipped_json}{Use \code{\link[jsonlite:as_gzjson_b64]{jsonlite::as_gzjson_b64()}} to compress JSON data.}
 
 \item{width, height}{A numeric input in pixels.}
 

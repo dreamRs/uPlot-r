@@ -1,6 +1,6 @@
 Package: uPlot
 Title: Fast Interactive Charts with 'µPlot' 'JavaScript' Library
-Version: 0.0.0.9400
+Version: 0.0.0.9500
 Authors@R: 
     c(person(given = "Victor",
              family = "Perrier",
@@ -19,16 +19,18 @@ Description: An interface for 'µPlot' 'JavaScript' library in R.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.2
 Imports: 
+    grDevices,
     htmlwidgets,
     jsonlite,
     magrittr,
-    shiny
+    shiny,
+    utils
 Depends: 
-    R (>= 3.5)
+    R (>= 4.0.0)
 LazyData: true
 Suggests: 
     knitr,
     rmarkdown
 VignetteBuilder: knitr
+Config/roxygen2/version: 8.1.1

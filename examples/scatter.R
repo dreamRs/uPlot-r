@@ -1,7 +1,9 @@
+library(uPlot)
 
+# Use two numeric vectors
 uScatter(ggplot2::diamonds$carat, ggplot2::diamonds$price)
 
-
+# Usin uPlot::uPlot main API directly
 uPlot::uPlot(
   data = list(
     NULL,

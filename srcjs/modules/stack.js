@@ -183,13 +183,19 @@ function stack2(series) {
   };
 }
 
-export function stackedChart(title, series, _data, interp, width, height, hooks, el) {
-  let { opts, data } = getStackedOpts(title, series, _data, interp);
-  opts.title = title;
-  opts.width = width;
-  opts.height = height;
-  opts.hooks = Object.assign(opts.hooks, hooks);
-  console.log(opts);
-  return new uPlot(opts, data, el);
+export function stackedChart(options, _data, interp, el) {
+  let { opts, data } = getStackedOpts(options.title, options.series, _data, interp);
+  const userHooks = options.hooks || {};
+  const hooks = Object.assign({}, userHooks);
+  Object.keys(opts.hooks).forEach((key) => {
+    hooks[key] = [].concat(userHooks[key] || [], opts.hooks[key]);
+  });
+  const finalOpts = Object.assign({}, options, {
+    series: opts.series,
+    bands: opts.bands,
+    scales: Object.assign({}, opts.scales, options.scales || {}),
+    cursor: Object.assign({}, options.cursor || {}, { dataIdx: opts.cursor.dataIdx }),
+    hooks: hooks,
+  });
+  return new uPlot(finalOpts, data, el);
 }
-
