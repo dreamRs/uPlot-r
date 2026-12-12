@@ -14,6 +14,8 @@
 * `uHookHLine()` and `uHookHRect()` gain a `scale` argument, `uHook*()` functions accept vectors to draw several lines or rectangles.
 * `uScatter()`: `color` argument is now implemented.
 * `uSetData()` accepts a list (with or without a proxy).
+* Y-axes width now adapts to the length of the labels (unless `size` is set), so large values are no longer truncated.
+* New vignette `vignette("uPlot")` presenting the package, existing vignettes have been enriched (bands, several y-axes, time zones, numbers formatting, zoom).
 
 ## Bug fixes
 

@@ -17,6 +17,35 @@ import timezone from "dayjs/plugin/timezone";
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
+// Compute y-axes size from the longest tick label (from uPlot axis-autosize demo)
+const autoSizeAxis = (self, values, axisIdx, cycleNum) => {
+  const axis = self.axes[axisIdx];
+  // bail out, force convergence
+  if (cycleNum > 1) return axis._size;
+  let axisSize = axis.ticks.size + axis.gap;
+  const longestVal = (values || []).reduce((acc, val) => {
+    val = String(val);
+    return val.length > acc.length ? val : acc;
+  }, "");
+  if (longestVal !== "") {
+    self.ctx.font = axis.font[0];
+    axisSize += self.ctx.measureText(longestVal).width / devicePixelRatio;
+  }
+  return Math.ceil(axisSize);
+};
+
+// Use auto size for y-axes when no size is provided
+const setAxesSize = (options) => {
+  let axes = options.axes || [];
+  while (axes.length < 2) axes.push({});
+  axes = axes.map((axis, i) => {
+    axis = axis || {};
+    if (i > 0 && axis.size === undefined) axis.size = autoSizeAxis;
+    return axis;
+  });
+  options.axes = axes;
+};
+
 const getExtrasHeight = (u) => {
   let h = 0;
   const extras = u.root.querySelectorAll(".u-legend, .u-title");
@@ -63,6 +92,7 @@ HTMLWidgets.widget({
         options = x.config.options;
         options.width = el.clientWidth || width;
         options.height = el.clientHeight || height;
+        setAxesSize(options);
         data = x.config.data;
         if (x.use_gzipped_json) {
           const gezipedData = atob(data);

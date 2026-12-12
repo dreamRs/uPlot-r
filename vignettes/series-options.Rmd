@@ -39,6 +39,25 @@ uPlot(eco2mix[1:50, c("datetime", "wind", "hydraulic")]) |>
   )
 ```
 
+Default colors come from a palette, which can be changed globally with the `uPlot.palette` option:
+
+```{r series-colors-palette}
+old <- options(uPlot.palette = c("#1b9e77", "#d95f02", "#7570b3"))
+uPlot(eco2mix[1:50, c("datetime", "wind", "hydraulic", "solar")])
+options(old)
+```
+
+
+## Label and visibility
+
+Change the label displayed in the legend, and hide a series when the chart is created (click on the legend to display it):
+
+```{r label-show}
+uPlot(eco2mix[1:50, c("datetime", "wind", "hydraulic")]) |> 
+  uSeries("wind", label = "Wind production (MW)") |> 
+  uSeries("hydraulic", label = "Hydraulic production (MW)", show = FALSE)
+```
+
 
 ## Points
 
@@ -152,3 +171,38 @@ uPlot(eco2mix[1:50, c("datetime", "hydraulic")]) |>
   uSeries("hydraulic", dash = c(5, 5), width = 2)
 ```
 
+
+## Bands
+
+Fill the area between two series with `uBands()`, first series is the lower one:
+
+```{r bands}
+uPlot(temperatures) |> 
+  uBands("low", "high", fill = "#8485854D") |> 
+  uSeries("low", stroke = "#848585") |> 
+  uSeries("high", stroke = "#848585")
+```
+
+
+## Several y-axes
+
+Set a scale key on a series with `uSeries()`, and create the corresponding axis with `uAxesY()`:
+
+```{r y2-axis}
+uPlot(eco2mix[1:168, c("datetime", "consumption", "solar")]) |> 
+  uSeries("consumption", stroke = "#2672b0") |> 
+  uSeries("solar", stroke = "#d66b0d", scale = "y2") |> 
+  uAxesY(label = "Consumption (MW)") |> 
+  uAxesY(scale = "y2", side = 1, label = "Solar (MW)", grid = list(show = FALSE))
+```
+
+
+## Focus
+
+Emphasize the series closest to the cursor, other series are faded:
+
+```{r focus}
+uPlot(eco2mix[1:168, c("datetime", "nuclear", "gas", "wind", "hydraulic")]) |> 
+  uOptions(focus = list(alpha = 0.3)) |> 
+  uCursor(focus = list(prox = 30))
+```

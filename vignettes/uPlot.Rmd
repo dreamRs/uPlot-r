@@ -1,0 +1,274 @@
+---
+title: "Introduction to uPlot"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Introduction to uPlot}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+{uPlot} is an R interface to [µPlot](https://github.com/leeoniya/uPlot), a small and fast JavaScript library to draw time series, lines, areas and bars on a canvas. It can display hundreds of thousands of points while staying responsive, which makes it well suited to long time series (e.g. hourly data over several years) in R Markdown documents and Shiny applications.
+
+```{r setup}
+library(uPlot)
+```
+
+The package comes with two datasets used in the examples below:
+
+* `eco2mix`: hourly electricity consumption and production by source in France (2012 - 2023).
+* `temperatures`: daily temperatures in France in 2022, with lowest, highest and average temperatures observed from 2018 to 2021.
+
+
+## Your first chart
+
+Pass a `data.frame` to `uPlot()`: the first column is used for the x-axis and all other columns are plotted as series.
+
+```{r first-chart}
+uPlot(temperatures[, c("date", "temperature")])
+```
+
+The first column can be numeric, a `Date` or a `POSIXct`, the other ones must be numeric (missing values create gaps in the lines). Dates and date-times are converted to seconds since the epoch, and displayed in the time zone of the browser (see `vignette("time-formatting")` to change it).
+
+When the x-axis is not a date, disable the time scale:
+
+```{r numeric-x}
+uPlot(data.frame(x = seq(0, 10, by = 0.1), sin = sin(seq(0, 10, by = 0.1)))) |>
+  uOptions(scales = list(x = list(time = FALSE)))
+```
+
+You can also pass data as a `list` of vectors, in the format expected by µPlot (first element for the x-axis); in this case, set series options yourself with the `options` argument or with `uSeries()`.
+
+
+## Chart options
+
+`uOptions()` sets any [µPlot option](https://github.com/leeoniya/uPlot/tree/master/docs), use `JS()` to pass JavaScript functions:
+
+```{r options}
+uPlot(eco2mix[1:168, c("datetime", "consumption")]) |>
+  uOptions(
+    title = "Electricity consumption in France - first week of 2012",
+    legend = list(live = FALSE)
+  )
+```
+
+Use `width` and `height` arguments in `uPlot()` to set the size of the chart.
+
+
+## Series
+
+Customize a series with `uSeries()`, by its name (or position):
+
+```{r series}
+uPlot(eco2mix[1:168, c("datetime", "consumption", "nuclear")]) |>
+  uSeries("consumption", label = "Consumption (MW)", stroke = "#2672b0", width = 2) |>
+  uSeries("nuclear", label = "Nuclear (MW)", stroke = "#e4a701", dash = c(5, 5))
+```
+
+`uColors()` sets colors of several series at once. Default colors come from a palette that you can change with `options(uPlot.palette = c(...))`. See `vignette("series-options")` for more (points, fill, paths, bars, ...).
+
+
+## Axes
+
+`uAxesX()` and `uAxesY()` configure axes. To use a second y-axis, give a new scale key to a series and to an axis:
+
+```{r axes}
+uPlot(eco2mix[1:168, c("datetime", "consumption", "wind")]) |>
+  uSeries("wind", scale = "y2") |>
+  uAxesY(label = "Consumption (MW)") |>
+  uAxesY(scale = "y2", side = 1, label = "Wind (MW)", grid = list(show = FALSE))
+```
+
+Format values displayed on axes and in the legend with `vignette("value-formatting")` and `vignette("time-formatting")`.
+
+
+## Bands
+
+Fill the area between two series with `uBands()`:
+
+```{r bands}
+uPlot(temperatures) |>
+  uOptions(title = "Temperatures in 2022 compared to 2018 - 2021") |>
+  uBands("low", "high", fill = "#8485854D") |>
+  uSeries("temperature", label = "Temperature 2022 (°C)", stroke = "#E15759", width = 2) |>
+  uSeries("low", label = "Low", stroke = "#848585", dash = c(8, 2)) |>
+  uSeries("high", label = "High", stroke = "#848585", dash = c(8, 2)) |>
+  uSeries("average", label = "Average", stroke = "#2672b0")
+```
+
+
+## Stacked series
+
+Use `stacked = TRUE` to stack series, set a `fill` color to see areas:
+
+```{r stacked}
+uPlot(eco2mix[1:168, c("datetime", "nuclear", "hydraulic", "wind", "solar")], stacked = TRUE) |>
+  uSeries("nuclear", stroke = "#e4a701", fill = "#e4a70180") |>
+  uSeries("hydraulic", stroke = "#2672b0", fill = "#2672b080") |>
+  uSeries("wind", stroke = "#72cbb7", fill = "#72cbb780") |>
+  uSeries("solar", stroke = "#d66b0d", fill = "#d66b0d80")
+```
+
+Hiding a series from the legend restacks the others.
+
+
+## Lines and rectangles
+
+Highlight values or periods with `uHookHLine()`, `uHookVLine()`, `uHookHRect()` and `uHookVRect()` (each one accepts vectors to draw several elements):
+
+```{r hooks}
+uPlot(eco2mix[1:48, c("datetime", "consumption")]) |>
+  uHookVRect(
+    xmin = as.POSIXct(c("2012-01-01 18:00", "2012-01-02 18:00")),
+    xmax = as.POSIXct(c("2012-01-01 21:00", "2012-01-02 21:00")),
+    fill = "#E15759",
+    alpha = 0.15
+  ) |>
+  uHookHLine(yintercept = 55000, color = "#59A14F", width = 2, dash = c(6, 4)) |>
+  uHookVLine(xintercept = as.POSIXct("2012-01-02 00:00"), color = "#BAB0AC")
+```
+
+
+## Scatter plots
+
+`uScatter()` draws points, `color` creates one series by group:
+
+```{r scatter}
+uScatter(
+  x = iris$Sepal.Length,
+  y = iris$Sepal.Width,
+  color = iris$Species,
+  label_x = "Sepal length",
+  label_y = "Sepal width"
+)
+```
+
+
+## Plugins
+
+µPlot plugins add features to charts, the following ones are available in the package and can be added with `uOptions(plugins = list(...))`.
+
+Tooltip near the cursor (`cursor.focus` must be set to activate a series):
+
+```{r plugin-tooltip}
+uPlot(temperatures[, c("date", "temperature")]) |>
+  uOptions(plugins = list(JS("tooltipPlugin('{DD}/{MM}/{YYYY}', ' : ')"))) |>
+  uCursor(focus = list(prox = 30))
+```
+
+Legend displayed as a tooltip, and highlight of the column under the cursor:
+
+```{r plugin-legend}
+uPlot(eco2mix[1:48, c("datetime", "nuclear", "wind", "hydraulic")]) |>
+  uOptions(
+    plugins = list(
+      JS("legendAsTooltipPlugin()"),
+      JS("columnHighlightPlugin()")
+    )
+  )
+```
+
+Candlestick chart, data must contain open, high, low and close values (in this order):
+
+```{r plugin-candlestick}
+consumption <- subset(eco2mix, datetime < as.POSIXct("2012-02-01"))
+consumption$day <- as.Date(format(consumption$datetime, "%Y-%m-%d"))
+ohlc <- do.call(rbind, lapply(
+  X = split(consumption, consumption$day),
+  FUN = function(d) {
+    data.frame(
+      day = d$day[1],
+      open = d$consumption[1],
+      high = max(d$consumption),
+      low = min(d$consumption),
+      close = d$consumption[nrow(d)]
+    )
+  }
+))
+
+uPlot(ohlc) |>
+  uOptions(
+    title = "Daily electricity consumption (MW)",
+    plugins = list(JS("candlestickPlugin()")),
+    # add half a day on each side so that first and last candles are fully visible
+    scales = list(x = list(range = JS("(u, min, max) => [min - 43200, max + 43200]")))
+  )
+```
+
+The wheel zoom plugin is presented in `vignette("zoom-options")`.
+
+
+## Synchronized charts
+
+Charts sharing the same `sync` key in `uCursor()` have their cursors synchronized:
+
+```{r sync, results="hold"}
+uPlot(eco2mix[1:168, c("datetime", "consumption")], height = "250px") |>
+  uCursor(sync = list(key = "eco2mix"))
+uPlot(eco2mix[1:168, c("datetime", "wind", "solar")], height = "250px") |>
+  uCursor(sync = list(key = "eco2mix"))
+```
+
+
+## Large datasets
+
+µPlot is designed to handle a large number of points. To reduce the size of HTML documents, data can be compressed with `use_gzipped_json = TRUE` (the browser will decompress them):
+
+```{r large-data}
+uPlot(
+  data = subset(eco2mix, format(datetime, "%Y") == "2022", select = c(datetime, consumption)),
+  use_gzipped_json = TRUE
+) |>
+  uOptions(title = "8,760 hourly values")
+```
+
+With all the data (97,176 points for each of the 10 series), `uPlot(eco2mix)` remains fast and fluid.
+
+
+## Shiny
+
+Use `uPlotOutput()` and `renderUPlot()` in a Shiny application. To update a chart without redrawing it entirely, use `uProxy()` with:
+
+* `uSetData()`: replace data,
+* `uSetSeries()`: show/hide or focus a series,
+* `uAddSeries()` / `uDelSeries()`: add or remove series,
+* `uSetScale()`: zoom to a range,
+* `uRedraw()`: redraw the chart,
+* `uCall()`: call any other [µPlot method](https://github.com/leeoniya/uPlot/tree/master/docs#api).
+
+```{r shiny, eval=FALSE}
+library(shiny)
+library(uPlot)
+
+ui <- fluidPage(
+  selectInput("source", "Energy source:", choices = names(eco2mix)[3:11]),
+  uPlotOutput("chart")
+)
+
+server <- function(input, output, session) {
+  output$chart <- renderUPlot({
+    uPlot(eco2mix[, c("datetime", "nuclear")])
+  })
+  observeEvent(input$source, {
+    uProxy("chart") |>
+      uSetData(eco2mix[, c("datetime", input$source)])
+  }, ignoreInit = TRUE)
+}
+
+shinyApp(ui, server)
+```
+
+
+## Going further
+
+* `vignette("series-options")`: colors, points, fill, paths, bars, bands and several y-axes.
+* `vignette("time-formatting")`: format dates on axes and in legend, time zones.
+* `vignette("value-formatting")`: format numbers on axes, in legend and tooltips.
+* `vignette("zoom-options")`: zoom behavior, wheel zoom and range selector.
+* [µPlot documentation](https://github.com/leeoniya/uPlot/tree/master/docs) and [demos](https://leeoniya.github.io/uPlot/demos/index.html): all options can be used from R with `uOptions()` and `JS()`.
