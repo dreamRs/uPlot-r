@@ -34,7 +34,8 @@ each one with its own color.}
 If no series options are provided, series are colored using the palette
 defined with \code{options(uPlot.palette = c(...))} (a default palette is used otherwise).}
 
-\item{use_gzipped_json}{Use \code{\link[jsonlite:as_gzjson_b64]{jsonlite::as_gzjson_b64()}} to compress JSON data.}
+\item{use_gzipped_json}{Use \code{\link[jsonlite:as_gzjson_b64]{jsonlite::as_gzjson_b64()}} to compress JSON data,
+same as \code{encoding = "gzip"}.}
 
 \item{width, height}{A numeric input in pixels.}
 

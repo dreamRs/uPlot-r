@@ -12,7 +12,6 @@ import { drawHLine, drawVLine, drawVRect, drawHRect } from "../modules/draw";
 import { candlestickPlugin } from "../modules/candlestickPlugin";
 import { rangeSelectorPlugin } from "../modules/rangeSelectorPlugin";
 import { sharedTooltipPlugin } from "../modules/sharedTooltipPlugin";
-import { ungzip } from "pako";
 import * as dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
@@ -107,16 +106,7 @@ HTMLWidgets.widget({
             rangeSelectorPlugin(x.rangeSelector),
           );
         }
-        data = x.config.data;
-        if (x.use_gzipped_json) {
-          const gezipedData = atob(data);
-          const gzipedDataArray = Uint8Array.from(gezipedData, (c) =>
-            c.charCodeAt(0),
-          );
-          const ungzipedData = ungzip(gzipedDataArray);
-          const decodedData = new TextDecoder().decode(ungzipedData);
-          data = JSON.parse(decodedData);
-        }
+        data = utils.decodeData(x.config.data, x.use_gzipped_json);
         if (x.stacked) {
           if (!options.hooks) options.hooks = {};
           options.hooks.init = [].concat(options.hooks.init || [], [
@@ -159,7 +149,7 @@ if (HTMLWidgets.shinyMode) {
   Shiny.addCustomMessageHandler("uplot-setData", function (obj) {
     var plot = utils.getWidget(obj.id);
     if (plot) {
-      plot.setData(obj.data);
+      plot.setData(utils.decodeData(obj.data));
     }
   });
   Shiny.addCustomMessageHandler("uplot-setSeries", function (obj) {

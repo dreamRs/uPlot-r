@@ -44,7 +44,7 @@ The slider follows other zoom actions (mouse selection, wheel zoom, \code{\link[
 library(uPlot)
 
 # Default slider
-uPlot(eco2mix[, c("datetime", "consumption")], use_gzipped_json = TRUE) |>
+uPlot(eco2mix[, c("datetime", "consumption")]) |>
   uRangeSelector()
 
 # Initial range and custom colors

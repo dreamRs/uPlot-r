@@ -228,17 +228,17 @@ uPlot(eco2mix[1:168, c("datetime", "wind", "solar")], height = "250px") |>
 
 ## Large datasets
 
-µPlot is designed to handle a large number of points. To reduce the size of HTML documents, data can be compressed with `use_gzipped_json = TRUE` (the browser will decompress them):
+µPlot is designed to draw a large number of points quickly. For large data (from 10,000 values), {uPlot} sends data to the browser in a compact binary format instead of JSON: it's much faster to create in R and the page is lighter. This encoding is lossless: regularly spaced x values (e.g. hourly data) are sent as a start and a step, and values with few decimals are stored as small integers.
 
 ```{r large-data}
-uPlot(
-  data = subset(eco2mix, format(datetime, "%Y") == "2022", select = c(datetime, consumption)),
-  use_gzipped_json = TRUE
-) |>
-  uOptions(title = "8,760 hourly values")
+eco2mix |>
+  subset(datetime >= as.POSIXct("2021-01-01"), select = c(datetime, consumption, nuclear)) |>
+  uPlot() |>
+  uOptions(title = "2 years of hourly data") |>
+  uRangeSelector(start = as.POSIXct("2022-12-01"))
 ```
 
-With all the data (97,176 points for each of the 10 series), `uPlot(eco2mix)` remains fast and fluid.
+With all the data (97,176 points for each of the 10 series), `uPlot(eco2mix)` remains fast and fluid. Use the `encoding` argument of `uPlot()` to choose the format (`"json"`, `"binary"` or `"gzip"`).
 
 
 ## Shiny

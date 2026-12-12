@@ -108,7 +108,7 @@ Specify a custom array to highlight breakpoints and deal with different levels o
 ```{r x-axis-custom}
 eco2mix |> 
   subset(format(datetime, "%Y") == "2020", select = c(1, 2, 6)) |> 
-  uPlot(use_gzipped_json = TRUE) |>
+  uPlot() |>
   uAxesX(
     values = list(
       #    tick incr        Default        year                         month day                     hour  min           sec   mode
@@ -129,7 +129,7 @@ Custom month names combined with axis formatting:
 ```{r x-axis-months}
 eco2mix |> 
   subset(format(datetime, "%Y") == "2020", select = c(1, 2, 6)) |> 
-  uPlot(use_gzipped_json = TRUE) |>
+  uPlot() |>
   uOptions(
     fmtDate = JS(
       sprintf(
@@ -184,7 +184,7 @@ You can also format date-time with timezone support using the dayjs JavaScript l
 ```{r}
 eco2mix |> 
   subset(format(datetime, "%Y") == "2020", select = c(1, 2, 6)) |> 
-  uPlot(use_gzipped_json = TRUE) |>
+  uPlot() |>
   uOptions(
     fmtDate = JS("(tpl) => (date) => dayjs(date).tz('Europe/Paris').format(tpl)")
   ) |> 

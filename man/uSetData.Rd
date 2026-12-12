@@ -4,13 +4,16 @@
 \alias{uSetData}
 \title{Set chart data}
 \usage{
-uSetData(uplot, data)
+uSetData(uplot, data, encoding = c("auto", "json", "binary"))
 }
 \arguments{
 \item{uplot}{Chart created with \code{\link[=uPlot]{uPlot()}} or \code{\link[=uProxy]{uProxy()}}.}
 
 \item{data}{The \code{data.frame} to use in chart (first column is the x-axis),
 or a \code{list} of arrays in the format expected by uPlot.}
+
+\item{encoding}{How data are sent to the browser, see \code{\link[=uPlot]{uPlot()}}.
+By default, same encoding as the chart for an \code{uPlot()} object, \code{"auto"} for a proxy.}
 }
 \value{
 An \code{htmlwidget} object of class \code{"uPlot"} or a \code{uProxy} object.

@@ -25,14 +25,14 @@ By default, select an area with the mouse to zoom on the x-axis, and double-clic
 ## X only (default)
 
 ```{r x-only}
-uPlot(temperatures[, c(1, 2)], use_gzipped_json = TRUE)
+uPlot(temperatures[, c(1, 2)])
 ```
 
 
 ## Y only
 
 ```{r y-only}
-uPlot(temperatures[, c(1, 2)], use_gzipped_json = TRUE) |>
+uPlot(temperatures[, c(1, 2)]) |>
   uCursor(
     drag = list(y = TRUE, x = FALSE)
   )
@@ -42,7 +42,7 @@ uPlot(temperatures[, c(1, 2)], use_gzipped_json = TRUE) |>
 ## X or Y (adaptive)
 
 ```{r x-or-y-adaptative}
-uPlot(temperatures[, c(1, 2)], use_gzipped_json = TRUE) |>
+uPlot(temperatures[, c(1, 2)]) |>
   uCursor(
     drag = list(y = TRUE, x = TRUE, uni = JS("Infinity"))
   )
@@ -52,7 +52,7 @@ uPlot(temperatures[, c(1, 2)], use_gzipped_json = TRUE) |>
 ## X or Y (omni)
 
 ```{r x-or-y-omni}
-uPlot(temperatures[, c(1, 2)], use_gzipped_json = TRUE) |>
+uPlot(temperatures[, c(1, 2)]) |>
   uCursor(
     drag = list(y = TRUE, x = TRUE)
   )
@@ -101,10 +101,7 @@ uPlot(temperatures[, c(1, 2)]) |>
 Zoom with the mouse wheel, and move along the x-axis by clicking with the middle button (wheel) and dragging:
 
 ```{r wheel}
-uPlot(
-  data = temperatures[, c(1, 2)],
-  use_gzipped_json = TRUE
-) |> 
+uPlot(data = temperatures[, c(1, 2)]) |> 
   uOptions(
     plugins = list(
       JS("wheelZoomPlugin({factor: 0.75})")
@@ -121,7 +118,7 @@ Add a slider below the chart with `uRangeSelector()`: drag the handles to resize
 ```{r range-slider}
 eco2mix |>
   subset(datetime >= as.POSIXct("2021-01-01"), select = c(datetime, consumption)) |>
-  uPlot(use_gzipped_json = TRUE) |>
+  uPlot() |>
   uRangeSelector(
     start = as.POSIXct("2022-01-01"),
     end = as.POSIXct("2022-01-31")
