@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">uPlot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.0.9800</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.0.9900</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -66,6 +66,7 @@
 <code><a href="../reference/uScatter.html">uScatter()</a></code>: <code>color</code> argument is now implemented.</li>
 <li>
 <code><a href="../reference/uSetData.html">uSetData()</a></code> accepts a list (with or without a proxy).</li>
+<li>Large data are now sent to the browser in a lossless binary format (new <code>encoding</code> argument in <code><a href="../reference/uPlot.html">uPlot()</a></code> and <code><a href="../reference/uSetData.html">uSetData()</a></code>, <code>"auto"</code> by default): for 1 million points, the chart is created about 10 times faster in R, the HTML page is 3 times lighter and is displayed 2 times faster. <code>use_gzipped_json = TRUE</code> is still available (same as <code>encoding = "gzip"</code>).</li>
 <li>Y-axes width now adapts to the length of the labels (unless <code>size</code> is set), so large values are no longer truncated.</li>
 <li>New vignette <code><a href="../articles/uPlot.html">vignette("uPlot")</a></code> presenting the package, existing vignettes have been enriched (bands, several y-axes, time zones, numbers formatting, zoom).</li>
 </ul></div>

@@ -40,6 +40,14 @@
   `color` argument is now implemented.
 - [`uSetData()`](https://dreamrs.github.io/uPlot-r/reference/uSetData.md)
   accepts a list (with or without a proxy).
+- Large data are now sent to the browser in a lossless binary format
+  (new `encoding` argument in
+  [`uPlot()`](https://dreamrs.github.io/uPlot-r/reference/uPlot.md) and
+  [`uSetData()`](https://dreamrs.github.io/uPlot-r/reference/uSetData.md),
+  `"auto"` by default): for 1 million points, the chart is created about
+  10 times faster in R, the HTML page is 3 times lighter and is
+  displayed 2 times faster. `use_gzipped_json = TRUE` is still available
+  (same as `encoding = "gzip"`).
 - Y-axes width now adapts to the length of the labels (unless `size` is
   set), so large values are no longer truncated.
 - New vignette
