@@ -1,3 +1,5 @@
+import uPlot from "uplot";
+
 const legendAsTooltipPlugin = ({
   className,
   style = { backgroundColor: "rgba(255, 255, 255, 0.9)", color: "#424242" },

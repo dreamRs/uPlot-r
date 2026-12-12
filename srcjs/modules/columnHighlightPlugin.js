@@ -1,3 +1,5 @@
+import uPlot from "uplot";
+
 const columnHighlightPlugin = ({
   className,
   style = { backgroundColor: "rgba(51,204,255,0.3)" },

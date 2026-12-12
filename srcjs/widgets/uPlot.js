@@ -105,7 +105,11 @@ if (HTMLWidgets.shinyMode) {
   Shiny.addCustomMessageHandler("uplot-api", function (obj) {
     var plot = utils.getWidget(obj.id);
     if (plot) {
-      plot[obj.name].apply(null, obj.args);
+      if (typeof plot[obj.method] !== "function") {
+        console.warn("uPlot: unknown method '" + obj.method + "'");
+        return;
+      }
+      plot[obj.method].apply(null, obj.args || []);
     }
   });
   Shiny.addCustomMessageHandler("uplot-setData", function (obj) {

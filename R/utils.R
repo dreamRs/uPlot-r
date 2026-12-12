@@ -20,11 +20,7 @@ prepare_data <- function(.data) {
   stopifnot("All columns except first one of .data must be numeric" = all_numeric(.data[-1]))
   .nms <- names(.data)
   .data <- unname(as.list(.data))
-  if (inherits(.data[[1]], c("Date"))) {
-    .data[[1]] <- as.numeric(.data[[1]]) * 86400
-  } else {
-    .data[[1]] <- as.numeric(.data[[1]])
-  }
+  .data[[1]] <- to_num(.data[[1]])
   attr(.data, ".nms") <- .nms
   return(.data)
 }
@@ -44,4 +40,13 @@ encode_data <- function(data, use_gzipped_json = FALSE) {
     return(data)
   attr(data, ".nms") <- NULL
   as_gzjson_b64(data, na = "null", digits = NA)
+}
+
+# Convert x values to what uPlot expects (Date -> seconds since epoch)
+to_num <- function(x) {
+  if (inherits(x, "Date")) {
+    as.numeric(x) * 86400
+  } else {
+    as.numeric(x)
+  }
 }

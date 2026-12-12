@@ -86,19 +86,14 @@ server <- function(input, output, session) {
   })
 
   observeEvent(input$variable2, {
-    session$sendCustomMessage(
-      type = "uplot-api",
-      message = list(
-        id = "plot2",
-        name = "setData",
-        args = list(
-          list(
-            as.numeric(eco2mix$date),
-            eco2mix[[input$variable2]]
-          )
+    uProxy("plot2") %>%
+      uCall(
+        "setData",
+        list(
+          as.numeric(eco2mix$date),
+          eco2mix[[input$variable2]]
         )
       )
-    )
   }, ignoreInit = TRUE)
 
 }

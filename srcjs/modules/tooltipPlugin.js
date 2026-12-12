@@ -1,3 +1,5 @@
+import uPlot from "uplot";
+
 const tooltipPlugin = (
   formatDate = "{YYYY}/{MM}/{DD} {HH}:{mm}:{ss}",
   separator = " - ",
@@ -11,18 +13,25 @@ const tooltipPlugin = (
   tooltip.className = "u-tooltip";
   tooltip.style.position = "absolute";
   tooltip.style.display = "none";
+  tooltip.style.pointerEvents = "none";
+  tooltip.style.zIndex = 100;
   tooltip.style.padding = "4px";
   tooltip.style.border = "2px solid black";
   tooltip.style.background = "#FFF";
 
   let seriesIdx = null;
   let dataIdx = null;
+  let over;
+  let tooltipVisible = false;
 
   const fmtDate = uPlot.fmtDate(formatDate);
 
-  let over;
-
-  let tooltipVisible = false;
+  function formatX(u, xVal) {
+    if (u.scales.x.time) {
+      return fmtDate(new Date(xVal * 1e3));
+    }
+    return u.series[0].value(u, xVal, 0, dataIdx);
+  }
 
   function showTooltip() {
     if (!tooltipVisible) {
@@ -41,22 +50,25 @@ const tooltipPlugin = (
   }
 
   function setTooltip(u) {
-    console.log(u);
+    const xVal = u.data[0][dataIdx];
+    const yVal = u.data[seriesIdx][dataIdx];
+    if (yVal == null || xVal == null) {
+      hideTooltip();
+      return;
+    }
     showTooltip();
 
-    let top = u.valToPos(u.data[seriesIdx][dataIdx], "y");
-    let lft = u.valToPos(u.data[0][dataIdx], "x");
+    const serie = u.series[seriesIdx];
+    const top = u.valToPos(yVal, serie.scale);
+    const lft = u.valToPos(xVal, "x");
 
-    tooltip.style.top = tooltipTopOffset + top + shiftX + "px";
-    tooltip.style.left = tooltipLeftOffset + lft + shiftY + "px";
-
-    let serieColor = u.series[seriesIdx]._stroke;
-    tooltip.style.borderColor = serieColor;
-    let value = u.series[seriesIdx].value;
+    tooltip.style.top = tooltipTopOffset + top + shiftY + "px";
+    tooltip.style.left = tooltipLeftOffset + lft + shiftX + "px";
+    tooltip.style.borderColor = serie._stroke;
     tooltip.textContent =
-      fmtDate(new Date(u.data[0][dataIdx] * 1e3)) +
+      formatX(u, xVal) +
       separator +
-      value(u, u.data[seriesIdx][dataIdx], seriesIdx, dataIdx); // uPlot.fmtNum()
+      serie.value(u, yVal, seriesIdx, dataIdx);
   }
 
   return {
@@ -71,12 +83,11 @@ const tooltipPlugin = (
       ],
       setCursor: [
         (u) => {
-          let c = u.cursor;
-
+          const c = u.cursor;
           if (dataIdx != c.idx) {
             dataIdx = c.idx;
-
-            if (seriesIdx != null) setTooltip(u);
+            if (dataIdx == null) hideTooltip();
+            else if (seriesIdx != null) setTooltip(u);
           }
         },
       ],
@@ -84,34 +95,13 @@ const tooltipPlugin = (
         (u, sidx) => {
           if (seriesIdx != sidx) {
             seriesIdx = sidx;
-
             if (sidx == null) hideTooltip();
             else if (dataIdx != null) setTooltip(u);
           }
         },
       ],
-      drawAxes: [
-        (u) => {
-          let { ctx } = u;
-          let { left, top, width, height } = u.bbox;
-
-          const interpolatedColorWithAlpha = "#fcb0f17a";
-
-          ctx.save();
-
-          ctx.strokeStyle = interpolatedColorWithAlpha;
-          ctx.beginPath();
-
-          let [i0, i1] = u.series[0].idxs;
-
-          ctx.closePath();
-          ctx.stroke();
-          ctx.restore();
-        },
-      ],
     },
   };
 };
-
 
 export { tooltipPlugin };

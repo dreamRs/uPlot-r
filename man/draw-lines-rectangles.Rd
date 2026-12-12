@@ -10,22 +10,35 @@
 \usage{
 uHookVLine(uplot, xintercept, color = NULL, width = NULL, dash = NULL)
 
-uHookHLine(uplot, yintercept, color = NULL, width = NULL, dash = NULL)
+uHookHLine(
+  uplot,
+  yintercept,
+  color = NULL,
+  width = NULL,
+  dash = NULL,
+  scale = NULL
+)
 
 uHookVRect(uplot, xmin, xmax, fill = NULL, alpha = NULL)
 
-uHookHRect(uplot, ymin, ymax, fill = NULL, alpha = NULL)
+uHookHRect(uplot, ymin, ymax, fill = NULL, alpha = NULL, scale = NULL)
 }
 \arguments{
 \item{uplot}{Chart created with \code{\link[=uPlot]{uPlot()}}.}
 
-\item{xintercept, yintercept, xmin, xmax, ymin, ymax}{Coordinates for lines and rectangles.}
+\item{xintercept, yintercept}{Coordinates for lines, can be vectors of
+several values to draw several lines.}
 
 \item{color, fill}{Color.}
 
-\item{width}{Width for lines.}
+\item{width}{Width for lines (in CSS pixels).}
 
-\item{dash}{Line dash pattern.}
+\item{dash}{Line dash pattern, e.g. \code{c(5, 5)}.}
+
+\item{scale}{Scale key to use for y values, default to \code{"y"}.}
+
+\item{xmin, xmax, ymin, ymax}{Coordinates for rectangles, can be vectors to draw several rectangles
+(\code{xmin} and \code{xmax}, or \code{ymin} and \code{ymax}, must have the same length).}
 
 \item{alpha}{Transparency parameter.}
 }

@@ -1,13 +1,16 @@
 
-
 #' Hooks for drawing lines and rectangles
 #'
 #' @param uplot Chart created with [uPlot()].
-#' @param xintercept,yintercept,xmin,xmax,ymin,ymax Coordinates for lines and rectangles.
+#' @param xintercept,yintercept Coordinates for lines, can be vectors of
+#'  several values to draw several lines.
+#' @param xmin,xmax,ymin,ymax Coordinates for rectangles, can be vectors to draw several rectangles
+#'  (`xmin` and `xmax`, or `ymin` and `ymax`, must have the same length).
 #' @param color,fill Color.
-#' @param width Width for lines.
-#' @param dash Line dash pattern.
+#' @param width Width for lines (in CSS pixels).
+#' @param dash Line dash pattern, e.g. `c(5, 5)`.
 #' @param alpha Transparency parameter.
+#' @param scale Scale key to use for y values, default to `"y"`.
 #'
 #' @return An `htmlwidget` object of class `"uPlot"`.
 #' @export
@@ -16,110 +19,69 @@
 #'
 #' @example examples/ex-draw.R
 uHookVLine <- function(uplot, xintercept, color = NULL, width = NULL, dash = NULL) {
-  xintercept <- if (inherits(xintercept, "Date")) {
-    as.numeric(xintercept) * 86400
-  } else {
-    as.numeric(xintercept)
-  }
   check_uplot(uplot)
-  params <- drop_nulls(list(
-    xintercept = xintercept,
+  add_draw_hook(uplot, "drawVLine", list(
+    xintercept = to_num(xintercept),
     color = color,
     width = width,
-    dash = dash
+    dash = if (!is.null(dash)) I(dash)
   ))
-  uplot$x$config$options$hooks$drawAxes <- c(
-    uplot$x$config$options$hooks$drawAxes,
-    list(
-      JS(sprintf("drawVLine(%s)", jsonlite::toJSON(params)))
-    )
-  )
-  return(uplot)
 }
 
 #' @export
 #'
 #' @rdname draw-lines-rectangles
-uHookHLine <- function(uplot, yintercept, color = NULL, width = NULL, dash = NULL) {
-  yintercept <- if (inherits(yintercept, "Date")) {
-    as.numeric(yintercept) * 86400
-  } else {
-    as.numeric(yintercept)
-  }
+uHookHLine <- function(uplot, yintercept, color = NULL, width = NULL, dash = NULL, scale = NULL) {
   check_uplot(uplot)
-  params <- drop_nulls(list(
-    yintercept = yintercept,
+  add_draw_hook(uplot, "drawHLine", list(
+    yintercept = to_num(yintercept),
     color = color,
     width = width,
-    dash = dash
+    dash = if (!is.null(dash)) I(dash),
+    scale = scale
   ))
-  uplot$x$config$options$hooks$drawAxes <- c(
-    uplot$x$config$options$hooks$drawAxes,
-    list(
-      JS(sprintf("drawHLine(%s)", jsonlite::toJSON(params)))
-    )
-  )
-  return(uplot)
 }
 
 #' @export
 #'
 #' @rdname draw-lines-rectangles
 uHookVRect <- function(uplot, xmin, xmax, fill = NULL, alpha = NULL) {
-  xmin <- if (inherits(xmin, "Date")) {
-    as.numeric(xmin) * 86400
-  } else {
-    as.numeric(xmin)
-  }
-  xmax <- if (inherits(xmax, "Date")) {
-    as.numeric(xmax) * 86400
-  } else {
-    as.numeric(xmax)
-  }
   check_uplot(uplot)
-  params <- drop_nulls(list(
-    xmin = xmin,
-    xmax = xmax,
+  stopifnot("'xmin' and 'xmax' must have the same length" = length(xmin) == length(xmax))
+  add_draw_hook(uplot, "drawVRect", list(
+    xmin = to_num(xmin),
+    xmax = to_num(xmax),
     fill = fill,
     alpha = alpha
   ))
-  uplot$x$config$options$hooks$drawAxes <- c(
-    uplot$x$config$options$hooks$drawAxes,
-    list(
-      JS(sprintf("drawVRect(%s)", jsonlite::toJSON(params)))
-    )
-  )
-  return(uplot)
 }
-
 
 #' @export
 #'
 #' @rdname draw-lines-rectangles
-uHookHRect <- function(uplot, ymin, ymax, fill = NULL, alpha = NULL) {
-  ymin <- if (inherits(ymin, "Date")) {
-    as.numeric(ymin) * 86400
-  } else {
-    as.numeric(ymin)
-  }
-  ymax <- if (inherits(ymax, "Date")) {
-    as.numeric(ymax) * 86400
-  } else {
-    as.numeric(ymax)
-  }
+uHookHRect <- function(uplot, ymin, ymax, fill = NULL, alpha = NULL, scale = NULL) {
   check_uplot(uplot)
-  params <- drop_nulls(list(
-    ymin = ymin,
-    ymax = ymax,
+  stopifnot("'ymin' and 'ymax' must have the same length" = length(ymin) == length(ymax))
+  add_draw_hook(uplot, "drawHRect", list(
+    ymin = to_num(ymin),
+    ymax = to_num(ymax),
     fill = fill,
-    alpha = alpha
+    alpha = alpha,
+    scale = scale
   ))
+}
+
+add_draw_hook <- function(uplot, fun, params) {
+  params <- drop_nulls(params)
   uplot$x$config$options$hooks$drawAxes <- c(
-    uplot$x$config$options$hooks$drawAxes,
+    as.list(uplot$x$config$options$hooks$drawAxes),
     list(
-      JS(sprintf("drawHRect(%s)", jsonlite::toJSON(params)))
+      JS(sprintf(
+        "%s(%s)",
+        fun,
+        jsonlite::toJSON(params, auto_unbox = TRUE, digits = NA)
+      ))
     )
   )
   return(uplot)
 }
-

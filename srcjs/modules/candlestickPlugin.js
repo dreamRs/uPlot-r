@@ -1,3 +1,5 @@
+import uPlot from "uplot";
+
 const candlestickPlugin = ({
   gap = 2,
   shadowColor = "#000000",

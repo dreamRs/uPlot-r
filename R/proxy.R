@@ -213,16 +213,8 @@ uDelSeries <- function(uplot, seriesIdx) {
 #'
 #' @example examples/shiny-proxy-setscale.R
 uSetScale <- function(uplot, min, max, scaleKey = "x") {
-  min <- if (inherits(min, "Date")) {
-    as.numeric(min) * 86400
-  } else {
-    as.numeric(min)
-  }
-  max <- if (inherits(max, "Date")) {
-    as.numeric(max) * 86400
-  } else {
-    as.numeric(max)
-  }
+  min <- to_num(min)
+  max <- to_num(max)
   if (is_proxy(uplot)) {
     proxy <- .call_proxy(
       proxy = uplot,
@@ -237,3 +229,30 @@ uSetScale <- function(uplot, min, max, scaleKey = "x") {
   return(uplot)
 }
 
+
+
+#' Call any uPlot method
+#'
+#' Low-level function to call a method of the uPlot instance
+#' (see \url{https://github.com/leeoniya/uPlot/tree/master/docs#api}).
+#'
+#' @param proxy Proxy for a chart created with [uProxy()].
+#' @param method Name of the method to call, e.g. `"setData"` or `"setSelect"`.
+#' @param ... Arguments passed to the method, in the order expected by uPlot.
+#'
+#' @return A `uProxy` object.
+#' @export
+#'
+#' @example examples/shiny-update-proxy.R
+uCall <- function(proxy, method, ...) {
+  stopifnot(
+    "uCall can only be used with uProxy()" = is_proxy(proxy),
+    "'method' must be a character of length 1" = is.character(method) && length(method) == 1
+  )
+  .call_proxy(
+    proxy = proxy,
+    name = "api",
+    method = method,
+    args = list(...)
+  )
+}
