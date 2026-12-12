@@ -29,9 +29,6 @@ An \code{htmlwidget} object of class \code{"uPlot"} or a \code{uProxy} object.
 Update chart series
 }
 \examples{
-uPlot() \%>\%
- uSetData(temperatures)
-
 # Toggle visibility with Proxy --------------------------------------------
 
 library(shiny)

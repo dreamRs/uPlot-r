@@ -1,8 +1,14 @@
 #' @title eco2mix data
 #'
-#' @description The dataset contains data about electricity consumption and production in France between 2012 and 2022.
+#' @description Hourly electricity consumption and production by source in France,
+#'  from January 2012 to January 2023.
 #'
-#' @format A data frame with 190,068 observations and 11 variables.
+#' @format A data frame with 97,176 observations and 11 variables:
+#' \describe{
+#'   \item{datetime}{Date and time (`POSIXct`).}
+#'   \item{consumption}{Electricity consumption (MW).}
+#'   \item{fuel,coal,gas,nuclear,wind,solar,hydraulic,pumping,bioenergies}{Electricity production by source (MW).}
+#' }
 #'
 #' @source Rte (Réseau et transport d'électricité) (\url{https://www.rte-france.com/eco2mix/} and \url{https://opendata.reseaux-energies.fr/})
 "eco2mix"
@@ -10,9 +16,15 @@
 
 #' @title Temperature data
 #'
-#' @description The dataset contains data about temperatures in France between 2018 and 2022.
+#' @description Daily temperatures in France in 2022, compared to
+#'  temperatures observed from 2018 to 2021.
 #'
-#' @format A data frame with 365 observations and 5 variables.
+#' @format A data frame with 365 observations and 5 variables:
+#' \describe{
+#'   \item{date}{Date (`Date`).}
+#'   \item{temperature}{Temperature in 2022 (°C).}
+#'   \item{low,high,average}{Lowest, highest and average temperature for the same day from 2018 to 2021 (°C).}
+#' }
 #'
 #' @source Enedis (\url{https://data.enedis.fr/explore/dataset/donnees-de-temperature-et-de-pseudo-rayonnement/})
 "temperatures"

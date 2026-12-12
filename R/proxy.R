@@ -32,17 +32,7 @@
 #'
 #' @importFrom shiny getDefaultReactiveDomain
 #'
-#' @examples
-#' \dontrun{
-#'
-#' # Consider having created a editor widget with
-#' uPlotOutput("mychart") # UI
-#' output$mychart <- renderUPlot({}) # Server
-#'
-#' # Then you can call proxy methods in observer:
-#'
-#'
-#' }
+#' @example examples/shiny-proxy-setdata.R
 uProxy <- function(shinyId, session = shiny::getDefaultReactiveDomain()) {
   if (is.null(session)) {
     stop("uProxy must be called from the server function of a Shiny app")
@@ -142,10 +132,6 @@ uSetData <- function(uplot, data) {
 #' @export
 #'
 #' @name proxy-series
-#'
-#' @examples
-#' uPlot() %>%
-#'  uSetData(temperatures)
 #'
 #' @example examples/shiny-proxy-series-visibility.R
 #' @example examples/shiny-proxy-series-deladd.R

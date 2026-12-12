@@ -35,10 +35,6 @@ if(fs.existsSync(loadersFile)){
   loaders = fs.readFileSync(loadersFile, 'utf8');
 }
 
-if(fs.existsSync(loadersFile)){
-  loaders = fs.readFileSync(loadersFile, 'utf8');
-}
-
 // parse
 loaders = JSON.parse(loaders);
 misc = JSON.parse(misc);

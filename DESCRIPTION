@@ -15,8 +15,10 @@ Authors@R:
              email = "leeoniya@gmail.com",
              comment = "µPlot.js author"))
 Description: An interface for 'µPlot' 'JavaScript' library in R.
-    'μPlot' is a fast, memory-efficient Canvas 2D-based chart for plotting time series, lines, areas, ohlc & bars.
+    'µPlot' is a fast, memory-efficient Canvas 2D-based chart for plotting time series, lines, areas, ohlc & bars.
 License: MIT + file LICENSE
+URL: https://github.com/dreamRs/uPlot-r
+BugReports: https://github.com/dreamRs/uPlot-r/issues
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Imports: 
@@ -31,6 +33,8 @@ Depends:
 LazyData: true
 Suggests: 
     knitr,
-    rmarkdown
+    rmarkdown,
+    testthat (>= 3.0.0)
 VignetteBuilder: knitr
+Config/testthat/edition: 3
 Config/roxygen2/version: 8.1.1

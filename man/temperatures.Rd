@@ -5,7 +5,12 @@
 \alias{temperatures}
 \title{Temperature data}
 \format{
-A data frame with 365 observations and 5 variables.
+A data frame with 365 observations and 5 variables:
+\describe{
+\item{date}{Date (\code{Date}).}
+\item{temperature}{Temperature in 2022 (°C).}
+\item{low,high,average}{Lowest, highest and average temperature for the same day from 2018 to 2021 (°C).}
+}
 }
 \source{
 Enedis (\url{https://data.enedis.fr/explore/dataset/donnees-de-temperature-et-de-pseudo-rayonnement/})
@@ -14,6 +19,7 @@ Enedis (\url{https://data.enedis.fr/explore/dataset/donnees-de-temperature-et-de
 temperatures
 }
 \description{
-The dataset contains data about temperatures in France between 2018 and 2022.
+Daily temperatures in France in 2022, compared to
+temperatures observed from 2018 to 2021.
 }
 \keyword{datasets}

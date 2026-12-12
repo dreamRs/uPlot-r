@@ -5,7 +5,12 @@
 \alias{eco2mix}
 \title{eco2mix data}
 \format{
-A data frame with 190,068 observations and 11 variables.
+A data frame with 97,176 observations and 11 variables:
+\describe{
+\item{datetime}{Date and time (\code{POSIXct}).}
+\item{consumption}{Electricity consumption (MW).}
+\item{fuel,coal,gas,nuclear,wind,solar,hydraulic,pumping,bioenergies}{Electricity production by source (MW).}
+}
 }
 \source{
 Rte (Réseau et transport d'électricité) (\url{https://www.rte-france.com/eco2mix/} and \url{https://opendata.reseaux-energies.fr/})
@@ -14,6 +19,7 @@ Rte (Réseau et transport d'électricité) (\url{https://www.rte-france.com/eco2
 eco2mix
 }
 \description{
-The dataset contains data about electricity consumption and production in France between 2012 and 2022.
+Hourly electricity consumption and production by source in France,
+from January 2012 to January 2023.
 }
 \keyword{datasets}
