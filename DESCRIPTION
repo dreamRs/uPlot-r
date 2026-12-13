@@ -13,38 +13,16 @@ Authors@R:
              family = "Sorokin",
              role = "cph",
              email = "leeoniya@gmail.com",
-             comment = "uPlot JavaScript library"),
-      person(given = "iamkun",
-             role = "cph",
-             comment = "dayjs JavaScript library"),
-      person(given = "Vitaly",
-             family = "Puzrin",
-             role = "cph",
-             comment = "pako JavaScript library"),
-      person(given = "Andrei",
-             family = "Tuputcyn",
-             role = "cph",
-             comment = "pako JavaScript library"),
-      person(given = "Jean-loup",
-             family = "Gailly",
-             role = "cph",
-             comment = "zlib, ported in pako"),
-      person(given = "Mark",
-             family = "Adler",
-             role = "cph",
-             comment = "zlib, ported in pako"),
-      person(family = "JS Foundation and other contributors",
-             role = "cph",
-             comment = "webpack, css-loader and style-loader runtime code"))
+             comment = "uPlot JavaScript library"))
 Description: Create fast and interactive charts in R with the 'uPlot'
     'JavaScript' library (<https://github.com/leeoniya/uPlot>), a small,
     fast and memory-efficient Canvas 2D-based library for plotting time
     series, lines, areas and bars. Charts can display millions of points,
     and can be used in 'R Markdown' documents and 'Shiny' applications,
     with functions to update charts without redrawing them. Extra features
-    include tooltips, range selector, bands, stacked series and annotations.
+    include tooltip, range selector, bands, stacked series and annotations.
 License: MIT + file LICENSE
-Copyright: See file inst/COPYRIGHTS
+Copyright: See file inst/COPYRIGHTS for the copyright holders of bundled JavaScript libraries
 URL: https://github.com/dreamRs/uPlot-r, https://dreamrs.github.io/uPlot-r/
 BugReports: https://github.com/dreamRs/uPlot-r/issues
 Encoding: UTF-8

@@ -35,5 +35,5 @@
 #'   \item{low,high,average}{Lowest, highest and average temperature for the same day from 2018 to 2021 (°C).}
 #' }
 #'
-#' @source Enedis (\url{https://data.enedis.fr/explore/dataset/donnees-de-temperature-et-de-pseudo-rayonnement/})
+#' @source Enedis (\url{https://opendata.enedis.fr/datasets/donnees-de-temperature-et-de-pseudo-rayonnement/})
 "temperatures"
