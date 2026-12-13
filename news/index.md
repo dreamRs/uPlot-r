@@ -41,6 +41,13 @@
 - [`uTooltip()`](https://dreamrs.github.io/uPlot-r/reference/uTooltip.md)
   displays a tooltip shared between series, with values of all visible
   series at the cursor position.
+- [`uSync()`](https://dreamrs.github.io/uPlot-r/reference/uSync.md)
+  synchronizes the cursor, the zoom (whatever how it’s changed: mouse
+  selection, range selector, wheel, proxy) and optionally the series of
+  several charts.
+  [`uTooltip()`](https://dreamrs.github.io/uPlot-r/reference/uTooltip.md)
+  gains a `synced` argument to display the tooltip on all synchronized
+  charts.
 - [`uRangeSelector()`](https://dreamrs.github.io/uPlot-r/reference/uRangeSelector.md)
   adds a slider below the chart to select the range displayed on the
   x-axis.
@@ -69,6 +76,8 @@
 - Y-axes width now adapts to the length of the labels (unless `size` is
   set), so large values are no longer truncated.
 - New article about performance on the package website.
+- New vignette
+  [`vignette("synchronization")`](https://dreamrs.github.io/uPlot-r/articles/synchronization.md).
 - New vignette
   [`vignette("uPlot")`](https://dreamrs.github.io/uPlot-r/articles/uPlot.md)
   presenting the package, existing vignettes have been enriched (bands,

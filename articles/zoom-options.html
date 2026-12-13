@@ -36,6 +36,7 @@
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><a class="dropdown-item" href="../articles/performance.html">Performance</a></li>
     <li><a class="dropdown-item" href="../articles/series-options.html">Series options</a></li>
+    <li><a class="dropdown-item" href="../articles/synchronization.html">Synchronize charts</a></li>
     <li><a class="dropdown-item" href="../articles/time-formatting.html">Time formatting</a></li>
     <li><a class="dropdown-item" href="../articles/value-formatting.html">Value formatting</a></li>
     <li><a class="dropdown-item" href="../articles/zoom-options.html">Zoom options</a></li>
@@ -186,7 +187,8 @@ The slider is synchronized with the other zoom actions.</p>
 <h2 id="range-selector-with-a-second-chart">Range selector with a second chart<a class="anchor" aria-label="anchor" href="#range-selector-with-a-second-chart"></a>
 </h2>
 <p>A second chart can also be used to select the range, with
-synchronized cursors:</p>
+synchronized cursors (see also <code><a href="../articles/synchronization.html">vignette("synchronization")</a></code>
+to use <code><a href="../reference/uRangeSelector.html">uRangeSelector()</a></code> with several charts):</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># main chart</span></span>
 <span><span class="fu"><a href="../reference/uPlot.html">uPlot</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">temperatures</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span><span class="op">]</span><span class="op">)</span> <span class="op">|&gt;</span></span>

@@ -5,6 +5,8 @@
 - [Performance](https://dreamrs.github.io/uPlot-r/articles/performance.md):
 - [Series
   options](https://dreamrs.github.io/uPlot-r/articles/series-options.md):
+- [Synchronize
+  charts](https://dreamrs.github.io/uPlot-r/articles/synchronization.md):
 - [Time
   formatting](https://dreamrs.github.io/uPlot-r/articles/time-formatting.md):
 - [Introduction to

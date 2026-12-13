@@ -21,6 +21,7 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/performance.html">Performance</a></li>
     <li><a class="dropdown-item" href="../articles/series-options.html">Series options</a></li>
+    <li><a class="dropdown-item" href="../articles/synchronization.html">Synchronize charts</a></li>
     <li><a class="dropdown-item" href="../articles/time-formatting.html">Time formatting</a></li>
     <li><a class="dropdown-item" href="../articles/value-formatting.html">Value formatting</a></li>
     <li><a class="dropdown-item" href="../articles/zoom-options.html">Zoom options</a></li>
@@ -63,6 +64,8 @@
 <ul><li>
 <code><a href="../reference/uTooltip.html">uTooltip()</a></code> displays a tooltip shared between series, with values of all visible series at the cursor position.</li>
 <li>
+<code><a href="../reference/uSync.html">uSync()</a></code> synchronizes the cursor, the zoom (whatever how it’s changed: mouse selection, range selector, wheel, proxy) and optionally the series of several charts. <code><a href="../reference/uTooltip.html">uTooltip()</a></code> gains a <code>synced</code> argument to display the tooltip on all synchronized charts.</li>
+<li>
 <code><a href="../reference/uRangeSelector.html">uRangeSelector()</a></code> adds a slider below the chart to select the range displayed on the x-axis.</li>
 <li>
 <code><a href="../reference/uCall.html">uCall()</a></code> to call any uPlot method with a proxy.</li>
@@ -79,6 +82,7 @@
 <li>Large data are now sent to the browser in a lossless binary format (new <code>encoding</code> argument in <code><a href="../reference/uPlot.html">uPlot()</a></code> and <code><a href="../reference/uSetData.html">uSetData()</a></code>, <code>"auto"</code> by default): for 1 million points, the chart is created about 10 times faster in R, the HTML page is 3 times lighter and is displayed 2 times faster.</li>
 <li>Y-axes width now adapts to the length of the labels (unless <code>size</code> is set), so large values are no longer truncated.</li>
 <li>New article about performance on the package website.</li>
+<li>New vignette <code><a href="../articles/synchronization.html">vignette("synchronization")</a></code>.</li>
 <li>New vignette <code><a href="../articles/uPlot.html">vignette("uPlot")</a></code> presenting the package, existing vignettes have been enriched (bands, several y-axes, time zones, numbers formatting, zoom).</li>
 </ul></div>
 <div class="section level3">

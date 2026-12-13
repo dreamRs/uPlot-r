@@ -5,6 +5,7 @@
 <url><loc>https://dreamrs.github.io/uPlot-r/articles/index.html</loc></url>
 <url><loc>https://dreamrs.github.io/uPlot-r/articles/performance.html</loc></url>
 <url><loc>https://dreamrs.github.io/uPlot-r/articles/series-options.html</loc></url>
+<url><loc>https://dreamrs.github.io/uPlot-r/articles/synchronization.html</loc></url>
 <url><loc>https://dreamrs.github.io/uPlot-r/articles/time-formatting.html</loc></url>
 <url><loc>https://dreamrs.github.io/uPlot-r/articles/uPlot.html</loc></url>
 <url><loc>https://dreamrs.github.io/uPlot-r/articles/value-formatting.html</loc></url>
@@ -34,6 +35,7 @@
 <url><loc>https://dreamrs.github.io/uPlot-r/reference/uSeries.html</loc></url>
 <url><loc>https://dreamrs.github.io/uPlot-r/reference/uSetData.html</loc></url>
 <url><loc>https://dreamrs.github.io/uPlot-r/reference/uSetScale.html</loc></url>
+<url><loc>https://dreamrs.github.io/uPlot-r/reference/uSync.html</loc></url>
 <url><loc>https://dreamrs.github.io/uPlot-r/reference/uTooltip.html</loc></url>
 </urlset>
 

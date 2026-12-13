@@ -261,17 +261,21 @@ are presented in
 
 ## Synchronized charts
 
-Charts sharing the same `sync` key in
-[`uCursor()`](https://dreamrs.github.io/uPlot-r/reference/uCursor.md)
-have their cursors synchronized:
+Charts created with the same group in
+[`uSync()`](https://dreamrs.github.io/uPlot-r/reference/uSync.md) have
+their cursor and zoom synchronized:
 
 ``` r
 
 uPlot(eco2mix[1:168, c("datetime", "consumption")], height = "250px") |>
-  uCursor(sync = list(key = "eco2mix"))
+  uSync(group = "eco2mix")
 uPlot(eco2mix[1:168, c("datetime", "wind", "solar")], height = "250px") |>
-  uCursor(sync = list(key = "eco2mix"))
+  uSync(group = "eco2mix")
 ```
+
+See
+[`vignette("synchronization")`](https://dreamrs.github.io/uPlot-r/articles/synchronization.md)
+to combine it with tooltips, range selector and Shiny.
 
 ## Large datasets
 
@@ -357,6 +361,8 @@ shinyApp(ui, server)
   format numbers on axes, in legend and tooltips.
 - [`vignette("zoom-options")`](https://dreamrs.github.io/uPlot-r/articles/zoom-options.md):
   zoom behavior, wheel zoom and range selector.
+- [`vignette("synchronization")`](https://dreamrs.github.io/uPlot-r/articles/synchronization.md):
+  synchronize cursor and zoom of several charts, in documents and Shiny.
 - [Performance](https://dreamrs.github.io/uPlot-r/articles/performance.html):
   how data are sent to the browser and tips for large datasets.
 - [µPlot
