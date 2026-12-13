@@ -125,7 +125,7 @@ uPlot(eco2mix[, c("datetime", "consumption")]) |>
 
 ## Range selector with a second chart
 
-A second chart can also be used to select the range, with synchronized cursors:
+A second chart can also be used to select the range, with synchronized cursors (see also `vignette("synchronization")` to use `uRangeSelector()` with several charts):
 
 ```{r range-selector, results='hold'}
 # main chart

@@ -67,6 +67,7 @@ const sharedTooltipPlugin = (opts = {}) => {
   const offset = opts.offset == null ? 15 : opts.offset;
   const margin = 8; // minimal distance to viewport borders
   let tooltip;
+  let hovered = false;
   let tzDate = (ts) => new Date(ts * 1e3);
   let fmtDate = opts.dateFormat ? uPlot.fmtDate(opts.dateFormat) : null;
 
@@ -127,7 +128,11 @@ const sharedTooltipPlugin = (opts = {}) => {
   function position(u) {
     const rect = u.over.getBoundingClientRect();
     const x = rect.left + u.cursor.left;
-    const y = rect.top + u.cursor.top;
+    // on a synchronized chart, the cursor may have no vertical position
+    const cursorTop = u.cursor.top;
+    const y =
+      rect.top +
+      (cursorTop >= 0 && cursorTop <= rect.height ? cursorTop : rect.height / 2);
     const w = tooltip.offsetWidth;
     const h = tooltip.offsetHeight;
     const vw = document.documentElement.clientWidth;
@@ -154,13 +159,21 @@ const sharedTooltipPlugin = (opts = {}) => {
           tooltip = document.createElement("div");
           tooltip.className = "u-tooltip-shared";
           document.body.appendChild(tooltip);
-          u.over.addEventListener("mouseleave", hide);
+          u.over.addEventListener("mouseenter", () => {
+            hovered = true;
+          });
+          u.over.addEventListener("mouseleave", () => {
+            hovered = false;
+            hide();
+          });
         },
       ],
       setCursor: [
         (u) => {
           const idx = u.cursor.idx;
-          if (idx == null || u.cursor.left < 0 || u.cursor.top < 0) {
+          // cursor moved by a synchronized chart: display only if synced = TRUE
+          const show = hovered || opts.synced === true;
+          if (!show || idx == null || u.cursor.left < 0 || (hovered && u.cursor.top < 0)) {
             hide();
             return;
           }

@@ -1,6 +1,6 @@
 test_that("uTooltip() stores its parameters", {
   p <- uPlot(temperatures) |> uTooltip()
-  expect_identical(p$x$tooltip, list(sort = "none", showNull = FALSE, offset = 15))
+  expect_identical(p$x$tooltip, list(sort = "none", showNull = FALSE, offset = 15, synced = FALSE))
   expect_null(p$x$config$options$legend$show)
 })
 
@@ -19,4 +19,10 @@ test_that("uTooltip() validates its inputs", {
   expect_error(uTooltip(uPlot(temperatures), sort = "random"))
   expect_error(uTooltip(uPlot(temperatures), date_format = 1), "date_format")
   expect_error(uTooltip(uScatter(cars$speed, cars$dist)), "scatter")
+})
+
+test_that("uTooltip() synced option", {
+  p <- uPlot(temperatures) |> uTooltip(synced = TRUE)
+  expect_true(p$x$tooltip$synced)
+  expect_error(uTooltip(uPlot(temperatures), synced = "yes"), "synced")
 })

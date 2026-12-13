@@ -10,7 +10,8 @@ uTooltip(
   sort = c("none", "desc", "asc"),
   show_null = FALSE,
   hide_legend = FALSE,
-  offset = 15
+  offset = 15,
+  synced = FALSE
 )
 }
 \arguments{
@@ -29,6 +30,9 @@ If \code{NULL}, the format of the legend is used.}
 allows to show/hide series.}
 
 \item{offset}{Distance between the cursor and the tooltip (in pixels).}
+
+\item{synced}{For charts synchronized with \code{\link[=uSync]{uSync()}}: display the tooltip on all
+charts of the group (\code{TRUE}) or only on the chart hovered (\code{FALSE}, default).}
 }
 \value{
 An \code{htmlwidget} object of class \code{"uPlot"}.

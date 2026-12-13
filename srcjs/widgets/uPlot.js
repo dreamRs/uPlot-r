@@ -12,6 +12,7 @@ import { drawHLine, drawVLine, drawVRect, drawHRect } from "../modules/draw";
 import { candlestickPlugin } from "../modules/candlestickPlugin";
 import { rangeSelectorPlugin } from "../modules/rangeSelectorPlugin";
 import { sharedTooltipPlugin } from "../modules/sharedTooltipPlugin";
+import { syncZoomPlugin, syncCursorPlugin } from "../modules/syncZoomPlugin";
 import * as dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
@@ -63,7 +64,7 @@ const seriesIndex = (plot, obj) => {
 
 const getExtrasHeight = (u) => {
   let h = 0;
-  const extras = u.root.querySelectorAll(".u-legend, .u-title, .u-range-selector");
+  const extras = u.root.querySelectorAll(":scope > .u-legend, :scope > .u-title, :scope > .u-range-selector");
   for (let extra of extras) {
     h += Math.floor(extra.offsetHeight);
   }
@@ -108,6 +109,15 @@ HTMLWidgets.widget({
         options.width = el.clientWidth || width;
         options.height = el.clientHeight || height;
         setAxesSize(options);
+        const sync = options.cursor && options.cursor.sync;
+        if (sync && sync.key && Array.isArray(sync.scales) && sync.scales[1] == null) {
+          options.plugins = (options.plugins || []).concat(syncCursorPlugin());
+        }
+        if (x.syncZoom) {
+          options.plugins = (options.plugins || []).concat(
+            syncZoomPlugin(x.syncZoom),
+          );
+        }
         if (x.tooltip) {
           options.plugins = (options.plugins || []).concat(
             sharedTooltipPlugin(x.tooltip),
@@ -164,7 +174,17 @@ if (HTMLWidgets.shinyMode) {
     var plot = utils.getWidget(obj.id);
     if (plot) {
       if (obj.names != null) plot._seriesNames = toArray(obj.names);
-      plot.setData(utils.decodeData(obj.data));
+      const data = utils.decodeData(obj.data);
+      if (plot._syncReady) {
+        // chart synchronized with uSync(): keep the zoom shared by the group
+        const { min, max } = plot.scales.x;
+        plot.batch(() => {
+          plot.setData(data);
+          if (min != null && max != null) plot.setScale("x", { min: min, max: max });
+        });
+      } else {
+        plot.setData(data);
+      }
     }
   });
   Shiny.addCustomMessageHandler("uplot-setSeries", function (obj) {
@@ -221,5 +241,6 @@ export {
   candlestickPlugin,
   rangeSelectorPlugin,
   sharedTooltipPlugin,
+  syncZoomPlugin,
   dayjs,
 };

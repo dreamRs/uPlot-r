@@ -216,14 +216,16 @@ Zoom with the mouse wheel and the range selector slider (`uRangeSelector()`) are
 
 ## Synchronized charts
 
-Charts sharing the same `sync` key in `uCursor()` have their cursors synchronized:
+Charts created with the same group in `uSync()` have their cursor and zoom synchronized:
 
 ```{r sync, results="hold"}
 uPlot(eco2mix[1:168, c("datetime", "consumption")], height = "250px") |>
-  uCursor(sync = list(key = "eco2mix"))
+  uSync(group = "eco2mix")
 uPlot(eco2mix[1:168, c("datetime", "wind", "solar")], height = "250px") |>
-  uCursor(sync = list(key = "eco2mix"))
+  uSync(group = "eco2mix")
 ```
+
+See `vignette("synchronization")` to combine it with tooltips, range selector and Shiny.
 
 
 ## Large datasets
@@ -279,5 +281,6 @@ shinyApp(ui, server)
 * `vignette("time-formatting")`: format dates on axes and in legend, time zones.
 * `vignette("value-formatting")`: format numbers on axes, in legend and tooltips.
 * `vignette("zoom-options")`: zoom behavior, wheel zoom and range selector.
+* `vignette("synchronization")`: synchronize cursor and zoom of several charts, in documents and Shiny.
 * [Performance](https://dreamrs.github.io/uPlot-r/articles/performance.html): how data are sent to the browser and tips for large datasets.
 * [µPlot documentation](https://github.com/leeoniya/uPlot/tree/master/docs) and [demos](https://leeoniya.github.io/uPlot/demos/index.html): all options can be used from R with `uOptions()` and `JS()`.

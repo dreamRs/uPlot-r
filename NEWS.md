@@ -14,6 +14,7 @@
 ## New features
 
 * `uTooltip()` displays a tooltip shared between series, with values of all visible series at the cursor position.
+* `uSync()` synchronizes the cursor, the zoom (whatever how it's changed: mouse selection, range selector, wheel, proxy) and optionally the series of several charts. `uTooltip()` gains a `synced` argument to display the tooltip on all synchronized charts.
 * `uRangeSelector()` adds a slider below the chart to select the range displayed on the x-axis.
 * `uCall()` to call any uPlot method with a proxy.
 * `uAxesY()` gains a `scale` argument to create several y-axes.
@@ -24,6 +25,7 @@
 * Large data are now sent to the browser in a lossless binary format (new `encoding` argument in `uPlot()` and `uSetData()`, `"auto"` by default): for 1 million points, the chart is created about 10 times faster in R, the HTML page is 3 times lighter and is displayed 2 times faster.
 * Y-axes width now adapts to the length of the labels (unless `size` is set), so large values are no longer truncated.
 * New article about performance on the package website.
+* New vignette `vignette("synchronization")`.
 * New vignette `vignette("uPlot")` presenting the package, existing vignettes have been enriched (bands, several y-axes, time zones, numbers formatting, zoom).
 
 ## Bug fixes
