@@ -6,7 +6,7 @@
 #'
 #' @param uplot Chart created with [uPlot()].
 #' @param group Name of the group of charts to synchronize.
-#' @param cursor Synchronize cursor position (and mouse selection).
+#' @param cursor Synchronize cursor position.
 #' @param zoom Synchronize the x-axis range (zoom), whatever how it's changed:
 #'  mouse selection, [uRangeSelector()], wheel zoom plugin, [uSetScale()] or [uSetData()].
 #' @param series Synchronize series visibility and focus (when clicking or hovering
@@ -43,11 +43,19 @@ uSync <- function(uplot,
   if (series && !cursor)
     stop("uSync: 'series = TRUE' requires 'cursor = TRUE'.", call. = FALSE)
   if (cursor) {
-    uplot$x$config$options$cursor$sync <- list(
+    sync <- list(
       key = group,
       setSeries = series,
       scales = list("x", if (y) "y" else NULL)
     )
+    if (!zoom) {
+      # uPlot cursor sync also publishes mouse selection and double-click,
+      # which zoom (or reset zoom) on synchronized charts: only publish cursor moves
+      sync$filters <- list(
+        pub = JS("(type) => type !== 'mousedown' && type !== 'mouseup' && type !== 'dblclick'")
+      )
+    }
+    uplot$x$config$options$cursor$sync <- sync
   } else {
     uplot$x$config$options$cursor$sync <- NULL
   }

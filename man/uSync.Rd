@@ -11,7 +11,7 @@ uSync(uplot, group, cursor = TRUE, zoom = TRUE, series = FALSE, y = FALSE)
 
 \item{group}{Name of the group of charts to synchronize.}
 
-\item{cursor}{Synchronize cursor position (and mouse selection).}
+\item{cursor}{Synchronize cursor position.}
 
 \item{zoom}{Synchronize the x-axis range (zoom), whatever how it's changed:
 mouse selection, \code{\link[=uRangeSelector]{uRangeSelector()}}, wheel zoom plugin, \code{\link[=uSetScale]{uSetScale()}} or \code{\link[=uSetData]{uSetData()}}.}

@@ -44,7 +44,7 @@ Several groups can be used on the same page, they are independent.
 
 | Argument | Default | Synchronize |
 |:---------|:--------|:------------|
-| `cursor` | `TRUE`  | the cursor position on the x-axis (and the mouse selection) |
+| `cursor` | `TRUE`  | the cursor position on the x-axis |
 | `zoom`   | `TRUE`  | the range of the x-axis, whatever how it's changed: mouse selection, double-click, `uRangeSelector()`, wheel zoom plugin, `uSetScale()` and `uSetData()` in Shiny |
 | `series` | `FALSE` | series visibility and focus, when clicking or hovering the legend |
 | `y`      | `FALSE` | the cursor position on the y-axis |
@@ -54,7 +54,7 @@ When `y = FALSE`, the horizontal line of the cursor is only displayed on the cha
 
 ### Cursor only
 
-With `zoom = FALSE`, each chart keeps its own zoom, only the cursor is synchronized:
+With `zoom = FALSE`, each chart keeps its own zoom (mouse selection and double-click only apply to the chart where they are made), only the cursor is synchronized:
 
 ```{r cursor-only}
 uPlot(january[, c("datetime", "consumption")], height = "220px") |>
