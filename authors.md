@@ -12,24 +12,6 @@
 - **Leon Sorokin**. Copyright holder.  
   uPlot JavaScript library
 
-- **iamkun**. Copyright holder.  
-  dayjs JavaScript library
-
-- **Vitaly Puzrin**. Copyright holder.  
-  pako JavaScript library
-
-- **Andrei Tuputcyn**. Copyright holder.  
-  pako JavaScript library
-
-- **Jean-loup Gailly**. Copyright holder.  
-  zlib, ported in pako
-
-- **Mark Adler**. Copyright holder.  
-  zlib, ported in pako
-
-- **JS Foundation and other contributors**. Copyright holder.  
-  webpack, css-loader and style-loader runtime code
-
 ## Citation
 
 Source:

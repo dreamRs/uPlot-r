@@ -172,9 +172,9 @@ size of this page, for each encoding:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span><span class="va">rbind</span>, <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"json"</span>, <span class="st">"gzip"</span>, <span class="st">"binary"</span><span class="op">)</span>, <span class="va">measure</span>, data <span class="op">=</span> <span class="va">eco2mix_full</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;   encoding time_s size_MB</span></span>
-<span><span class="co">#&gt; 1     json   0.47     7.6</span></span>
-<span><span class="co">#&gt; 2     gzip   0.51     3.4</span></span>
-<span><span class="co">#&gt; 3   binary   0.15     4.3</span></span></code></pre></div>
+<span><span class="co">#&gt; 1     json   0.58     7.6</span></span>
+<span><span class="co">#&gt; 2     gzip   0.62     3.4</span></span>
+<span><span class="co">#&gt; 3   binary   0.20     4.3</span></span></code></pre></div>
 <p>With 1 million points, regularly spaced and with 1 decimal:</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">1e6</span></span>
@@ -184,9 +184,9 @@ size of this page, for each encoding:</p>
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span><span class="va">rbind</span>, <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"json"</span>, <span class="st">"gzip"</span>, <span class="st">"binary"</span><span class="op">)</span>, <span class="va">measure</span>, data <span class="op">=</span> <span class="va">simulated</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;   encoding time_s size_MB</span></span>
-<span><span class="co">#&gt; 1     json   2.78    16.0</span></span>
-<span><span class="co">#&gt; 2     gzip   2.36     4.4</span></span>
-<span><span class="co">#&gt; 3   binary   0.12     2.7</span></span></code></pre></div>
+<span><span class="co">#&gt; 1     json   2.06    16.0</span></span>
+<span><span class="co">#&gt; 2     gzip   1.66     4.4</span></span>
+<span><span class="co">#&gt; 3   binary   0.16     2.7</span></span></code></pre></div>
 <p>In the browser, decoding binary data is also faster than parsing
 JSON. Times measured with Chromium (indicative, time from page loading
 to the chart displayed):</p>
