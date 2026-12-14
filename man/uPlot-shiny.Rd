@@ -33,6 +33,17 @@ is useful if you want to save an expression in a variable.}
 Output and render functions for using uPlot within Shiny
 applications and interactive Rmd documents.
 }
+\section{Input value}{
+
+The range of the x-axis currently displayed is available in the server
+with \verb{input$<outputId>_range}, e.g. \code{input$chart_range} for \code{uPlotOutput("chart")}.
+It's a vector of length 2 (minimum and maximum), of the same class as the
+x values in the data: \code{POSIXct} (with the same time zone), \code{Date} (rounded to
+include the whole range) or \code{numeric}. The value is updated when the chart is
+displayed and after each zoom (mouse selection, double-click, range selector,
+wheel zoom, \code{\link[=uSetScale]{uSetScale()}}, ...), at most every 150 milliseconds.
+}
+
 \examples{
 library(shiny)
 library(uPlot)

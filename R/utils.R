@@ -47,15 +47,47 @@ default_series <- function(series_nms) {
 as_uplot_data <- function(data) {
   if (is.null(data))
     return(NULL)
-  if (is.data.frame(data))
-    return(prepare_data(data))
+  if (is.data.frame(data)) {
+    x_type <- get_x_type(data[[1]])
+    data <- prepare_data(data)
+    attr(data, ".xtype") <- x_type
+    return(data)
+  }
   stopifnot("'data' must be a data.frame or a list" = is.list(data))
   nms <- names(data)
   data <- unname(data)
+  x_type <- if (length(data) > 0) get_x_type(data[[1]]) else get_x_type(NULL)
   if (length(data) > 0 && inherits(data[[1]], c("Date", "POSIXt")))
     data[[1]] <- to_num(data[[1]])
   attr(data, ".nms") <- nms
+  attr(data, ".xtype") <- x_type
   return(data)
+}
+
+# Type of x values, used to convert back the range sent to Shiny (input$<id>_range)
+get_x_type <- function(x) {
+  if (inherits(x, "Date")) {
+    list(type = "Date")
+  } else if (inherits(x, "POSIXt")) {
+    list(type = "POSIXct", tz = attr(as.POSIXct(x), "tzone")[1] %||% "")
+  } else {
+    list(type = "numeric")
+  }
+}
+
+# Convert the range of the x-axis sent by the browser
+convert_range <- function(data) {
+  if (is.null(data) || is.null(data$min) || is.null(data$max))
+    return(NULL)
+  range <- c(as.numeric(data$min), as.numeric(data$max))
+  type <- data$type %||% "numeric"
+  if (identical(type, "Date")) {
+    range <- as.Date(c(floor(range[1] / 86400), ceiling(range[2] / 86400)), origin = "1970-01-01")
+  } else if (identical(type, "POSIXct")) {
+    tz <- data$tz %||% ""
+    range <- as.POSIXct(range, origin = "1970-01-01", tz = tz)
+  }
+  range
 }
 
 prepare_data <- function(.data) {

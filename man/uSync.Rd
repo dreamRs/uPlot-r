@@ -113,8 +113,8 @@ server <- function(input, output, session) {
       uOptions(plugins = list(JS("legendAsTooltipPlugin()"))) |>
       uSync(group = "eco2mix") |>
       uRangeSelector(
-        start = as.POSIXct("2025-01-01"),
-        end = as.POSIXct("2025-01-31")
+        start = as.POSIXct("2025-01-01", tz = "Europe/Paris"),
+        end = as.POSIXct("2025-02-01", tz = "Europe/Paris")
       )
   })
 
@@ -124,14 +124,26 @@ server <- function(input, output, session) {
       uSetData(eco2mix[, c("datetime", input$source)])
   }, ignoreInit = TRUE)
 
-  # Zoom on a period: applied to the whole group
+  # Zoom on the period selected: applied to the whole group
+  from_chart <- reactiveVal(NULL)
   observeEvent(input$period, {
+    # ignore the update made below from the chart
+    if (isTRUE(all(input$period == from_chart()))) return()
     uProxy("consumption") |>
       uSetScale(
-        min = as.POSIXct(input$period[1]),
-        max = as.POSIXct(input$period[2] + 1)
+        min = as.POSIXct(format(input$period[1]), tz = "Europe/Paris"),
+        max = as.POSIXct(format(input$period[2] + 1), tz = "Europe/Paris")
       )
   }, ignoreInit = TRUE)
+
+  # Update the period when zooming in the charts:
+  # input$<outputId>_range contains the range of the x-axis displayed
+  observeEvent(input$consumption_range, {
+    range <- input$consumption_range
+    dates <- as.Date(c(range[1], range[2] - 1), tz = "Europe/Paris")
+    from_chart(dates)
+    updateDateRangeInput(session, "period", start = dates[1], end = dates[2])
+  })
 
 }
 

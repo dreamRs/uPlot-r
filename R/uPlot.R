@@ -73,7 +73,8 @@ uPlot <- function(data = NULL,
     ),
     encoding = encoding,
     stacked = stacked,
-    series_nms = series_nms
+    series_nms = series_nms,
+    x_type = attr(data, ".xtype") %||% get_x_type(NULL)
   )
 
   htmlwidgets::createWidget(

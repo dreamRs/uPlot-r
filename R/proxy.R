@@ -107,7 +107,8 @@ uSetData <- function(uplot, data, encoding = c("auto", "json", "binary")) {
       proxy = uplot,
       name = "setData",
       data = encode_data(data, encoding = encoding),
-      names = attr(data, ".nms")
+      names = attr(data, ".nms"),
+      xType = attr(data, ".xtype")
     )
     return(proxy)
   }
@@ -120,6 +121,8 @@ uSetData <- function(uplot, data, encoding = c("auto", "json", "binary")) {
     encoding <- match.arg(encoding)
   }
   uplot$x$config$data <- encode_data(data, encoding = encoding)
+  if (!is.null(attr(data, ".xtype")))
+    uplot$x$x_type <- attr(data, ".xtype")
   if (!is.null(series_nms))
     uplot$x$series_nms <- series_nms
   if (length(uplot$x$config$options$series) < 1) {

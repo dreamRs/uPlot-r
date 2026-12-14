@@ -13,6 +13,7 @@ import { candlestickPlugin } from "../modules/candlestickPlugin";
 import { rangeSelectorPlugin } from "../modules/rangeSelectorPlugin";
 import { sharedTooltipPlugin } from "../modules/sharedTooltipPlugin";
 import { syncZoomPlugin, syncCursorPlugin } from "../modules/syncZoomPlugin";
+import { shinyRangePlugin } from "../modules/shinyRangePlugin";
 import * as dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
@@ -113,6 +114,11 @@ HTMLWidgets.widget({
         if (sync && sync.key && Array.isArray(sync.scales) && sync.scales[1] == null) {
           options.plugins = (options.plugins || []).concat(syncCursorPlugin());
         }
+        if (HTMLWidgets.shinyMode && el.id) {
+          options.plugins = (options.plugins || []).concat(
+            shinyRangePlugin(el.id + "_range"),
+          );
+        }
         if (x.syncZoom) {
           options.plugins = (options.plugins || []).concat(
             syncZoomPlugin(x.syncZoom),
@@ -148,6 +154,8 @@ HTMLWidgets.widget({
         }
         // names of data columns, to find series by name in proxy methods
         plot._seriesNames = toArray(x.series_nms);
+        // type of x values, to convert the range sent to Shiny
+        plot._xType = x.x_type;
       },
       getWidget: function () {
         return plot;
@@ -174,6 +182,7 @@ if (HTMLWidgets.shinyMode) {
     var plot = utils.getWidget(obj.id);
     if (plot) {
       if (obj.names != null) plot._seriesNames = toArray(obj.names);
+      if (obj.xType != null) plot._xType = obj.xType;
       const data = utils.decodeData(obj.data);
       if (plot._syncReady) {
         // chart synchronized with uSync(): keep the zoom shared by the group
