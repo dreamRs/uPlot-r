@@ -43,6 +43,18 @@ renderUPlot(expr, env = parent.frame(), quoted = FALSE)
 application, `renderUPlot()`: a render function to use in the server of
 a Shiny application.
 
+## Input value
+
+The range of the x-axis currently displayed is available in the server
+with `input$<outputId>_range`, e.g. `input$chart_range` for
+`uPlotOutput("chart")`. It's a vector of length 2 (minimum and maximum),
+of the same class as the x values in the data: `POSIXct` (with the same
+time zone), `Date` (rounded to include the whole range) or `numeric`.
+The value is updated when the chart is displayed and after each zoom
+(mouse selection, double-click, range selector, wheel zoom,
+[`uSetScale()`](https://dreamrs.github.io/uPlot-r/reference/uSetScale.md),
+...), at most every 150 milliseconds.
+
 ## Examples
 
 ``` r

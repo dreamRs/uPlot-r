@@ -90,6 +90,18 @@ is useful if you want to save an expression in a variable.</p></dd>
     <p><code>uPlotOutput()</code>: an output element to use in the UI of a Shiny application,
 <code>renderUPlot()</code>: a render function to use in the server of a Shiny application.</p>
     </div>
+    <div class="section level2">
+    <h2 id="input-value">Input value<a class="anchor" aria-label="anchor" href="#input-value"></a></h2>
+
+
+<p>The range of the x-axis currently displayed is available in the server
+with <code>input$&lt;outputId&gt;_range</code>, e.g. <code>input$chart_range</code> for <code>uPlotOutput("chart")</code>.
+It's a vector of length 2 (minimum and maximum), of the same class as the
+x values in the data: <code>POSIXct</code> (with the same time zone), <code>Date</code> (rounded to
+include the whole range) or <code>numeric</code>. The value is updated when the chart is
+displayed and after each zoom (mouse selection, double-click, range selector,
+wheel zoom, <code><a href="uSetScale.html">uSetScale()</a></code>, ...), at most every 150 milliseconds.</p>
+    </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>

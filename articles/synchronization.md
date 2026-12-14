@@ -301,6 +301,8 @@ the same way in Shiny applications, with some specific behaviors:
 - [`uSetScale()`](https://dreamrs.github.io/uPlot-r/reference/uSetScale.md)
   with a proxy zooms on all the charts of the group, use it on any chart
   of the group.
+- `input$<outputId>_range` contains the range of the x-axis displayed,
+  since the zoom is shared, use the one of any chart of the group.
 - [`uSetData()`](https://dreamrs.github.io/uPlot-r/reference/uSetData.md)
   with a proxy keeps the zoom of the group: the data are updated but the
   displayed period doesn’t change.
@@ -316,6 +318,10 @@ to a new rendering. In the application below:
   [`dateRangeInput()`](https://rdrr.io/pkg/shiny/man/dateRangeInput.html)
   is applied to all charts with
   [`uSetScale()`](https://dreamrs.github.io/uPlot-r/reference/uSetScale.md),
+  and the
+  [`dateRangeInput()`](https://rdrr.io/pkg/shiny/man/dateRangeInput.html)
+  is updated when zooming in the charts (with
+  `input$consumption_range`),
 - the production source is changed with
   [`uSetData()`](https://dreamrs.github.io/uPlot-r/reference/uSetData.md),
   without recreating the chart,
@@ -384,8 +390,8 @@ server <- function(input, output, session) {
       uOptions(plugins = list(JS("legendAsTooltipPlugin()"))) |>
       uSync(group = "eco2mix") |>
       uRangeSelector(
-        start = as.POSIXct("2025-01-01"),
-        end = as.POSIXct("2025-01-31")
+        start = as.POSIXct("2025-01-01", tz = "Europe/Paris"),
+        end = as.POSIXct("2025-02-01", tz = "Europe/Paris")
       )
   })
 
@@ -395,23 +401,39 @@ server <- function(input, output, session) {
       uSetData(eco2mix[, c("datetime", input$source)])
   }, ignoreInit = TRUE)
 
-  # Zoom on a period: applied to the whole group
+  # Zoom on the period selected: applied to the whole group
+  from_chart <- reactiveVal(NULL)
   observeEvent(input$period, {
+    # ignore the update made below from the chart
+    if (isTRUE(all(input$period == from_chart()))) return()
     uProxy("consumption") |>
       uSetScale(
-        min = as.POSIXct(input$period[1]),
-        max = as.POSIXct(input$period[2] + 1)
+        min = as.POSIXct(format(input$period[1]), tz = "Europe/Paris"),
+        max = as.POSIXct(format(input$period[2] + 1), tz = "Europe/Paris")
       )
   }, ignoreInit = TRUE)
+
+  # Update the period when zooming in the charts:
+  # input$<outputId>_range contains the range of the x-axis displayed
+  observeEvent(input$consumption_range, {
+    range <- input$consumption_range
+    dates <- as.Date(c(range[1], range[2] - 1), tz = "Europe/Paris")
+    from_chart(dates)
+    updateDateRangeInput(session, "period", start = dates[1], end = dates[2])
+  })
 
 }
 
 shinyApp(ui, server)
 ```
 
-Note that the
+The
 [`dateRangeInput()`](https://rdrr.io/pkg/shiny/man/dateRangeInput.html)
-is not updated when zooming in the charts.
+and the charts update each other: the `from_chart` value avoids zooming
+again on the period when it has just been updated from the charts. Note
+that the period is converted to whole days in the
+[`dateRangeInput()`](https://rdrr.io/pkg/shiny/man/dateRangeInput.html),
+while the zoom in the charts can start and end at any time.
 
 ## Under the hood
 

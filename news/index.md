@@ -48,6 +48,9 @@
   [`uTooltip()`](https://dreamrs.github.io/uPlot-r/reference/uTooltip.md)
   gains a `synced` argument to display the tooltip on all synchronized
   charts.
+- In Shiny, the range of the x-axis displayed is available with
+  `input$<outputId>_range` (with the same class as the x values:
+  `POSIXct`, `Date` or `numeric`), updated after each zoom.
 - [`uRangeSelector()`](https://dreamrs.github.io/uPlot-r/reference/uRangeSelector.md)
   adds a slider below the chart to select the range displayed on the
   x-axis.

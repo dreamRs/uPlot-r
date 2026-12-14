@@ -190,3 +190,27 @@ server <- function(input, output, session) {
 
 shinyApp(ui, server)
 ```
+
+The range of the x-axis displayed is sent back to Shiny in
+`input$<outputId>_range` (here `input$chart_range`), after each zoom. It
+has the same class as the x values (`POSIXct`, `Date` or `numeric`):
+
+``` r
+
+ui <- fluidPage(
+  uPlotOutput("chart"),
+  verbatimTextOutput("range")
+)
+
+server <- function(input, output, session) {
+  output$chart <- renderUPlot({
+    uPlot(temperatures[, c(1, 2)]) |>
+      uRangeSelector()
+  })
+  output$range <- renderPrint({
+    input$chart_range
+  })
+}
+
+shinyApp(ui, server)
+```
