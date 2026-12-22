@@ -69,16 +69,51 @@
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
-<p>You can install the development version of uPlot from <a href="https://github.com/dreamRs/uPlot-r" class="external-link">GitHub</a> with:</p>
+<p>Install the released version from CRAN:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"uPlot"</span><span class="op">)</span></span></code></pre></div>
+<p>Or the development version from <a href="https://github.com/dreamRs/uPlot-r" class="external-link">GitHub</a>:</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install.packages("remotes")</span></span>
 <span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"dreamRs/uPlot-r"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
-<h2 id="example">Example<a class="anchor" aria-label="anchor" href="#example"></a>
+<h2 id="features">Features<a class="anchor" aria-label="anchor" href="#features"></a>
 </h2>
-<p>Here’s a time series in hourly steps over 15 years, representing a total of 1,179,279 points (9 series of 131,031). The package contains a light version of the <code>eco2mix</code> dataset (2025 - 2026), the complete version can be downloaded from the GitHub repository.</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<ul>
+<li>Pass a <code>data.frame</code>, the first column is the x-axis (dates, date-times or numbers) and the others are the series: lines, areas, bars, bands, stacked series and scatter plots.</li>
+<li>Fast with large data: values are sent to the browser in a compact binary format, see the <a href="https://dreamrs.github.io/uPlot-r/articles/performance.html">performance article</a>.</li>
+<li>
+<code><a href="reference/uTooltip.html">uTooltip()</a></code>: tooltip with values of all series.</li>
+<li>
+<code><a href="reference/uRangeSelector.html">uRangeSelector()</a></code>: slider below the chart to zoom on a period.</li>
+<li>
+<code><a href="reference/uSync.html">uSync()</a></code>: synchronize cursor and zoom between charts.</li>
+<li>
+<code><a href="reference/draw-lines-rectangles.html">uHookVLine()</a></code>, <code><a href="reference/draw-lines-rectangles.html">uHookHLine()</a></code>, <code><a href="reference/draw-lines-rectangles.html">uHookVRect()</a></code>, <code><a href="reference/draw-lines-rectangles.html">uHookHRect()</a></code>: annotate charts with lines and rectangles.</li>
+<li>Shiny: update charts without redrawing them with <code><a href="reference/uProxy.html">uProxy()</a></code>, and retrieve the range displayed on the x-axis.</li>
+</ul>
+</div>
+<div class="section level2">
+<h2 id="getting-started">Getting started<a class="anchor" aria-label="anchor" href="#getting-started"></a>
+</h2>
+<p>Hourly electricity production in January 2025, with a tooltip and a range selector:</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/dreamRs/uPlot-r" class="external-link">uPlot</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/uPlot.html">uPlot</a></span><span class="op">(</span><span class="va">eco2mix</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">744</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"datetime"</span>, <span class="st">"nuclear"</span>, <span class="st">"hydraulic"</span>, <span class="st">"wind"</span>, <span class="st">"solar"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="reference/uColors.html">uColors</a></span><span class="op">(</span>nuclear <span class="op">=</span> <span class="st">"#e4a701"</span>, hydraulic <span class="op">=</span> <span class="st">"#2672b0"</span>, wind <span class="op">=</span> <span class="st">"#72cbb7"</span>, solar <span class="op">=</span> <span class="st">"#d66b0d"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="reference/uAxesY.html">uAxesY</a></span><span class="op">(</span>label <span class="op">=</span> <span class="st">"Production (MW)"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="reference/uTooltip.html">uTooltip</a></span><span class="op">(</span>sort <span class="op">=</span> <span class="st">"desc"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="reference/uRangeSelector.html">uRangeSelector</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<div class="float">
+<img src="reference/figures/tooltip-range.png" alt="Chart with a tooltip and a range selector"><div class="figcaption">Chart with a tooltip and a range selector</div>
+</div>
+</div>
+<div class="section level2">
+<h2 id="large-data">Large data<a class="anchor" aria-label="anchor" href="#large-data"></a>
+</h2>
+<p>Here’s a time series in hourly steps over 15 years, representing a total of 1,181,421 points (9 series of 131,269). The package contains a light version of the <code>eco2mix</code> dataset (2025 - 2026), the complete version can be downloaded from the GitHub repository.</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/dreamRs/uPlot-r" class="external-link">uPlot</a></span><span class="op">)</span></span>
 <span><span class="co"># Complete dataset (2012 - 2026)</span></span>
 <span><span class="va">url</span> <span class="op">&lt;-</span> <span class="st">"https://github.com/dreamRs/uPlot-r/raw/main/data-raw/eco2mix-full.rds"</span></span>
@@ -104,8 +139,12 @@
 <div class="float">
 <img src="reference/figures/uplot.png" alt="uPlot example"><div class="figcaption">uPlot example</div>
 </div>
-<p>Area ranges examples :</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+</div>
+<div class="section level2">
+<h2 id="bands">Bands<a class="anchor" aria-label="anchor" href="#bands"></a>
+</h2>
+<p>Fill the area between two series:</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/uPlot.html">uPlot</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">temperatures</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu"><a href="reference/uOptions.html">uOptions</a></span><span class="op">(</span></span>
 <span>    title <span class="op">=</span> <span class="st">"Temperatures in 2022 with range from 2018 to 2021"</span></span>
@@ -122,7 +161,7 @@
 <div class="float">
 <img src="reference/figures/temperature1.png" alt="temperature 1 example"><div class="figcaption">temperature 1 example</div>
 </div>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/uPlot.html">uPlot</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">temperatures</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">5</span><span class="op">)</span><span class="op">]</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu"><a href="reference/uOptions.html">uOptions</a></span><span class="op">(</span></span>
 <span>    title <span class="op">=</span> <span class="st">"Temperatures in 2022 compared to average from previous years"</span></span>
@@ -150,6 +189,68 @@
 <div class="float">
 <img src="reference/figures/temperature2.png" alt="temperature 2 example"><div class="figcaption">temperature 2 example</div>
 </div>
+</div>
+<div class="section level2">
+<h2 id="synchronized-charts">Synchronized charts<a class="anchor" aria-label="anchor" href="#synchronized-charts"></a>
+</h2>
+<p>Charts in the same group share the cursor and the zoom:</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="reference/uPlot.html">uPlot</a></span><span class="op">(</span><span class="va">eco2mix</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">744</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"datetime"</span>, <span class="st">"consumption"</span><span class="op">)</span><span class="op">]</span>, height <span class="op">=</span> <span class="fl">230</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="reference/uTooltip.html">uTooltip</a></span><span class="op">(</span>synced <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="reference/uSync.html">uSync</a></span><span class="op">(</span><span class="st">"electricity"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="reference/uPlot.html">uPlot</a></span><span class="op">(</span><span class="va">eco2mix</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">744</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"datetime"</span>, <span class="st">"wind"</span>, <span class="st">"solar"</span><span class="op">)</span><span class="op">]</span>, height <span class="op">=</span> <span class="fl">230</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="reference/uTooltip.html">uTooltip</a></span><span class="op">(</span>synced <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="reference/uSync.html">uSync</a></span><span class="op">(</span><span class="st">"electricity"</span><span class="op">)</span></span></code></pre></div>
+<div class="float">
+<img src="reference/figures/sync.png" alt="Two synchronized charts"><div class="figcaption">Two synchronized charts</div>
+</div>
+</div>
+<div class="section level2">
+<h2 id="shiny">Shiny<a class="anchor" aria-label="anchor" href="#shiny"></a>
+</h2>
+<p>Use <code><a href="reference/uPlot-shiny.html">uPlotOutput()</a></code> and <code><a href="reference/uPlot-shiny.html">renderUPlot()</a></code> to include a chart in an application, <code><a href="reference/uProxy.html">uProxy()</a></code> to update it without redrawing it, and <code>input$&lt;outputId&gt;_range</code> to get the range displayed on the x-axis:</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://shiny.posit.co/" class="external-link">shiny</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/dreamRs/uPlot-r" class="external-link">uPlot</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">ui</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/fluidPage.html" class="external-link">fluidPage</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/selectInput.html" class="external-link">selectInput</a></span><span class="op">(</span><span class="st">"source"</span>, <span class="st">"Source:"</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"nuclear"</span>, <span class="st">"hydraulic"</span>, <span class="st">"wind"</span>, <span class="st">"solar"</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="reference/uPlot-shiny.html">uPlotOutput</a></span><span class="op">(</span><span class="st">"chart"</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/textOutput.html" class="external-link">verbatimTextOutput</a></span><span class="op">(</span><span class="st">"range"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">server</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">input</span>, <span class="va">output</span>, <span class="va">session</span><span class="op">)</span> <span class="op">{</span></span>
+<span></span>
+<span>  <span class="va">output</span><span class="op">$</span><span class="va">chart</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/uPlot-shiny.html">renderUPlot</a></span><span class="op">(</span><span class="op">{</span></span>
+<span>    <span class="fu"><a href="reference/uPlot.html">uPlot</a></span><span class="op">(</span><span class="va">eco2mix</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"datetime"</span>, <span class="st">"nuclear"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>      <span class="fu"><a href="reference/uSeries.html">uSeries</a></span><span class="op">(</span><span class="st">"nuclear"</span>, label <span class="op">=</span> <span class="st">"Production (MW)"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>      <span class="fu"><a href="reference/uRangeSelector.html">uRangeSelector</a></span><span class="op">(</span><span class="op">)</span></span>
+<span>  <span class="op">}</span><span class="op">)</span></span>
+<span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/observeEvent.html" class="external-link">observeEvent</a></span><span class="op">(</span><span class="va">input</span><span class="op">$</span><span class="va">source</span>, <span class="op">{</span></span>
+<span>    <span class="fu"><a href="reference/uProxy.html">uProxy</a></span><span class="op">(</span><span class="st">"chart"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>      <span class="fu"><a href="reference/uSetData.html">uSetData</a></span><span class="op">(</span><span class="va">eco2mix</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"datetime"</span>, <span class="va">input</span><span class="op">$</span><span class="va">source</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
+<span>  <span class="op">}</span>, ignoreInit <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span></span>
+<span>  <span class="va">output</span><span class="op">$</span><span class="va">range</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/renderPrint.html" class="external-link">renderPrint</a></span><span class="op">(</span><span class="va">input</span><span class="op">$</span><span class="va">chart_range</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/shinyApp.html" class="external-link">shinyApp</a></span><span class="op">(</span><span class="va">ui</span>, <span class="va">server</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="learn-more">Learn more<a class="anchor" aria-label="anchor" href="#learn-more"></a>
+</h2>
+<ul>
+<li><a href="https://dreamrs.github.io/uPlot-r/articles/uPlot.html">Get started</a></li>
+<li><a href="https://dreamrs.github.io/uPlot-r/articles/series-options.html">Series options</a></li>
+<li>
+<a href="https://dreamrs.github.io/uPlot-r/articles/time-formatting.html">Time formatting</a> and <a href="https://dreamrs.github.io/uPlot-r/articles/value-formatting.html">value formatting</a>
+</li>
+<li><a href="https://dreamrs.github.io/uPlot-r/articles/zoom-options.html">Zoom options</a></li>
+<li><a href="https://dreamrs.github.io/uPlot-r/articles/synchronization.html">Synchronize charts</a></li>
+<li><a href="https://dreamrs.github.io/uPlot-r/articles/performance.html">Performance</a></li>
+</ul>
 </div>
 </div>
   </main><aside class="col-md-3"><div class="links">
@@ -190,7 +291,6 @@
 <div class="dev-status">
 <h2 data-toc-skip>Dev status</h2>
 <ul class="list-unstyled">
-<li><a href="https://lifecycle.r-lib.org/articles/stages.html#experimental" class="external-link"><img src="https://img.shields.io/badge/lifecycle-experimental-orange.svg" alt="Lifecycle: experimental"></a></li>
 <li><a href="https://github.com/dreamRs/uPlot-r/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/dreamRs/uPlot-r/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a></li>
 </ul>
 </div>

@@ -21,7 +21,7 @@ eco2mix
 
 ## Format
 
-A data frame with 17,055 observations and 11 variables:
+A data frame with 17,293 observations and 11 variables:
 
 - datetime:
 

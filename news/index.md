@@ -46,7 +46,7 @@
   displays a tooltip shared between series, with values of all visible
   series at the cursor position.
 - [`uSync()`](https://dreamrs.github.io/uPlot-r/reference/uSync.md)
-  synchronizes the cursor, the zoom (whatever how it’s changed: mouse
+  synchronizes the cursor, the zoom (however it’s changed: mouse
   selection, range selector, wheel, proxy) and optionally the series of
   several charts.
   [`uTooltip()`](https://dreamrs.github.io/uPlot-r/reference/uTooltip.md)

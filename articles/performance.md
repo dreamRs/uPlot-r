@@ -25,7 +25,7 @@ eco2mix_full <- readRDS(path)
 ## A large dataset
 
 The complete `eco2mix` dataset contains hourly electricity data in
-France from 2012 to 2026: 10 series of 131,031 points, so 1,310,310
+France from 2012 to 2026: 10 series of 131,269 points, so 1,312,690
 values. The whole dataset can be displayed in a single chart:
 
 ``` r
@@ -107,9 +107,9 @@ With the complete `eco2mix` dataset:
 
 do.call(rbind, lapply(c("json", "gzip", "binary"), measure, data = eco2mix_full))
 #>   encoding time_s size_MB
-#> 1     json   0.59     7.6
-#> 2     gzip   0.70     3.4
-#> 3   binary   0.19     4.3
+#> 1     json   0.70     7.6
+#> 2     gzip   0.76     3.4
+#> 3   binary   0.23     4.3
 ```
 
 With 1 million points, regularly spaced and with 1 decimal:
@@ -123,9 +123,9 @@ simulated <- data.frame(
 )
 do.call(rbind, lapply(c("json", "gzip", "binary"), measure, data = simulated))
 #>   encoding time_s size_MB
-#> 1     json   3.47    16.0
-#> 2     gzip   2.51     4.4
-#> 3   binary   0.15     2.7
+#> 1     json   2.54    16.0
+#> 2     gzip   2.27     4.4
+#> 3   binary   0.20     2.7
 ```
 
 In the browser, decoding binary data is also faster than parsing JSON.
