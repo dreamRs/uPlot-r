@@ -85,9 +85,15 @@ HTMLWidgets.widget({
       if (observer) observer.disconnect();
       observer = new ResizeObserver((entries) => {
         for (let entry of entries) {
+          const { width, height } = entry.contentRect;
+          // container is hidden (e.g. inactive tab): keep the current size
+          if (width <= 0 || height <= 0) continue;
+          // apply the new width before measuring the legend and the title,
+          // their height depends on the width available
+          u.root.querySelector(".u-wrap").style.width = width + "px";
           u.setSize({
-            width: entry.contentRect.width,
-            height: entry.contentRect.height - getExtrasHeight(u),
+            width: width,
+            height: height - getExtrasHeight(u),
           });
         }
       });

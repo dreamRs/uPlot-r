@@ -39,17 +39,20 @@ function getOpts(series) {
 function getStackedOpts(series, data, interp) {
   let opts = getOpts(series);
 
-  let interped = interp ? interp(data) : data;
+  const interpolate = (d) => (interp ? interp(d) : d);
 
-  let stacked = stack(interped, i => false);
+  let stacked = stack(interpolate(data), i => false);
   opts.bands = stacked.bands;
 
   opts.cursor = opts.cursor || {};
   opts.cursor.dataIdx = (u, seriesIdx, closestIdx, xValue) => {
+    // no data yet for a series that has just been added
+    if (!data[seriesIdx]) return null;
     return data[seriesIdx][closestIdx] === null ? null : closestIdx;
   };
 
-  opts.series.forEach(s => {
+  // use raw unstacked data for values and points
+  const useRawData = (s) => {
     s.value = (u, v, si, i) => data[si][i];
 
     s.points = s.points || {};
@@ -64,7 +67,8 @@ function getStackedOpts(series, data, interp) {
         return pts;
       }
     };
-  });
+  };
+  opts.series.forEach(useRawData);
 
   // force 0 to be the sum minimum this instead of the bottom series
   opts.scales.y = {
@@ -74,14 +78,42 @@ function getStackedOpts(series, data, interp) {
     }
   };
 
-  // restack on toggle
   opts.hooks = {
+    init: [
+      (u) => {
+        const setData = u.setData;
+        const addSeries = u.addSeries;
+
+        const restack = (resetScales) => {
+          let stacked = stack(interpolate(data), i => !u.series[i] || !u.series[i].show);
+          u.delBand(null);
+          stacked.bands.forEach(b => u.addBand(b));
+          setData(stacked.data, resetScales);
+        };
+
+        // new data (e.g. sent with a proxy) are raw data: stack them
+        u.setData = (newData, resetScales) => {
+          if (!newData || newData.length < 1) {
+            setData(newData, resetScales);
+            return;
+          }
+          data = newData;
+          restack(resetScales);
+        };
+
+        u.addSeries = (s, i) => {
+          s = s || {};
+          useRawData(s);
+          addSeries(s, i);
+        };
+
+        u._restack = restack;
+      }
+    ],
+    // restack on toggle
     setSeries: [
-      (u, i) => {
-        let stacked = stack(data, i => !u.series[i].show);
-        u.delBand(null);
-        stacked.bands.forEach(b => u.addBand(b));
-        u.setData(stacked.data);
+      (u) => {
+        u._restack();
       }
     ]
   };
