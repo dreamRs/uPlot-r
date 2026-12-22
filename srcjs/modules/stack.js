@@ -41,7 +41,11 @@ function getStackedOpts(series, data, interp) {
 
   const interpolate = (d) => (interp ? interp(d) : d);
 
-  let stacked = stack(interpolate(data), i => false);
+  let stacked = stack(
+    interpolate(data),
+    // series hidden at first display are not stacked
+    i => !!opts.series[i] && opts.series[i].show === false
+  );
   opts.bands = stacked.bands;
 
   opts.cursor = opts.cursor || {};
@@ -68,12 +72,15 @@ function getStackedOpts(series, data, interp) {
       }
     };
   };
-  opts.series.forEach(useRawData);
+  // x series (index 0) keeps its own format
+  opts.series.forEach((s, i) => {
+    if (i > 0) useRawData(s);
+  });
 
-  // force 0 to be the sum minimum this instead of the bottom series
+  // always include 0: areas are stacked from 0
   opts.scales.y = {
     range: (u, min, max) => {
-      let minMax = uPlot.rangeNum(min, max, 0.1, true);
+      let minMax = uPlot.rangeNum(Math.min(min, 0), Math.max(max, 0), 0.1, true);
       return [minMax[0], minMax[1]];
     }
   };
@@ -103,7 +110,7 @@ function getStackedOpts(series, data, interp) {
 
         u.addSeries = (s, i) => {
           s = s || {};
-          useRawData(s);
+          if (i !== 0) useRawData(s);
           addSeries(s, i);
         };
 

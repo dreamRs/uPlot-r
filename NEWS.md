@@ -38,6 +38,7 @@
 * Data with one row are serialized as arrays.
 * Axes: setting only the x-axis no longer removes the y-axis.
 * Charts keep their size when their container is hidden then displayed again (e.g. tabs in Shiny).
+* `stacked = TRUE`: the y-axis always includes 0, series hidden with `show = FALSE` are not stacked at first display, and the x value is correctly formatted in the legend and in the tooltip.
 * `uSetData()` with a proxy stacks the new data for charts created with `stacked = TRUE`.
 * JS: fixed ResizeObserver leak when chart is re-rendered, proxy on an unknown output, tooltip and wheel zoom plugins.
 * Updated uplot to 1.6.31.
