@@ -49,6 +49,8 @@
 <ul><li>R &gt;= 4.1.0 is now required: {magrittr} is no longer a dependency and <code>%&gt;%</code> is not re-exported anymore, use the native pipe <code>|&gt;</code> (or load {magrittr} yourself).</li>
 <li>
 <code><a href="../reference/uAxesX.html">uAxesX()</a></code>, <code><a href="../reference/uAxesY.html">uAxesY()</a></code> and <code><a href="../reference/uCursor.html">uCursor()</a></code> now merge options with existing ones instead of replacing them.</li>
+<li>
+<code><a href="../reference/uPlot.html">uPlot()</a></code> with a <code>data.frame</code>: the x-axis is no longer a time scale if the first column is not a <code>Date</code> or a <code>POSIXct</code>. For numeric timestamps, use <code>uOptions(scales = list(x = list(time = TRUE)))</code>.</li>
 <li>Default series colors now come from a fixed palette instead of <code><a href="https://rdrr.io/r/grDevices/palette.html" class="external-link">grDevices::palette()</a></code>, the palette can be changed with <code>options(uPlot.palette = c(...))</code>. The x series has no stroke anymore.</li>
 <li>Lines width and dash in <code>uHook*()</code> functions are now expressed in CSS pixels.</li>
 <li>Arguments renamed in snake_case for consistency: <code>uSeries(serie)</code> -&gt; <code>series</code>, <code>uSetSeries(seriesIdx)</code> and <code>uDelSeries(seriesIdx)</code> -&gt; <code>series</code> (which now accepts a name or an index), <code>uAddSeries(seriesIdx)</code> -&gt; <code>index</code>, <code>uSetScale(scaleKey)</code> -&gt; <code>scale</code>, <code>uRedraw(rebuildPaths, recalcAxes)</code> -&gt; <code>rebuild_paths</code>, <code>recalc_axes</code>.</li>
@@ -100,6 +102,8 @@
 <li>Charts keep their size when their container is hidden then displayed again (e.g. tabs in Shiny).</li>
 <li>
 <code>stacked = TRUE</code>: the y-axis always includes 0, series hidden with <code>show = FALSE</code> are not stacked at first display, and the x value is correctly formatted in the legend and in the tooltip.</li>
+<li>
+<code>stacked = TRUE</code>: values are formatted in the legend and in the tooltip (option <code>value</code> in <code><a href="../reference/uSeries.html">uSeries()</a></code> is no longer ignored), and <code>uTooltip(sort = )</code> uses the values of the series instead of cumulative ones.</li>
 <li>
 <code><a href="../reference/uSetData.html">uSetData()</a></code> with a proxy stacks the new data for charts created with <code>stacked = TRUE</code>.</li>
 <li>JS: fixed ResizeObserver leak when chart is re-rendered, proxy on an unknown output, tooltip and wheel zoom plugins.</li>

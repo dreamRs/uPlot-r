@@ -40,17 +40,20 @@ the time zone of the browser (see
 [`vignette("time-formatting")`](https://dreamrs.github.io/uPlot-r/articles/time-formatting.md)
 to change it).
 
-When the x-axis is not a date, disable the time scale:
+When the first column is numeric, the x-axis is a numeric scale:
 
 ``` r
 
-uPlot(data.frame(x = seq(0, 10, by = 0.1), sin = sin(seq(0, 10, by = 0.1)))) |>
-  uOptions(scales = list(x = list(time = FALSE)))
+uPlot(data.frame(x = seq(0, 10, by = 0.1), sin = sin(seq(0, 10, by = 0.1))))
 ```
 
+If your numeric values are timestamps (in seconds), convert them to
+`POSIXct` or use `uOptions(scales = list(x = list(time = TRUE)))`.
+
 You can also pass data as a `list` of vectors, in the format expected by
-µPlot (first element for the x-axis); in this case, set series options
-yourself with the `options` argument or with
+µPlot (first element for the x-axis); in this case, the x-axis is a time
+scale by default (use `time = FALSE` if it’s not a date), and you have
+to set series options yourself with the `options` argument or with
 [`uSeries()`](https://dreamrs.github.io/uPlot-r/reference/uSeries.md).
 
 ## Chart options

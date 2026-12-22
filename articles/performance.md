@@ -107,9 +107,9 @@ With the complete `eco2mix` dataset:
 
 do.call(rbind, lapply(c("json", "gzip", "binary"), measure, data = eco2mix_full))
 #>   encoding time_s size_MB
-#> 1     json   0.56     7.6
-#> 2     gzip   0.60     3.4
-#> 3   binary   0.18     4.3
+#> 1     json   0.59     7.6
+#> 2     gzip   0.70     3.4
+#> 3   binary   0.19     4.3
 ```
 
 With 1 million points, regularly spaced and with 1 decimal:
@@ -123,8 +123,8 @@ simulated <- data.frame(
 )
 do.call(rbind, lapply(c("json", "gzip", "binary"), measure, data = simulated))
 #>   encoding time_s size_MB
-#> 1     json   1.94    16.0
-#> 2     gzip   1.66     4.4
+#> 1     json   3.47    16.0
+#> 2     gzip   2.51     4.4
 #> 3   binary   0.15     2.7
 ```
 

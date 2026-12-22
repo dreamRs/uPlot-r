@@ -12,6 +12,10 @@
   and
   [`uCursor()`](https://dreamrs.github.io/uPlot-r/reference/uCursor.md)
   now merge options with existing ones instead of replacing them.
+- [`uPlot()`](https://dreamrs.github.io/uPlot-r/reference/uPlot.md) with
+  a `data.frame`: the x-axis is no longer a time scale if the first
+  column is not a `Date` or a `POSIXct`. For numeric timestamps, use
+  `uOptions(scales = list(x = list(time = TRUE)))`.
 - Default series colors now come from a fixed palette instead of
   [`grDevices::palette()`](https://rdrr.io/r/grDevices/palette.html),
   the palette can be changed with `options(uPlot.palette = c(...))`. The
@@ -107,6 +111,11 @@
 - `stacked = TRUE`: the y-axis always includes 0, series hidden with
   `show = FALSE` are not stacked at first display, and the x value is
   correctly formatted in the legend and in the tooltip.
+- `stacked = TRUE`: values are formatted in the legend and in the
+  tooltip (option `value` in
+  [`uSeries()`](https://dreamrs.github.io/uPlot-r/reference/uSeries.md)
+  is no longer ignored), and `uTooltip(sort = )` uses the values of the
+  series instead of cumulative ones.
 - [`uSetData()`](https://dreamrs.github.io/uPlot-r/reference/uSetData.md)
   with a proxy stacks the new data for charts created with
   `stacked = TRUE`.
