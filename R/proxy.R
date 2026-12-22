@@ -113,6 +113,7 @@ uSetData <- function(uplot, data, encoding = c("auto", "json", "binary")) {
     return(proxy)
   }
   check_uplot(uplot)
+  uplot$x$x_time <- get_x_time(data)
   data <- as_uplot_data(data)
   series_nms <- attr(data, ".nms")
   if (missing(encoding) && !is.null(uplot$x$encoding)) {

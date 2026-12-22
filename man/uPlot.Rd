@@ -17,7 +17,10 @@ uPlot(
 }
 \arguments{
 \item{data}{Data to plot as a \code{list} (must match \code{µPlot.js} expectations) or
-a \code{data.frame} where first column is the x-axis and the others the series to plot.}
+a \code{data.frame} where first column is the x-axis and the others the series to plot.
+With a \code{data.frame}, the x-axis is a time scale only if the first column is a \code{Date} or a \code{POSIXct}.
+With a \code{list}, it's a time scale by default.
+Use \code{uOptions(scales = list(x = list(time = TRUE)))} (or \code{FALSE}) to change it.}
 
 \item{options}{Options to generate the plot.
 If no series options are provided, series are colored using the palette

@@ -95,3 +95,16 @@ test_that("uScatter() accepts an encoding", {
   expect_type(p$x$config$data, "character")
   expect_error(uScatter(cars$speed, cars$dist, encoding = "binary"))
 })
+
+test_that("x-axis is not a time scale if first column is numeric", {
+  num <- data.frame(x = 1:3, y = 4:6)
+  expect_false(uPlot(num)$x$x_time)
+  expect_null(uPlot(temperatures)$x$x_time)
+  expect_null(uPlot(eco2mix[1:10, 1:2])$x$x_time)
+  # not changed for a list (can be timestamps) and without data
+  expect_null(uPlot(list(1:3, 4:6))$x$x_time)
+  expect_null(uPlot()$x$x_time)
+  # updated with data
+  expect_false((uPlot() |> uSetData(num))$x$x_time)
+  expect_null((uPlot(num) |> uSetData(temperatures))$x$x_time)
+})

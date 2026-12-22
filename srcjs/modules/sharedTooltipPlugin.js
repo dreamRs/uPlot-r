@@ -86,7 +86,8 @@ const sharedTooltipPlugin = (opts = {}) => {
     for (let i = 1; i < u.series.length; i++) {
       const s = u.series[i];
       if (!s.show) continue;
-      const v = u.data[i][idx];
+      // stacked chart: use the value of the series, not the cumulative one
+      const v = u._rawValue ? u._rawValue(i, idx) : u.data[i][idx];
       if (v == null && !opts.showNull) continue;
       rows.push({ i, s, v });
     }

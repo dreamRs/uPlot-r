@@ -4,6 +4,9 @@
 #'
 #' @param data Data to plot as a `list` (must match `µPlot.js` expectations) or
 #'  a `data.frame` where first column is the x-axis and the others the series to plot.
+#'  With a `data.frame`, the x-axis is a time scale only if the first column is a `Date` or a `POSIXct`.
+#'  With a `list`, it's a time scale by default.
+#'  Use `uOptions(scales = list(x = list(time = TRUE)))` (or `FALSE`) to change it.
 #' @param options Options to generate the plot.
 #'  If no series options are provided, series are colored using the palette
 #'  defined with `options(uPlot.palette = c(...))` (a default palette is used otherwise).
@@ -54,6 +57,7 @@ uPlot <- function(data = NULL,
   options <- as.list(options)
   encoding <- match.arg(encoding)
   stopifnot("'stacked' must be TRUE or FALSE" = isTRUE(stacked) || isFALSE(stacked))
+  x_time <- get_x_time(data)
   data <- as_uplot_data(data)
   series_nms <- attr(data, ".nms")
   if (is.null(options$series)) {
@@ -74,7 +78,8 @@ uPlot <- function(data = NULL,
     encoding = encoding,
     stacked = stacked,
     series_nms = series_nms,
-    x_type = attr(data, ".xtype") %||% get_x_type(NULL)
+    x_type = attr(data, ".xtype") %||% get_x_type(NULL),
+    x_time = x_time
   )
 
   htmlwidgets::createWidget(

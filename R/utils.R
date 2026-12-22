@@ -75,6 +75,15 @@ get_x_type <- function(x) {
   }
 }
 
+# Is the x-axis a time scale? FALSE for a data.frame whose first column is not a
+# Date or a POSIXct, NULL otherwise: use uPlot default (TRUE), e.g. for a list
+# with timestamps. Always overridden by option scales$x$time if provided.
+get_x_time <- function(data) {
+  if (is.data.frame(data) && !inherits(data[[1]], c("Date", "POSIXt")))
+    return(FALSE)
+  NULL
+}
+
 # Convert the range of the x-axis sent by the browser
 convert_range <- function(data) {
   if (is.null(data) || is.null(data$min) || is.null(data$max))

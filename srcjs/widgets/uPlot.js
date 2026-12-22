@@ -51,6 +51,15 @@ const setAxesSize = (options) => {
   options.axes = axes;
 };
 
+// Set if the x-axis is a time scale, unless defined by the user
+// (empty lists in R are serialized as arrays)
+const setTimeScale = (options, time) => {
+  const scales = Object.assign({}, options.scales);
+  scales.x = Object.assign({}, scales.x);
+  if (scales.x.time == null) scales.x.time = time;
+  options.scales = scales;
+};
+
 const toArray = (x) => (x == null ? [] : Array.isArray(x) ? x.slice() : [x]);
 
 // Index of a series targeted by a proxy method (by name or by index)
@@ -116,6 +125,7 @@ HTMLWidgets.widget({
         options.width = el.clientWidth || width;
         options.height = el.clientHeight || height;
         setAxesSize(options);
+        if (x.x_time != null) setTimeScale(options, x.x_time);
         const sync = options.cursor && options.cursor.sync;
         if (sync && sync.key && Array.isArray(sync.scales) && sync.scales[1] == null) {
           options.plugins = (options.plugins || []).concat(syncCursorPlugin());

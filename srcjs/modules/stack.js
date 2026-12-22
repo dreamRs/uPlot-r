@@ -55,9 +55,14 @@ function getStackedOpts(series, data, interp) {
     return data[seriesIdx][closestIdx] === null ? null : closestIdx;
   };
 
+  const rawValue = (si, i) => (i == null || !data[si] ? null : data[si][i]);
+  // default format, same as uPlot
+  const formatNum = (u, v) => (v == null ? "--" : uPlot.fmtNum(v));
+
   // use raw unstacked data for values and points
   const useRawData = (s) => {
-    s.value = (u, v, si, i) => data[si][i];
+    const format = typeof s.value === "function" ? s.value : formatNum;
+    s.value = (u, v, si, i) => format(u, rawValue(si, i), si, i);
 
     s.points = s.points || {};
 
@@ -115,6 +120,8 @@ function getStackedOpts(series, data, interp) {
         };
 
         u._restack = restack;
+        // used by the shared tooltip
+        u._rawValue = rawValue;
       }
     ],
     // restack on toggle
