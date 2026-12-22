@@ -23,13 +23,35 @@ library(data.table)
 
 # Read & transform data ---------------------------------------------------
 
-eco2mix <- fread(file = "data-raw/input/eco2mix-national-cons-def.csv")
-eco2mix <- eco2mix[, c(5, 6, 9:17)]
-setnames(eco2mix, c("datetime", "consumption", "fuel", "coal", "gas", "nuclear", "wind", "solar", "hydraulic", "pumping", "bioenergies"))
+# Select columns by name: the two files don't have the same columns
+# (e.g. onshore and offshore wind are only in real-time data)
+read_eco2mix <- function(file) {
+  data <- fread(file = file, encoding = "UTF-8")
+  # "Date et Heure" or "Date - Heure" depending on the file
+  datetime <- grep("^Date.+Heure$", names(data), value = TRUE)
+  stopifnot(length(datetime) == 1)
+  columns <- c(
+    datetime = datetime,
+    consumption = "Consommation (MW)",
+    fuel = "Fioul (MW)",
+    coal = "Charbon (MW)",
+    gas = "Gaz (MW)",
+    nuclear = "Nucl\u00e9aire (MW)",
+    wind = "Eolien (MW)",
+    solar = "Solaire (MW)",
+    hydraulic = "Hydraulique (MW)",
+    pumping = "Pompage (MW)",
+    bioenergies = "Bio\u00e9nergies (MW)"
+  )
+  data <- data[, columns, with = FALSE]
+  setnames(data, names(columns))
+  data[]
+}
 
-eco2mix_tr <- fread(file = "data-raw/input/eco2mix-national-tr.csv")
-eco2mix_tr <- eco2mix_tr[, c(5, 6, 9:17)]
-setnames(eco2mix_tr, c("datetime", "consumption", "fuel", "coal", "gas", "nuclear", "wind", "solar", "hydraulic", "pumping", "bioenergies"))
+# Consolidated and definitive data
+eco2mix <- read_eco2mix("data-raw/input/eco2mix-national-cons-def.csv")
+# Real-time data, for the last weeks
+eco2mix_tr <- read_eco2mix("data-raw/input/eco2mix-national-tr.csv")
 
 eco2mix <- rbind(eco2mix, eco2mix_tr)
 

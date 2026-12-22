@@ -4,23 +4,55 @@
 > R htmlwidget for [µPlot](https://github.com/leeoniya/uPlot) JavaScript library. μPlot is a fast, memory-efficient Canvas 2D-based chart for plotting time series, lines, areas, ohlc & bars.
 
 <!-- badges: start -->
-[![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 [![R-CMD-check](https://github.com/dreamRs/uPlot-r/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/dreamRs/uPlot-r/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
 
 ## Installation
 
-You can install the development version of uPlot from [GitHub](https://github.com/dreamRs/uPlot-r) with:
+Install the released version from CRAN:
+
+```r
+install.packages("uPlot")
+```
+
+Or the development version from [GitHub](https://github.com/dreamRs/uPlot-r):
 
 ```r
 # install.packages("remotes")
 remotes::install_github("dreamRs/uPlot-r")
 ```
 
-## Example
+## Features
 
-Here's a time series in hourly steps over 15 years, representing a total of 1,179,279 points (9 series of 131,031). The package contains a light version of the `eco2mix` dataset (2025 - 2026), the complete version can be downloaded from the GitHub repository.
+* Pass a `data.frame`, the first column is the x-axis (dates, date-times or numbers) and the others are the series: lines, areas, bars, bands, stacked series and scatter plots.
+* Fast with large data: values are sent to the browser in a compact binary format, see the [performance article](https://dreamrs.github.io/uPlot-r/articles/performance.html).
+* `uTooltip()`: tooltip with values of all series.
+* `uRangeSelector()`: slider below the chart to zoom on a period.
+* `uSync()`: synchronize cursor and zoom between charts.
+* `uHookVLine()`, `uHookHLine()`, `uHookVRect()`, `uHookHRect()`: annotate charts with lines and rectangles.
+* Shiny: update charts without redrawing them with `uProxy()`, and retrieve the range displayed on the x-axis.
+
+
+## Getting started
+
+Hourly electricity production in January 2025, with a tooltip and a range selector:
+
+```r
+library(uPlot)
+uPlot(eco2mix[1:744, c("datetime", "nuclear", "hydraulic", "wind", "solar")]) |>
+  uColors(nuclear = "#e4a701", hydraulic = "#2672b0", wind = "#72cbb7", solar = "#d66b0d") |>
+  uAxesY(label = "Production (MW)") |>
+  uTooltip(sort = "desc") |>
+  uRangeSelector()
+```
+
+![Chart with a tooltip and a range selector](man/figures/tooltip-range.png)
+
+
+## Large data
+
+Here's a time series in hourly steps over 15 years, representing a total of 1,181,421 points (9 series of 131,269). The package contains a light version of the `eco2mix` dataset (2025 - 2026), the complete version can be downloaded from the GitHub repository.
 
 ```r
 library(uPlot)
@@ -49,8 +81,9 @@ uPlot(data = eco2mix_full[, c(1, 3:11)]) |>
 ![uPlot example](man/figures/uplot.png)
 
 
+## Bands
 
-Area ranges examples :
+Fill the area between two series:
 
 ```r
 uPlot(data = temperatures) |> 
@@ -100,3 +133,63 @@ uPlot(data = temperatures[, c(1, 2, 5)]) |>
 
 ![temperature 2 example](man/figures/temperature2.png)
 
+
+## Synchronized charts
+
+Charts in the same group share the cursor and the zoom:
+
+```r
+uPlot(eco2mix[1:744, c("datetime", "consumption")], height = 230) |>
+  uTooltip(synced = TRUE) |>
+  uSync("electricity")
+
+uPlot(eco2mix[1:744, c("datetime", "wind", "solar")], height = 230) |>
+  uTooltip(synced = TRUE) |>
+  uSync("electricity")
+```
+
+![Two synchronized charts](man/figures/sync.png)
+
+
+## Shiny
+
+Use `uPlotOutput()` and `renderUPlot()` to include a chart in an application, `uProxy()` to update it without redrawing it, and `input$<outputId>_range` to get the range displayed on the x-axis:
+
+```r
+library(shiny)
+library(uPlot)
+
+ui <- fluidPage(
+  selectInput("source", "Source:", c("nuclear", "hydraulic", "wind", "solar")),
+  uPlotOutput("chart"),
+  verbatimTextOutput("range")
+)
+
+server <- function(input, output, session) {
+
+  output$chart <- renderUPlot({
+    uPlot(eco2mix[, c("datetime", "nuclear")]) |>
+      uSeries("nuclear", label = "Production (MW)") |>
+      uRangeSelector()
+  })
+
+  observeEvent(input$source, {
+    uProxy("chart") |>
+      uSetData(eco2mix[, c("datetime", input$source)])
+  }, ignoreInit = TRUE)
+
+  output$range <- renderPrint(input$chart_range)
+}
+
+shinyApp(ui, server)
+```
+
+
+## Learn more
+
+* [Get started](https://dreamrs.github.io/uPlot-r/articles/uPlot.html)
+* [Series options](https://dreamrs.github.io/uPlot-r/articles/series-options.html)
+* [Time formatting](https://dreamrs.github.io/uPlot-r/articles/time-formatting.html) and [value formatting](https://dreamrs.github.io/uPlot-r/articles/value-formatting.html)
+* [Zoom options](https://dreamrs.github.io/uPlot-r/articles/zoom-options.html)
+* [Synchronize charts](https://dreamrs.github.io/uPlot-r/articles/synchronization.html)
+* [Performance](https://dreamrs.github.io/uPlot-r/articles/performance.html)

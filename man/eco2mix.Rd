@@ -5,7 +5,7 @@
 \alias{eco2mix}
 \title{eco2mix data}
 \format{
-A data frame with 17,055 observations and 11 variables:
+A data frame with 17,293 observations and 11 variables:
 \describe{
 \item{datetime}{Date and time (\code{POSIXct}).}
 \item{consumption}{Electricity consumption (MW).}

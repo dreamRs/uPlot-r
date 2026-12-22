@@ -15,7 +15,7 @@
 ## New features
 
 * `uTooltip()` displays a tooltip shared between series, with values of all visible series at the cursor position.
-* `uSync()` synchronizes the cursor, the zoom (whatever how it's changed: mouse selection, range selector, wheel, proxy) and optionally the series of several charts. `uTooltip()` gains a `synced` argument to display the tooltip on all synchronized charts.
+* `uSync()` synchronizes the cursor, the zoom (however it's changed: mouse selection, range selector, wheel, proxy) and optionally the series of several charts. `uTooltip()` gains a `synced` argument to display the tooltip on all synchronized charts.
 * In Shiny, the range of the x-axis displayed is available with `input$<outputId>_range` (with the same class as the x values: `POSIXct`, `Date` or `numeric`), updated after each zoom.
 * `uRangeSelector()` adds a slider below the chart to select the range displayed on the x-axis.
 * `uCall()` to call any uPlot method with a proxy.

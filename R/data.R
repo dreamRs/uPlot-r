@@ -12,7 +12,7 @@
 #'  eco2mix_full <- readRDS(path)
 #'  ```
 #'
-#' @format A data frame with 17,055 observations and 11 variables:
+#' @format A data frame with 17,293 observations and 11 variables:
 #' \describe{
 #'   \item{datetime}{Date and time (`POSIXct`).}
 #'   \item{consumption}{Electricity consumption (MW).}
