@@ -102,6 +102,11 @@
   correctly passed to the widget.
 - Data with one row are serialized as arrays.
 - Axes: setting only the x-axis no longer removes the y-axis.
+- Charts keep their size when their container is hidden then displayed
+  again (e.g. tabs in Shiny).
+- [`uSetData()`](https://dreamrs.github.io/uPlot-r/reference/uSetData.md)
+  with a proxy stacks the new data for charts created with
+  `stacked = TRUE`.
 - JS: fixed ResizeObserver leak when chart is re-rendered, proxy on an
   unknown output, tooltip and wheel zoom plugins.
 - Updated uplot to 1.6.31.

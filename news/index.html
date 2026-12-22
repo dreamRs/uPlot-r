@@ -97,6 +97,9 @@
 <code>stacked = TRUE</code> in <code><a href="../reference/uPlot.html">uPlot()</a></code> is correctly passed to the widget.</li>
 <li>Data with one row are serialized as arrays.</li>
 <li>Axes: setting only the x-axis no longer removes the y-axis.</li>
+<li>Charts keep their size when their container is hidden then displayed again (e.g. tabs in Shiny).</li>
+<li>
+<code><a href="../reference/uSetData.html">uSetData()</a></code> with a proxy stacks the new data for charts created with <code>stacked = TRUE</code>.</li>
 <li>JS: fixed ResizeObserver leak when chart is re-rendered, proxy on an unknown output, tooltip and wheel zoom plugins.</li>
 <li>Updated uplot to 1.6.31.</li>
 </ul></div>
